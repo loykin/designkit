@@ -14,6 +14,8 @@ const articleToneGradients: Record<ArticleTone, string> = {
   amber: 'from-amber-500/80 via-orange-500/70 to-rose-500/70',
   rose: 'from-rose-500/80 via-pink-500/70 to-fuchsia-500/70',
   sky: 'from-sky-500/80 via-blue-500/70 to-indigo-500/70',
+  // Cover tones are fixed palette colours in both modes, like the chromatic tones above.
+  // eslint-disable-next-line no-restricted-syntax
   slate: 'from-slate-500/80 via-slate-600/70 to-slate-700/70',
 }
 

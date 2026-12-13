@@ -113,7 +113,7 @@ function ThreadReply({ reply }: { reply: ReplyItem }) {
         <Author name={reply.author} initials={reply.initials} role={reply.role} />
         <span className="shrink-0 text-xs text-muted-foreground">{reply.time}</span>
       </div>
-      <p className="mt-3 text-sm leading-6 text-foreground/90">{reply.body}</p>
+      <p className="mt-3 text-sm leading-6 text-foreground">{reply.body}</p>
       <div className="mt-2 flex items-center gap-1">
         <Button variant="ghost" size="sm" className="h-7 text-xs text-muted-foreground">
           <Heart className="size-3.5" />
@@ -143,7 +143,7 @@ export function ThreadDetailDemo({ theme }: { theme?: React.CSSProperties }) {
           <Author name="Sam Lee" initials="SL" />
           <span className="text-xs text-muted-foreground">38 minutes ago</span>
         </div>
-        <div className="mt-5 space-y-4 text-sm leading-7 text-foreground/90">
+        <div className="mt-5 space-y-4 text-sm leading-7 text-foreground">
           <p>
             We have a discussion table with six columns on desktop: topic, category, author,
             replies, views, and last activity. Showing all of them on mobile makes the table

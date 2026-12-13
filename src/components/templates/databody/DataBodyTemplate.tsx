@@ -399,7 +399,7 @@ function DataBodyField({ label, description, children }: DataBodyFieldProps) {
     >
       <div className="pt-0.5">
         <span className="text-xs text-muted-foreground">{label}</span>
-        {description && <p className="mt-0.5 text-xs text-muted-foreground/60">{description}</p>}
+        {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
       </div>
       <div className="min-w-0 text-sm">{children}</div>
     </div>

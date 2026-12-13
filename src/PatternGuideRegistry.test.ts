@@ -7,7 +7,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 const manifest = JSON.parse(read('../docs/guides/manifest.json'))
 const definitions = read('../playground/src/templates/definitions.ts')
 const registry = read('../playground/src/templates/index.ts')
-const agentInstructions = read('../AGENTS.md')
+const agentInstructions = read('../docs/playbooks/guides.md')
 const guideIndex = read('../docs/guides/README.md')
 const consumerGuide = read('../docs/consumer-guide.md')
 const managedGuide = read('../docs/guides/managed-table.md')

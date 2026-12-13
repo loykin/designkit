@@ -66,6 +66,8 @@ try {
     'docs/guides/form-workflow.md',
     'docs/guides/publishing-workflow.md',
     'docs/guides/commerce-workflow.md',
+    'docs/consumer-guide.md',
+    'docs/migration/dark-palette.md',
   ]) {
     if (!packedFiles.has(requiredFile)) {
       throw new Error(`Published package is missing ${requiredFile}`)

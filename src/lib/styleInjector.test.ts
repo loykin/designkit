@@ -55,10 +55,13 @@ describe('buildTemplateTheme', () => {
       '--designkit-page-padding-y': '0.5rem',
       '--designkit-panel-gap': '0.625rem',
       '--designkit-toolbar-height': '2.25rem',
-      '--designkit-border': 'oklch(0.32  0.0060 260)',
-      '--border': 'oklch(0.32  0.0060 260)',
-      '--designkit-input': 'oklch(0.35  0.0060 260)',
-      '--input': 'oklch(0.35  0.0060 260)',
+      '--designkit-border': 'oklch(0.340 0.0060 260)',
+      '--border': 'oklch(0.340 0.0060 260)',
+      '--designkit-input': 'oklch(0.340 0.0060 260)',
+      '--input': 'oklch(0.340 0.0060 260)',
+      '--background': 'oklch(0.200 0.0020 260)',
+      '--foreground': 'oklch(0.924 0.0020 260)',
+      '--muted-foreground': 'oklch(0.808 0.0020 260)',
     })
   })
 })

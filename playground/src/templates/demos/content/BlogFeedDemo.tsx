@@ -1,5 +1,5 @@
 import { DataGridCard, GlobalSearch, type DataGridColumnDef } from '@loykin/gridkit'
-import type { Row } from '@tanstack/react-table'
+import type { Row } from '@loykin/gridkit'
 import {
   ArticleCardPreview,
   type ArticleTone,
@@ -118,7 +118,10 @@ function ArticleCard({ row }: { row: Row<ArticleSummary> }) {
       coverContent={
         <>
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.35),transparent_35%)]" />
+          {/* ArticleCover tones are fixed gradients in both modes, so its icons stay white. */}
+          {/* eslint-disable-next-line no-restricted-syntax */}
           <Feather className="absolute bottom-4 left-4 size-7 text-white/90" />
+          {/* eslint-disable-next-line no-restricted-syntax */}
           <ArrowUpRight className="absolute right-4 top-4 size-4 text-white/80 opacity-0 transition-opacity group-hover:opacity-100" />
         </>
       }

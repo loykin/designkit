@@ -280,7 +280,7 @@ export function DashboardBodyTemplateDemo({ theme }: { theme?: React.CSSProperti
               error={error ?? undefined}
               editable={editable}
               headerRight={
-                <Button variant="ghost" size="icon" className="h-5 w-5 text-muted-foreground/60 hover:text-foreground">
+                <Button variant="ghost" size="icon" className="h-5 w-5 text-muted-foreground hover:text-foreground">
                   <MoreVertical className="h-3.5 w-3.5" />
                 </Button>
               }

@@ -136,6 +136,14 @@ Dark mode is class-based across kits. Use `.dark`, matching Tailwind's
 `@custom-variant dark (&:is(.dark *))`; do not mix in `prefers-color-scheme`
 for package defaults unless the consuming app explicitly owns that behavior.
 
+DesignKit's dark defaults target APCA contrast with WCAG 2 as a floor: body
+text about Lc 90 (at least 7:1), `--muted-foreground` at least Lc 60 (at least
+4.8:1), and opaque borders at least 1.4:1 on `--card`. An app that sets its own
+dark `--foreground`, `--muted-foreground` or `--border` should meet the same
+targets, or secondary text and panel edges fade on darker monitors. The values
+come from one generator, which `useStyleInjector` and `buildTemplateTheme`
+apply to the configured primary hue.
+
 Runtime tokens from `useStyleInjector` are emitted inside `@layer designkit`.
 Unlayered app CSS has higher cascade priority, so an app-level `:root`
 definition of `--primary`, `--border`, `--radius`, or `--designkit-*` wins over

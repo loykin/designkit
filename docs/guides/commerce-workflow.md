@@ -37,6 +37,7 @@ Selecting a product card navigates to the product route. Browser Back and the pr
 - Product-specific status, price, variants, purchase action, and delivery information belong on the detail route.
 - Use `DetailBodyTemplate` media layout when product media is a primary decision input.
 - Render exactly one page-level template per route.
+- The `BrowseBodyTemplate` results pane owns the catalog's vertical scroll. Let the embedded `DataGridCard` grow to its content (`styles={{ root: { overflow: 'visible' }, frameInner: { overflow: 'visible' } }}`); do not pass `fillParent` or `fillContainer`, and do not style GridKit's internal class names to size it. Infinite loading (`hasNextPage`, `fetchNextPage`) works against the pane's scroll.
 
 ## AI reconstruction checklist
 

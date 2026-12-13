@@ -30,3 +30,6 @@ Thumbs.db
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# working notes (requests, plans, reports) — see docs/README.md
+.working/

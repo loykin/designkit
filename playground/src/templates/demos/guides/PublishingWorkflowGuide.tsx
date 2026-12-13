@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { DataGridCard, GlobalSearch, type DataGridColumnDef } from '@loykin/gridkit'
-import type { Row } from '@tanstack/react-table'
+import type { Row } from '@loykin/gridkit'
 import {
   ArticleBody,
   ArticleBodySkeleton,
@@ -109,7 +109,13 @@ function ArticleCard({ row }: { row: Row<Article> }) {
       readTime={article.readTime}
       coverContent={
         <>
+          {/*
+           * Guide exception:
+           * ArticleCover tones are fixed gradients in both modes, so its icons stay white.
+           */}
+          {/* eslint-disable-next-line no-restricted-syntax */}
           <Feather className="absolute bottom-4 left-4 size-7 text-white/90" />
+          {/* eslint-disable-next-line no-restricted-syntax */}
           <ArrowUpRight className="absolute right-4 top-4 size-4 text-white/80" />
         </>
       }

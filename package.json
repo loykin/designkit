@@ -31,7 +31,9 @@
   "files": [
     "dist",
     "cli",
-    "docs/guides"
+    "docs/guides",
+    "docs/consumer-guide.md",
+    "docs/migration"
   ],
   "scripts": {
     "build": "tsc --noEmit && tsup && node scripts/build-css.mjs && echo 'declare const styles: string; export default styles;' > dist/styles.d.ts",
@@ -40,8 +42,8 @@
     "dev": "concurrently \"tsup --watch\" \"pnpm --filter designkit-playground dev\"",
     "guide": "node cli/designkit.mjs guide",
     "type-check": "tsc --noEmit",
-    "lint": "eslint src --ext .ts,.tsx",
-    "lint:fix": "eslint src --ext .ts,.tsx --fix",
+    "lint": "eslint src playground/src --ext .ts,.tsx",
+    "lint:fix": "eslint src playground/src --ext .ts,.tsx --fix",
     "format": "prettier --write src/",
     "format:check": "prettier --check src/",
     "test": "vitest run",
@@ -56,30 +58,30 @@
     "tailwindcss": "^4.0.0"
   },
   "dependencies": {
-    "@base-ui/react": "^1.4.1",
+    "@base-ui/react": "^1.9.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.14.0",
-    "tailwind-merge": "^3.5.0",
-    "zustand": "^5.0.13"
+    "lucide-react": "^1.91.0",
+    "tailwind-merge": "^3.7.3",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@loykin/gridkit": "^0.3.1",
+    "@loykin/gridkit": "^0.4.1",
     "@tanstack/react-table": "^9.3.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@~7.0.2",
-    "@types/node": "^26.0.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vitest/coverage-v8": "^4.1.4",
-    "concurrently": "^10.0.0",
-    "eslint": "^10.2.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "prettier": "^3.8.2",
+    "prettier": "^3.10.2",
     "tsup": "^9.0.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.59.2",
-    "vitest": "^4.1.4"
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   },
   "keywords": [
     "react",

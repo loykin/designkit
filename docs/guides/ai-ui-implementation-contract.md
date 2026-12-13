@@ -9,7 +9,7 @@ This contract applies to every Guide in `docs/guides/`. Read it once, then read 
 3. Fill the template's documented slots before creating wrapper layouts.
 4. Use existing DesignKit or bundled shadcn components.
 5. Use an existing named variant for a supported visual difference.
-6. If a visual difference is reusable, add or extend a named component or variant — see `AGENTS.md`'s Implementation Priority.
+6. If a visual difference is reusable, add or extend a named component or variant — see DesignKit's implementation priority (`docs/playbooks/composition.md`).
 7. Use custom CSS only when the requirement is content-specific, integration-specific, and cannot be represented by an existing template, slot, component, or variant.
 
 Custom CSS is not forbidden. It must not read as the default way to build a screen.

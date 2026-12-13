@@ -4,6 +4,32 @@ All notable changes to `@loykin/designkit` are documented here.
 
 ## Unreleased
 
+- `BrowseBodyTemplate` no longer styles `@loykin/gridkit` internal class
+  names (`.gridkit-shell`, `.gridkit-table-stack`, `.gridkit-frame`) in its
+  results pane. Those rules did not size the grid; the results pane already
+  owned the scroll and still does. Embedded GridKit views grow to their
+  content; see `docs/guides/commerce-workflow.md`.
+- Raised the minimum versions of runtime dependencies to the current releases
+  within their existing major: `@base-ui/react` ^1.9.0, `lucide-react`
+  ^1.91.0, `tailwind-merge` ^3.7.3, `zustand` ^5.1.0. Peer dependency ranges
+  (`react` ^19, `react-dom` ^19, `tailwindcss` ^4) are unchanged.
+- Changed the dark theme defaults. Dark text now targets APCA contrast with
+  WCAG 2 as a floor (body about Lc 90, `--muted-foreground` at least Lc 60 and
+  4.8:1, which the previous 4.18:1 on `--card` failed). Dark surfaces are
+  lighter (background L 0.200, card 0.225, muted 0.270) and borders are opaque
+  (L 0.340, 1.45:1 on card). `--designkit-secondary` and `--designkit-accent`
+  now have dark defaults; they previously kept their light values. Apps that
+  set their own shared variables are unaffected. See
+  `docs/decisions/0001-dark-mode-apca-contrast.md`; upgrade notes in
+  `docs/migration/dark-palette.md`.
+- `useStyleInjector` and `buildTemplateTheme` emit the full dark palette
+  (surfaces, text, borders, sidebar) for the primary hue, and per-template
+  overrides now also emit dark tokens instead of light ones in dark mode.
+- Replaced text-token opacity in `DashboardBodyTemplate`, `DataBodyTemplate`
+  and `ColorsBodyTemplate` with `text-muted-foreground`, and added a lint rule
+  against neutral palette classes and text-token opacity outside
+  `src/components/ui/`.
+
 - Added `FormField` (label + control + error/helper text) and `FormActions`
   (Cancel-before-submit bottom action row, with its divider) to
   `src/components/patterns/form/`. Extracted after the Stacked Form guide and

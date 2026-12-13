@@ -87,7 +87,7 @@ function ColorSwatch({
       <div className="bg-card px-3 py-2 space-y-0.5">
         <p className="text-xs font-medium">{name}</p>
         <p className="text-xs text-muted-foreground font-mono">{variable}</p>
-        {formula && <p className="text-xs text-muted-foreground/70 font-mono">{formula}</p>}
+        {formula && <p className="text-xs text-muted-foreground font-mono">{formula}</p>}
       </div>
     </div>
   )

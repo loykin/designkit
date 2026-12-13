@@ -5,7 +5,7 @@ import {
   GlobalSearch,
   type DataGridColumnDef,
 } from '@loykin/gridkit'
-import type { Table as TanStackTable } from '@tanstack/react-table'
+import type { Table as TanStackTable } from '@loykin/gridkit'
 import { DataBodyTemplate, buildTopBar } from '@loykin/designkit'
 import { Badge, Button, Card, CardContent, Switch, EmptyState } from '@loykin/designkit'
 import { Plus, Users, Search, RefreshCw } from 'lucide-react'

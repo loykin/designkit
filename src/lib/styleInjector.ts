@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useThemeStore } from '@/store/themeStore'
 import type { DensityId } from '@/store/types'
+import { buildDarkPalette, formatOklch, PUBLISHED_DARK_TOKENS } from './darkTheme'
 
 const STYLE_ID = 'designkit-vars'
 
@@ -126,23 +127,18 @@ function buildTokenMap({
   }
 }
 
-function buildDarkTonalTokens(primaryHue: number, primaryChroma: number): TokenMap {
-  const c = (factor: number) => (primaryChroma * factor).toFixed(4)
-  return {
-    '--border': `oklch(0.32  ${c(0.06)} ${primaryHue})`,
-    '--input': `oklch(0.35  ${c(0.06)} ${primaryHue})`,
-    '--muted': `oklch(0.269 ${c(0.03)} ${primaryHue})`,
-    '--secondary': `oklch(0.269 ${c(0.02)} ${primaryHue})`,
-    '--accent': `oklch(0.320 ${c(0.04)} ${primaryHue})`,
-    '--color-border': `oklch(0.32  ${c(0.06)} ${primaryHue})`,
-    '--color-input': `oklch(0.35  ${c(0.06)} ${primaryHue})`,
-    '--color-muted': `oklch(0.269 ${c(0.03)} ${primaryHue})`,
-    '--color-secondary': `oklch(0.269 ${c(0.02)} ${primaryHue})`,
-    '--color-accent': `oklch(0.320 ${c(0.04)} ${primaryHue})`,
-    '--designkit-border': `oklch(0.32  ${c(0.06)} ${primaryHue})`,
-    '--designkit-input': `oklch(0.35  ${c(0.06)} ${primaryHue})`,
-    '--designkit-muted': `oklch(0.269 ${c(0.03)} ${primaryHue})`,
+function buildDarkTokens(primaryHue: number, primaryChroma: number): TokenMap {
+  const palette = buildDarkPalette(primaryHue, primaryChroma)
+  const tokens: TokenMap = {}
+  for (const [name, color] of Object.entries(palette)) {
+    const value = formatOklch(color)
+    tokens[`--${name}`] = value
+    tokens[`--color-${name}`] = value
   }
+  for (const name of PUBLISHED_DARK_TOKENS) {
+    tokens[`--designkit-${name}`] = formatOklch(palette[name])
+  }
+  return tokens
 }
 
 function tokenMapToCss(tokens: TokenMap) {
@@ -166,6 +162,16 @@ function getLayoutSelector(scopeSelector: string, layoutClassName: string) {
   return `${scopeSelector}.${layoutClassName}, ${scopeSelector} .${layoutClassName}`
 }
 
+function getDarkLayoutSelector(scopeSelector: string, layoutClassName: string) {
+  if (scopeSelector === ':root') return `.dark .${layoutClassName}`
+  return [
+    `${scopeSelector}.dark.${layoutClassName}`,
+    `${scopeSelector}.dark .${layoutClassName}`,
+    `.dark ${scopeSelector}.${layoutClassName}`,
+    `.dark ${scopeSelector} .${layoutClassName}`,
+  ].join(', ')
+}
+
 export function useStyleInjector(options: StyleInjectorOptions = {}) {
   const g = useThemeStore((s) => s.global)
   const ov = useThemeStore((s) => s.overrides)
@@ -180,7 +186,7 @@ export function useStyleInjector(options: StyleInjectorOptions = {}) {
     }
 
     const rootBlock = `${scopeSelector} {\n${tokenMapToCss(buildTokenMap(g))}\n}`
-    const darkTonalBlock = `${getDarkSelector(scopeSelector)} {\n${tokenMapToCss(buildDarkTonalTokens(g.primaryHue, g.primaryChroma))}\n}`
+    const darkBlock = `${getDarkSelector(scopeSelector)} {\n${tokenMapToCss(buildDarkTokens(g.primaryHue, g.primaryChroma))}\n}`
 
     const tmplBlocks = Object.entries(ov)
       .map(([id, o]) => {
@@ -203,11 +209,15 @@ export function useStyleInjector(options: StyleInjectorOptions = {}) {
           toolbarHeight: o.toolbarHeight,
         })
         const layoutClassName = `layout-${id}`
-        return `${getLayoutSelector(scopeSelector, layoutClassName)} {\n${tokenMapToCss(tokens)}\n}`
+        const darkTokens = buildDarkTokens(g.primaryHue, o.primaryChroma ?? g.primaryChroma)
+        return [
+          `${getLayoutSelector(scopeSelector, layoutClassName)} {\n${tokenMapToCss(tokens)}\n}`,
+          `${getDarkLayoutSelector(scopeSelector, layoutClassName)} {\n${tokenMapToCss(darkTokens)}\n}`,
+        ].join('\n\n')
       })
       .filter(Boolean)
 
-    const layerBody = [rootBlock, darkTonalBlock, ...tmplBlocks].join('\n\n')
+    const layerBody = [rootBlock, darkBlock, ...tmplBlocks].join('\n\n')
     el.textContent = `@layer designkit {\n${layerBody}\n}`
   }, [g, ov, scopeSelector])
 
@@ -260,7 +270,7 @@ export function buildTemplateTheme(
   })
 
   if (g.darkMode) {
-    Object.assign(tokens, buildDarkTonalTokens(g.primaryHue, ov.primaryChroma ?? g.primaryChroma))
+    Object.assign(tokens, buildDarkTokens(g.primaryHue, ov.primaryChroma ?? g.primaryChroma))
   }
 
   return tokens as React.CSSProperties

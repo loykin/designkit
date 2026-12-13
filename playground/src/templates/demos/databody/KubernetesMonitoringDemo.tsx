@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import type { CSSProperties, MouseEvent } from 'react'
-import type { Table } from '@tanstack/react-table'
+import type { Table } from '@loykin/gridkit'
 import { DataGrid, GlobalSearch, type DataGridColumnDef } from '@loykin/gridkit'
 import { ControlBar, ControlBarProvider, registerTabType, useControlBar } from '@loykin/control-bar'
 import { SidePanelProvider, useSidePanel } from '@loykin/side-panel'
@@ -378,8 +378,8 @@ function PodsResource({ pods }: PodsResourceProps) {
         header: 'Namespace',
         cell: ({ row }) => <span className="text-primary">{row.original.namespace}</span>,
       },
-      { accessorKey: 'ready', header: 'Ready', size: 72 },
-      { accessorKey: 'restarts', header: 'Restarts', size: 82 },
+      { accessorKey: 'ready', header: 'Ready', size: 88 },
+      { accessorKey: 'restarts', header: 'Restarts', size: 112 },
       {
         accessorKey: 'controlledBy',
         header: 'Controlled By',

@@ -142,7 +142,7 @@ function ToolCallBlock({ name, input }: { name: string; input?: unknown }) {
         <span className="font-sans font-medium">{name}</span>
       </div>
       {input !== undefined && (
-        <pre className="text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap wrap-break-word text-foreground/80">
+        <pre className="text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap wrap-break-word text-foreground">
           {typeof input === 'object' && input !== null && 'sql' in input
             ? String((input as { sql: unknown }).sql)
             : JSON.stringify(input, null, 2)}

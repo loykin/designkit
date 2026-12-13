@@ -49,7 +49,7 @@ export const DashboardPanel = forwardRef<HTMLDivElement, DashboardPanelProps>(
         {(title || headerRight || editable) && (
           <div className="flex shrink-0 items-center gap-2 pl-3 pr-1.5 py-2">
             {editable && (
-              <div className="shrink-0 cursor-grab active:cursor-grabbing select-none text-muted-foreground/40 hover:text-muted-foreground/70 transition-colors -ml-1 px-0.5">
+              <div className="shrink-0 cursor-grab active:cursor-grabbing select-none text-muted-foreground hover:text-foreground transition-colors -ml-1 px-0.5">
                 <GripHorizontal className="h-3.5 w-3.5" />
               </div>
             )}

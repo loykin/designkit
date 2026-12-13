@@ -4,7 +4,7 @@ import {
   GlobalSearch,
   type DataGridColumnDef,
 } from '@loykin/gridkit'
-import type { Row, Table as TanStackTable } from '@tanstack/react-table'
+import type { Row, Table as TanStackTable } from '@loykin/gridkit'
 import {
   Badge,
   Button,

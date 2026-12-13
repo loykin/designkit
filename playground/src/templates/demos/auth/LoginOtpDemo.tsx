@@ -52,7 +52,7 @@ export function LoginOtpDemo({
             <a href="#" className="text-foreground hover:underline">
               Resend code
             </a>{' '}
-            <span className="text-muted-foreground/60">(59s)</span>
+            <span className="text-muted-foreground">(59s)</span>
           </p>
         </div>
 

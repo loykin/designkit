@@ -170,7 +170,10 @@ function Summary() {
       <div className="rounded-(--radius) bg-muted/40 p-3">
         <p className="text-xs text-muted-foreground">Colorways</p>
         <div className="mt-2 flex items-center gap-2">
+          {/* Swatches show the product's literal colour, so they stay fixed in both modes. */}
+          {/* eslint-disable-next-line no-restricted-syntax */}
           <span className="h-6 w-6 rounded-full bg-zinc-950 ring-2 ring-ring ring-offset-2 ring-offset-background" />
+          {/* eslint-disable-next-line no-restricted-syntax */}
           <span className="h-6 w-6 rounded-full border bg-white" />
           <span className="h-6 w-6 rounded-full bg-blue-500" />
         </div>

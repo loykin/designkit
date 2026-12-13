@@ -42,7 +42,10 @@ export function ArticlePatternsDemo({ theme }: { theme?: CSSProperties }) {
               readTime="7 min read"
               coverContent={
                 <>
+                  {/* ArticleCover tones are fixed gradients in both modes, so its icons stay white. */}
+                  {/* eslint-disable-next-line no-restricted-syntax */}
                   <Feather className="absolute bottom-4 left-4 size-7 text-white/90" />
+                  {/* eslint-disable-next-line no-restricted-syntax */}
                   <ArrowUpRight className="absolute right-4 top-4 size-4 text-white/80" />
                 </>
               }

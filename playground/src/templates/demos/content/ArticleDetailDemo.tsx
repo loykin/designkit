@@ -118,7 +118,7 @@ function Comment({
           <span className="text-sm font-medium">{author}</span>
           <span className="text-xs text-muted-foreground">{time}</span>
         </div>
-        <p className="mt-2 text-sm leading-6 text-foreground/85">{children}</p>
+        <p className="mt-2 text-sm leading-6 text-foreground">{children}</p>
       </div>
     </article>
   )
@@ -138,12 +138,14 @@ export function ArticleDetailDemo({ theme }: { theme?: React.CSSProperties }) {
       <article className="mx-auto max-w-3xl">
         <div className="relative mb-8 h-48 overflow-hidden rounded-xl bg-gradient-to-br from-violet-500 via-indigo-500 to-sky-500 sm:h-64">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(255,255,255,0.4),transparent_30%)]" />
+          {/* Caption sits on the fixed cover gradient, so it stays white in both modes. */}
+          {/* eslint-disable-next-line no-restricted-syntax */}
           <div className="absolute bottom-5 left-5 right-5 rounded-lg border border-white/20 bg-black/15 p-4 text-sm text-white/90 backdrop-blur-sm">
             Good abstractions preserve room for the next use case.
           </div>
         </div>
 
-        <div className="space-y-6 text-[15px] leading-7 text-foreground/90">
+        <div className="space-y-6 text-[15px] leading-7 text-foreground">
           <p className="text-lg leading-8 text-foreground">
             A component should not become public merely because it appears once. The strongest APIs
             emerge after a layout has survived real content, interaction, and responsive

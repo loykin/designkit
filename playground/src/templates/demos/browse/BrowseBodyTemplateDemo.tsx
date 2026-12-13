@@ -65,13 +65,16 @@ const PRICE_CAPS = [
 ]
 const PAGE_SIZE = 6
 
+// Swatches show the product's literal colour, so they stay fixed in both modes.
+/* eslint-disable no-restricted-syntax */
 const COLOR_SWATCH: Record<string, string> = {
-  Black: 'bg-zinc-900',
-  White: 'bg-white border border-zinc-300',
+  Black: 'bg-zinc-900 border border-border',
+  White: 'bg-white border border-border',
   Grey:  'bg-zinc-400',
   Blue:  'bg-blue-500',
   Navy:  'bg-blue-900',
 }
+/* eslint-enable no-restricted-syntax */
 
 const BADGE_VARIANT: Record<string, 'default' | 'secondary' | 'destructive'> = {
   New:     'default',
@@ -198,7 +201,7 @@ function ProductCard({ product }: { product: Product }) {
         <div className="mt-auto flex items-center justify-between">
           <span className="text-sm font-semibold">${product.price}</span>
           <div className="flex items-center gap-1.5">
-            <div className={`h-3 w-3 rounded-full ${COLOR_SWATCH[product.color] ?? 'bg-zinc-300'}`} />
+            <div className={`h-3 w-3 rounded-full ${COLOR_SWATCH[product.color] ?? 'bg-muted'}`} />
             <span className="text-[11px] text-muted-foreground">{product.color}</span>
           </div>
         </div>
@@ -244,7 +247,7 @@ function FilterSidebar({
           <label key={c} className="flex cursor-pointer items-center gap-2.5 select-none">
             <Checkbox checked={filters.colors.includes(c)} onCheckedChange={() => onToggle('colors', c)}
               className="h-3.5 w-3.5 rounded-sm" />
-            <div className={`h-3 w-3 rounded-full ${COLOR_SWATCH[c] ?? 'bg-zinc-300'}`} />
+            <div className={`h-3 w-3 rounded-full ${COLOR_SWATCH[c] ?? 'bg-muted'}`} />
             <span className="text-sm">{c}</span>
           </label>
         ))}
