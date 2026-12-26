@@ -195,7 +195,7 @@ function Tab({ active, count, children, onClick, disabled, className }: DataPage
     >
       <span>{children}</span>
       {count !== undefined && (
-        <Badge variant="secondary" className="h-4 px-1.5 py-0 text-[10px]">
+        <Badge variant="secondary" className="h-4 px-1.5 py-0 text-xs">
           {count}
         </Badge>
       )}
@@ -259,7 +259,7 @@ function GroupHeader({
     >
       <div className="min-w-0">
         {title && <h2 className="text-sm font-medium">{title}</h2>}
-        {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+        {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
         {children}
       </div>
       {actions && <div className="flex shrink-0 items-center gap-2">{actions}</div>}

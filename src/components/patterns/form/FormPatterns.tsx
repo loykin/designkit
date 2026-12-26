@@ -39,9 +39,9 @@ export function FormField({ label, htmlFor, error, helperText, className, childr
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
       {error ? (
-        <p className="text-xs text-destructive">{error}</p>
+        <p className="text-sm text-destructive">{error}</p>
       ) : helperText ? (
-        <p className="text-xs text-muted-foreground">{helperText}</p>
+        <p className="text-sm text-muted-foreground">{helperText}</p>
       ) : null}
     </div>
   )
@@ -83,7 +83,7 @@ export function FormActions({
       )}
     >
       {status && (
-        <p className="text-xs text-muted-foreground" role="status">
+        <p className="text-sm text-muted-foreground" role="status">
           {status}
         </p>
       )}

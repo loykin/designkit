@@ -28,7 +28,7 @@ export function FormInlineBodyTemplateDemo({ theme, topBarShow, topBarVariant, t
           <DataBodyTemplate.Row label="Username">
             <div className="flex items-center gap-2">
               <Input defaultValue="sarah.kim" className="h-8 text-sm" />
-              <Badge variant="outline" className="text-[10px] h-6 shrink-0">
+              <Badge variant="outline" className="text-xs h-6 shrink-0">
                 Available
               </Badge>
             </div>

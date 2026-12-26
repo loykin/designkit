@@ -104,7 +104,7 @@ export function FormWizardBodyTemplate({
                   <div className="mb-5">
                     <h2 className="text-sm font-semibold">{current.title}</h2>
                     {current.description && (
-                      <p className="mt-1 text-xs text-muted-foreground">{current.description}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{current.description}</p>
                     )}
                   </div>
                   {current.content}
@@ -116,7 +116,7 @@ export function FormWizardBodyTemplate({
               <div className="mb-5">
                 <h2 className="text-sm font-semibold">{current.title}</h2>
                 {current.description && (
-                  <p className="mt-1 text-xs text-muted-foreground">{current.description}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{current.description}</p>
                 )}
               </div>
               {current.content}

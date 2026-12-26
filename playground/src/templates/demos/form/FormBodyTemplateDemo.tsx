@@ -70,7 +70,7 @@ export function FormBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBarB
             <div key={item.label} className="flex items-center justify-between py-3">
               <div>
                 <p className="text-sm font-medium">{item.label}</p>
-                <p className="text-xs text-muted-foreground">{item.sub}</p>
+                <p className="text-sm text-muted-foreground">{item.sub}</p>
               </div>
               <Switch defaultChecked={item.on} />
             </div>
@@ -105,7 +105,7 @@ export function FormBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBarB
           <div className="flex items-center justify-between p-3 rounded-(--radius) border">
             <div>
               <p className="text-sm font-medium">Two-Factor Authentication</p>
-              <p className="text-xs text-muted-foreground">Require OTP on every login</p>
+              <p className="text-sm text-muted-foreground">Require OTP on every login</p>
             </div>
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="text-xs">Disabled</Badge>
@@ -124,7 +124,7 @@ export function FormBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBarB
         <div className="flex items-center justify-between p-3 rounded-(--radius) border border-destructive/40 bg-destructive/5">
           <div>
             <p className="text-sm font-medium">Delete Account</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Permanently delete your account and all data.
             </p>
           </div>

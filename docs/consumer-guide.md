@@ -153,9 +153,9 @@ Dark mode is class-based across kits. Use `.dark`, matching Tailwind's
 `@custom-variant dark (&:is(.dark *))`; do not mix in `prefers-color-scheme`
 for package defaults unless the consuming app explicitly owns that behavior.
 
-DesignKit's dark defaults come from a 12-step neutral scale (Radix `slateDark`, with darker text steps)
+DesignKit's dark defaults come from a 12-step neutral scale (Radix `slateDark`, with a darker step 12)
 and an accent scale built from the configured primary hue. Body text reads at
-about APCA Lc 78 on `--card` and `--muted-foreground` at about Lc 53. An app that
+about APCA Lc 85 on `--card` and `--muted-foreground` at about Lc 60. An app that
 sets its own dark tokens should keep surfaces, borders and text in one hue
 family, keep a gap of at least Lc 24 between body and secondary text, and lift
 `--primary` for dark surfaces.

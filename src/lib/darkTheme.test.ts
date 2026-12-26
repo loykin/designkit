@@ -77,16 +77,18 @@ describe('neutral scale contract', () => {
     }
   })
 
-  it('keeps body and secondary text readable and clearly apart on surfaces', () => {
-    for (const surface of [1, 2]) {
-      expect(lc(12, surface) - lc(11, surface)).toBeGreaterThanOrEqual(24)
+  it('keeps 14px body text between Lc 80 and Lc 90 on every text surface', () => {
+    for (const surface of [1, 2, 3, 4]) {
+      expect(lc(12, surface)).toBeGreaterThanOrEqual(80)
+      expect(lc(12, surface)).toBeLessThanOrEqual(90)
     }
-    for (const surface of [1, 2, 3, 4]) expect(lc(11, surface)).toBeGreaterThanOrEqual(50)
   })
 
-  it('keeps body text at Lc 75 on every text surface, and not brighter than needed', () => {
-    for (const surface of [1, 2, 3, 4]) expect(lc(12, surface)).toBeGreaterThanOrEqual(75)
-    expect(lc(12, 2)).toBeLessThanOrEqual(80)
+  it('keeps secondary text at Lc 60 on page and card, and clearly below body text', () => {
+    for (const surface of [1, 2]) {
+      expect(lc(11, surface)).toBeGreaterThanOrEqual(60)
+      expect(lc(12, surface) - lc(11, surface)).toBeGreaterThanOrEqual(24)
+    }
   })
 
   it.each([3, 4])('keeps text readable on fill step %s', (fill) => {

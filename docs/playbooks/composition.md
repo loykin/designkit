@@ -67,6 +67,21 @@ console error when it detects nesting (`src/components/templates/datapage/DataPa
 Why: [decisions/0007](../decisions/0007-dense-screen-text-and-tables.md). No test enforces this; it is
 caught in review and in the visual tests ([verification.md](verification.md)).
 
+## Text size
+
+| Text | Size | Colour in dark mode |
+|---|---|---|
+| Values, table cells, paragraphs, field input | 14px or more | step 12 (`foreground`) |
+| Sentences that support other text: description, helper text, error | 14px | step 11 (`muted-foreground`) or a status colour |
+| Read at a glance: timestamp, count, breadcrumb, badge, short label above a value | 12px | step 11 or 12 |
+
+- **Don't** make a sentence both smaller and dimmer. **Because** small text needs more contrast, not
+  less.
+- **Don't** use text below 12px.
+
+Why: [decisions/0009](../decisions/0009-text-contrast-follows-size-and-role.md). Check:
+`src/components/textSize.test.ts` covers `src/components` except `ui/`; demos are caught in review.
+
 ## Forms and detail screens
 
 - **Do** put the fields of a section in `FormFields`, and each field in `FormField`. **Because** they own

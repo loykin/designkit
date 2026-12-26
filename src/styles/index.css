@@ -155,17 +155,17 @@
 .dark {
   /* Copy of buildDarkPalette() in src/lib/darkTheme.ts; darkTheme.test.ts keeps them equal. */
   --designkit-background: oklch(0.179 0.0041 286);
-  --designkit-foreground: oklch(0.862 0.0029 265);
+  --designkit-foreground: oklch(0.900 0.0029 265);
   --designkit-card: oklch(0.213 0.0042 264);
-  --designkit-card-foreground: oklch(0.862 0.0029 265);
+  --designkit-card-foreground: oklch(0.900 0.0029 265);
   --designkit-popover: oklch(0.252 0.0058 271);
-  --designkit-popover-foreground: oklch(0.862 0.0029 265);
+  --designkit-popover-foreground: oklch(0.900 0.0029 265);
   --designkit-secondary: oklch(0.252 0.0058 271);
-  --designkit-secondary-foreground: oklch(0.862 0.0029 265);
+  --designkit-secondary-foreground: oklch(0.900 0.0029 265);
   --designkit-muted: oklch(0.252 0.0058 271);
-  --designkit-muted-foreground: oklch(0.724 0.0096 258);
+  --designkit-muted-foreground: oklch(0.769 0.0096 258);
   --designkit-accent: oklch(0.283 0.0070 248);
-  --designkit-accent-foreground: oklch(0.862 0.0029 265);
+  --designkit-accent-foreground: oklch(0.900 0.0029 265);
   --designkit-border: oklch(0.347 0.0103 254);
   --designkit-input: oklch(0.399 0.0121 253);
   --designkit-primary: oklch(0.922 0 0);

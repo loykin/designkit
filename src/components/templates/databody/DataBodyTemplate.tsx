@@ -301,7 +301,7 @@ function renderGroupProps(props: DataBodyGroupProps) {
                   {title}
                 </h2>
               )}
-              {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+              {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
             </div>
             {actions && <div>{actions}</div>}
           </div>
@@ -327,7 +327,7 @@ function renderGroupProps(props: DataBodyGroupProps) {
       >
         <div>
           <p className={cn('text-sm font-medium', danger && 'text-destructive')}>{title}</p>
-          {description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
+          {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
           {actions && <div className="mt-2">{actions}</div>}
         </div>
         <div className="sm:col-span-2">
@@ -350,7 +350,7 @@ function renderGroupProps(props: DataBodyGroupProps) {
                   {title}
                 </h2>
               )}
-              {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+              {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
             </div>
             {actions && <div>{actions}</div>}
           </div>
@@ -368,7 +368,7 @@ function renderGroupProps(props: DataBodyGroupProps) {
       <div className="flex items-start justify-between">
         <div>
           <h2 className={cn('text-sm font-semibold', danger && 'text-destructive')}>{title}</h2>
-          {description && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
+          {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
         </div>
         {actions && <div>{actions}</div>}
       </div>
@@ -399,7 +399,7 @@ function DataBodyField({ label, description, children }: DataBodyFieldProps) {
     >
       <div className="pt-0.5">
         <span className="text-xs text-muted-foreground">{label}</span>
-        {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+        {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
       </div>
       <div className="min-w-0 text-sm">{children}</div>
     </div>
@@ -428,7 +428,7 @@ function DataBodyRow({ label, description, required, children }: DataBodyRowProp
           <span className="text-sm font-medium">{label}</span>
           {required && <span className="text-destructive text-xs leading-none">*</span>}
         </div>
-        {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+        {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
       </div>
       <div className={cn('min-w-0', !description && 'flex items-center')}>{children}</div>
     </div>

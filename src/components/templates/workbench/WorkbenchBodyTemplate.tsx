@@ -294,7 +294,7 @@ function WorkbenchBodyTemplateRoot({
                 </div>
               )}
               {description && (
-                <p className="mt-0.5 truncate text-xs text-muted-foreground">{description}</p>
+                <p className="mt-0.5 truncate text-sm text-muted-foreground">{description}</p>
               )}
             </div>
             {(headerRight || actions) && (
@@ -487,7 +487,7 @@ function WorkbenchSection({ title, description, actions, className, children }: 
                 {title}
               </h3>
             )}
-            {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+            {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
           </div>
           {actions && <div className="shrink-0">{actions}</div>}
         </div>

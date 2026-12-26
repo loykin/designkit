@@ -55,10 +55,10 @@ export const DashboardPanel = forwardRef<HTMLDivElement, DashboardPanelProps>(
             )}
             <div className="min-w-0 flex-1">
               {title && (
-                <p className="truncate text-xs font-medium text-card-foreground">{title}</p>
+                <p className="truncate text-sm font-medium text-card-foreground">{title}</p>
               )}
               {description && (
-                <p className="truncate text-[11px] text-muted-foreground">{description}</p>
+                <p className="truncate text-sm text-muted-foreground">{description}</p>
               )}
             </div>
             {headerRight && (
@@ -77,7 +77,7 @@ export const DashboardPanel = forwardRef<HTMLDivElement, DashboardPanelProps>(
           )}
           {error && (
             <div className="flex h-full items-center justify-center">
-              <p className="text-xs text-destructive">{error}</p>
+              <p className="text-sm text-destructive">{error}</p>
             </div>
           )}
           {!error && children}
@@ -121,7 +121,7 @@ export function DashboardBodyTemplate({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
               {title && <h1 className="text-sm font-semibold truncate">{title}</h1>}
-              {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+              {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
             </div>
             {toolbar && <div className="flex items-center gap-2 shrink-0">{toolbar}</div>}
           </div>

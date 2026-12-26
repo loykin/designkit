@@ -116,7 +116,7 @@ const steps: FormWizardStep[] = [
             <div key={item.label} className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium">{item.label}</p>
-                <p className="text-xs text-muted-foreground">{item.desc}</p>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
               </div>
               <Switch defaultChecked={item.on} />
             </div>
@@ -141,7 +141,7 @@ const steps: FormWizardStep[] = [
             <div key={row.label} className="flex items-center justify-between px-4 py-2.5">
               <span className="text-xs text-muted-foreground w-28 shrink-0">{row.label}</span>
               <span className="text-sm font-medium flex-1">{row.value}</span>
-              <Badge variant="outline" className="text-[10px] h-5">
+              <Badge variant="outline" className="text-xs h-5">
                 Edit
               </Badge>
             </div>

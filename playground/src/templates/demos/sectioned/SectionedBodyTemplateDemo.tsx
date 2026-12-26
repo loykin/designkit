@@ -24,7 +24,7 @@ export function SectionedBodyTemplateDemo({ theme, topBarShow, topBarVariant, to
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium">Public profile</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-sm text-muted-foreground">
                     Allow discovery in organization search.
                   </p>
                 </div>

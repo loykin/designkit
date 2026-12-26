@@ -1,6 +1,6 @@
 # 0007. Dark body text and table rows follow data-heavy products
 
-- Status: Accepted; reasoning about body text corrected by [0008](0008-secondary-text-and-form-column.md)
+- Status: Accepted; text colour replaced by [0009](0009-text-contrast-follows-size-and-role.md)
 - Date: 2026-12-26
 
 ## Context

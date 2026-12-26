@@ -74,7 +74,7 @@ function MobileNavSheet({
         <nav className="flex flex-col gap-0.5 p-2">
           {navigation.map((group) => (
             <Fragment key={group.label}>
-              <span className="px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wide text-muted-foreground first:pt-1">
+              <span className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground first:pt-1">
                 {group.label}
               </span>
               {group.items.map((item) => {

@@ -26,7 +26,7 @@ function PaneHeader({ title, right }: { title: string; right?: ReactNode }) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="grid gap-1.5">
-      <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
+      <span className="text-xs font-medium text-muted-foreground">{label}</span>
       {children}
     </label>
   )
@@ -40,7 +40,7 @@ export function PanelPreview() {
       <div className="flex h-full flex-col overflow-hidden rounded-(--radius) border bg-card">
         <div className="flex h-9 shrink-0 items-center justify-between border-b px-3">
           <span className="text-xs font-medium">Request latency</span>
-          <span className="text-[11px] text-muted-foreground">now-6h to now</span>
+          <span className="text-xs text-muted-foreground">now-6h to now</span>
         </div>
         <div className="relative min-h-0 flex-1 p-4">
           <div className="absolute inset-x-4 top-1/4 border-t border-dashed" />
@@ -95,7 +95,7 @@ export function PanelInspector() {
             <Input defaultValue="milliseconds" className="h-8 text-xs" />
           </Field>
           <div className="flex items-center justify-between gap-3">
-            <span className="text-[11px] font-medium text-muted-foreground">Show points</span>
+            <span className="text-xs font-medium text-muted-foreground">Show points</span>
             <Switch defaultChecked />
           </div>
         </WorkbenchBodyTemplate.Section>
@@ -131,7 +131,7 @@ export function QueryPane() {
       />
       <div className="grid min-h-0 flex-1 grid-cols-[14rem_minmax(0,1fr)]">
         <div className="border-r p-3">
-          <div className="mb-2 text-[11px] font-medium text-muted-foreground">Data source</div>
+          <div className="mb-2 text-xs font-medium text-muted-foreground">Data source</div>
           <Select defaultValue="prometheus">
             <SelectTrigger className="h-8 text-xs">
               <SelectValue />
@@ -178,7 +178,7 @@ export function SchemaBrowser() {
             </div>
             <div className="py-1">
               {(columns as string[]).map((column) => (
-                <div key={column} className="px-7 py-1 text-[11px] text-muted-foreground">
+                <div key={column} className="px-7 py-1 text-xs text-muted-foreground">
                   {column}
                 </div>
               ))}
@@ -196,7 +196,7 @@ export function SqlEditor() {
       <PaneHeader
         title="retention.sql"
         right={
-          <Badge variant="outline" className="h-5 rounded-md px-1.5 text-[10px]">
+          <Badge variant="outline" className="h-5 rounded-md px-1.5 text-xs">
             Postgres
           </Badge>
         }
@@ -231,7 +231,7 @@ export function ResultsPane() {
     <div className="flex h-full flex-col bg-background">
       <PaneHeader
         title="Results"
-        right={<span className="text-[11px] text-muted-foreground">4 rows in 182 ms</span>}
+        right={<span className="text-xs text-muted-foreground">4 rows in 182 ms</span>}
       />
       <div className="min-h-0 flex-1 overflow-auto">
         <table className="w-full text-left text-xs">

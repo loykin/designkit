@@ -151,7 +151,7 @@ async function queryProducts(params: QueryParams): Promise<QueryResult<Product>>
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-2">
-      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{title}</p>
+      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</p>
       <div className="space-y-2">{children}</div>
     </div>
   )
@@ -172,7 +172,7 @@ function StarRating({ value }: { value: number }) {
       {Array.from({ length: 5 }, (_, i) => (
         <Star key={i} className={`h-2.5 w-2.5 ${i < Math.round(value) ? 'fill-amber-400 text-amber-400' : 'fill-muted text-muted'}`} />
       ))}
-      <span className="ml-1 text-[11px] text-muted-foreground">{value}</span>
+      <span className="ml-1 text-xs text-muted-foreground">{value}</span>
     </div>
   )
 }
@@ -187,7 +187,7 @@ function ProductCard({ product }: { product: Product }) {
         {product.badge && (
           <Badge
             variant={BADGE_VARIANT[product.badge]}
-            className="absolute top-2 right-2 text-[10px] px-1.5 py-0"
+            className="absolute top-2 right-2 text-xs px-1.5 py-0"
           >
             {product.badge}
           </Badge>
@@ -195,14 +195,14 @@ function ProductCard({ product }: { product: Product }) {
       </div>
       <CardContent className="flex flex-1 flex-col gap-2 p-3">
         <div>
-          <p className="text-[11px] text-muted-foreground">{product.brand}</p>
+          <p className="text-xs text-muted-foreground">{product.brand}</p>
           <p className="text-sm font-medium leading-tight">{product.name}</p>
         </div>
         <div className="mt-auto flex items-center justify-between">
           <span className="text-sm font-semibold">${product.price}</span>
           <div className="flex items-center gap-1.5">
             <div className={`h-3 w-3 rounded-full ${COLOR_SWATCH[product.color] ?? 'bg-muted'}`} />
-            <span className="text-[11px] text-muted-foreground">{product.color}</span>
+            <span className="text-xs text-muted-foreground">{product.color}</span>
           </div>
         </div>
         <StarRating value={product.rating} />

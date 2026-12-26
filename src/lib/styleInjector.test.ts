@@ -60,8 +60,8 @@ describe('buildTemplateTheme', () => {
       '--designkit-input': 'oklch(0.399 0.0121 253)',
       '--input': 'oklch(0.399 0.0121 253)',
       '--background': 'oklch(0.179 0.0041 286)',
-      '--foreground': 'oklch(0.862 0.0029 265)',
-      '--muted-foreground': 'oklch(0.724 0.0096 258)',
+      '--foreground': 'oklch(0.900 0.0029 265)',
+      '--muted-foreground': 'oklch(0.769 0.0096 258)',
     })
   })
 })

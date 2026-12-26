@@ -64,7 +64,7 @@ function ProductGallery() {
           Hero media
         </div>
         <div className="text-[9rem]">👟</div>
-        <div className="absolute bottom-4 right-4 grid grid-cols-3 gap-2 text-[10px] text-muted-foreground">
+        <div className="absolute bottom-4 right-4 grid grid-cols-3 gap-2 text-xs text-muted-foreground">
           <span className="rounded-full bg-background/80 px-2 py-1">Mesh</span>
           <span className="rounded-full bg-background/80 px-2 py-1">Air</span>
           <span className="rounded-full bg-background/80 px-2 py-1">270</span>
@@ -100,7 +100,7 @@ export function ProductAsideSlot() {
             <div key={location} className="flex items-center justify-between gap-3">
               <span className="text-muted-foreground">{location}</span>
               <span>{count}</span>
-              <StatusBadge tone={status === 'Low' ? 'warning' : 'neutral'} className="h-5 text-[10px]">
+              <StatusBadge tone={status === 'Low' ? 'warning' : 'neutral'} className="h-5 text-xs">
                 {status}
               </StatusBadge>
             </div>

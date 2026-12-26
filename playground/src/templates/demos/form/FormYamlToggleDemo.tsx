@@ -116,7 +116,7 @@ function AccessSection() {
         <div className="flex items-center justify-between gap-4 py-1">
           <div>
             <p className="text-sm font-medium">Active account</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Inactive members cannot sign in to the workspace.
             </p>
           </div>
@@ -160,7 +160,7 @@ function YamlSection({ onApplied }: { onApplied: () => void }) {
         className="h-40 w-full resize-none rounded-(--radius) border border-border bg-muted/25 p-3 font-mono text-xs leading-5 outline-none"
       />
       <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground" role="status">
+        <p className="text-sm text-muted-foreground" role="status">
           {dirty ? 'Unapplied YAML changes.' : 'In sync with the Form tab.'}
         </p>
         <Button

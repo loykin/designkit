@@ -95,7 +95,7 @@ function Author({ name, initials, role }: { name: string; initials: string; role
         <div className="flex items-center gap-2">
           <span className="text-sm font-medium">{name}</span>
           {role && (
-            <Badge variant="outline" className="h-4 text-[10px]">
+            <Badge variant="outline" className="h-4 text-xs">
               {role}
             </Badge>
           )}

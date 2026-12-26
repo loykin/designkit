@@ -10,9 +10,10 @@ decision is not rewritten: to change it, write a new one and mark the old one `S
 | [0003](0003-three-component-tiers.md) | Components form three tiers: ui primitives, patterns, page templates | Accepted |
 | [0004](0004-ui-primitives-are-not-edited.md) | shadcn-derived ui primitives are not edited to satisfy a call site | Accepted |
 | [0005](0005-one-page-template-per-route.md) | A route renders one page-level template; templates are not nested | Accepted |
-| [0006](0006-dark-colour-scales.md) | Dark colours come from 12-step scales with one use per step | Accepted; step 12 changed by 0007, step 11 by 0008 |
-| [0007](0007-dense-screen-text-and-tables.md) | Dark body text and table rows follow data-heavy products | Accepted; reasoning corrected by 0008 |
-| [0008](0008-secondary-text-and-form-column.md) | Dimmer secondary text, and one width and spacing for form fields | Accepted |
+| [0006](0006-dark-colour-scales.md) | Dark colours come from 12-step scales with one use per step | Accepted; step 12 changed by 0009 |
+| [0007](0007-dense-screen-text-and-tables.md) | Dark body text and table rows follow data-heavy products | Accepted; text colour replaced by 0009 |
+| [0008](0008-secondary-text-and-form-column.md) | Dimmer secondary text, and one width and spacing for form fields | Accepted; text colours replaced by 0009 |
+| [0009](0009-text-contrast-follows-size-and-role.md) | Text contrast follows size and role | Accepted |
 
 ## Template
 

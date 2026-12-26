@@ -13,9 +13,10 @@ All notable changes to `@loykin/designkit` are documented here.
 - `FormField` labels are 14px instead of 12px, and `FormActions` buttons use the
   default button size.
 - Dimmed dark body text (`--foreground` and the other `*-foreground` tokens) to
-  `oklch(0.862 0.0029 265)`, about APCA Lc 78 on `--card`, and dark secondary text
-  (`--muted-foreground`) to `oklch(0.724 0.0096 258)`, about Lc 53. See
-  `docs/decisions/0007-dense-screen-text-and-tables.md` and `0008`.
+  `oklch(0.900 0.0029 265)`, about APCA Lc 85 on `--card`. See
+  `docs/decisions/0009-text-contrast-follows-size-and-role.md`.
+- Descriptions, field messages, dashboard panel titles and `PanelTemplate.Row` are
+  14px instead of 12px or less. No component text is below 12px.
 - Darkened light-mode `--destructive` to `oklch(0.541 0.245 27.325)`. Status text
   now reaches 4.5:1 on its own fill in both modes.
 - Rebuilt the dark theme on 12-step colour scales with one use per step: Radix

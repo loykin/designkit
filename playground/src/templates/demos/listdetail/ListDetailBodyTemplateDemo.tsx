@@ -71,7 +71,7 @@ function IssueList({ selected, onSelect }: { selected: string | null; onSelect: 
             {statusIcon[issue.status]}
             <span className="truncate text-sm font-medium">{issue.title}</span>
           </div>
-          <div className="flex items-center gap-2 text-[11px] text-muted-foreground pl-5">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground pl-5">
             <span className="flex items-center gap-1">{priorityIcon[issue.priority]}{issue.priority}</span>
             <span>·</span>
             <span>{issue.assignee}</span>
@@ -94,7 +94,7 @@ function IssueDetail({ issue, onBack }: { issue: Issue; onBack: () => void }) {
           <ChevronLeft className="h-4 w-4" /> Back
         </Button>
         <span className="text-xs text-muted-foreground font-mono">{issue.id}</span>
-        <StatusBadge tone={statusTone[issue.status]} className="capitalize text-[10px] px-1.5 py-0">
+        <StatusBadge tone={statusTone[issue.status]} className="capitalize text-xs px-1.5 py-0">
           {issue.status.replace('-', ' ')}
         </StatusBadge>
       </div>

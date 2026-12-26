@@ -96,7 +96,7 @@ const AccessSection = memo(function AccessSection() {
         <div className="flex items-center justify-between gap-4 py-1">
           <div>
             <p className="text-sm font-medium">Active account</p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-sm text-muted-foreground">
               Inactive members cannot sign in to the workspace.
             </p>
           </div>

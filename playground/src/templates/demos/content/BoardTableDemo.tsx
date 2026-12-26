@@ -301,12 +301,12 @@ const columns: DataGridColumnDef<BoardTopic>[] = [
               <Video className="size-3.5 shrink-0 text-muted-foreground" />
             )}
             {topic.status === 'resolved' && (
-              <Badge variant="secondary" className="hidden h-5 px-1.5 text-[10px] sm:inline-flex">
+              <Badge variant="secondary" className="hidden h-5 px-1.5 text-xs sm:inline-flex">
                 Solved
               </Badge>
             )}
           </div>
-          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground sm:hidden">
+          <span className="mt-0.5 block truncate text-xs text-muted-foreground sm:hidden">
             {topic.category} · {topic.author} · {topic.views.toLocaleString()} views ·{' '}
             {topic.updatedAt}
           </span>

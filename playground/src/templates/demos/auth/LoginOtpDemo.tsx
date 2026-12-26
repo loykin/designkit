@@ -47,7 +47,7 @@ export function LoginOtpDemo({
               />
             ))}
           </div>
-          <p className="text-xs text-muted-foreground text-center">
+          <p className="text-sm text-muted-foreground text-center">
             Didn't receive it?{' '}
             <a href="#" className="text-foreground hover:underline">
               Resend code
@@ -60,7 +60,7 @@ export function LoginOtpDemo({
 
         <a
           href="#"
-          className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          className="flex items-center justify-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to sign in

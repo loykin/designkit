@@ -215,7 +215,7 @@ function RunPanel({ run }: { run: PipelineRun }) {
                 {step.name}
               </span>
               {step.duration && (
-                <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                <span className="shrink-0 font-mono text-xs text-muted-foreground">
                   {step.duration}
                 </span>
               )}
@@ -239,18 +239,18 @@ function RunRow({ run, onOpen }: { run: PipelineRun; onOpen: (run: PipelineRun) 
       <span className="shrink-0">{STATUS_ICON[run.status]}</span>
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{run.pipeline}</p>
-        <p className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
+        <p className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
           {run.branch} · {run.commit}
         </p>
       </div>
       <div className="hidden shrink-0 items-center gap-2 sm:flex">
-        <StatusBadge tone={statusTone[run.status]} className="text-[10px] px-1.5 py-0">
+        <StatusBadge tone={statusTone[run.status]} className="text-xs px-1.5 py-0">
           {STATUS_LABEL[run.status]}
         </StatusBadge>
       </div>
       <div className="shrink-0 text-right">
         <p className="font-mono text-xs text-muted-foreground">{run.duration}</p>
-        <p className="mt-0.5 text-[10px] text-muted-foreground">{run.triggeredBy}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground">{run.triggeredBy}</p>
       </div>
     </button>
   )

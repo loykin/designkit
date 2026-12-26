@@ -183,7 +183,7 @@ export function StyleControls({ activeTemplate }: { activeTemplate: PlaygroundTe
                     type="button"
                     onClick={() => setGlobal({ density: item.id })}
                     className={[
-                      'h-7 rounded-[calc(var(--radius)-2px)] px-2 text-[11px] transition-colors',
+                      'h-7 rounded-[calc(var(--radius)-2px)] px-2 text-xs transition-colors',
                       g.density === item.id
                         ? 'bg-background text-foreground shadow-sm'
                         : 'text-muted-foreground hover:text-foreground',
@@ -244,7 +244,7 @@ export function StyleControls({ activeTemplate }: { activeTemplate: PlaygroundTe
                         toolbarHeight: undefined,
                       })
                     }
-                    className="h-5 px-1 text-[10px] text-muted-foreground"
+                    className="h-5 px-1 text-xs text-muted-foreground"
                   >
                     reset
                   </Button>
@@ -280,7 +280,7 @@ export function StyleControls({ activeTemplate }: { activeTemplate: PlaygroundTe
                       })
                     }
                     className={[
-                      'h-7 rounded-[calc(var(--radius)-2px)] px-2 text-[11px] transition-colors',
+                      'h-7 rounded-[calc(var(--radius)-2px)] px-2 text-xs transition-colors',
                       (ov.density ?? g.density) === item.id
                         ? 'bg-background text-foreground shadow-sm'
                         : 'text-muted-foreground hover:text-foreground',

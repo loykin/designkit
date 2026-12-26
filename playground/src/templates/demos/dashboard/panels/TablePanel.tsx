@@ -50,7 +50,7 @@ const SERVICE_COLUMNS: DataGridColumnDef<ServiceRow>[] = [
     cell: ({ row }) => {
       const v = row.original.status
       return (
-        <StatusBadge tone={statusTone[v.toLowerCase()] ?? 'neutral'} className="text-[10px] px-1.5 py-0 capitalize">
+        <StatusBadge tone={statusTone[v.toLowerCase()] ?? 'neutral'} className="text-xs px-1.5 py-0 capitalize">
           {v}
         </StatusBadge>
       )

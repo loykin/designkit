@@ -147,7 +147,7 @@ function ToolCallBlock({ name, input }: { name: string; input?: unknown }) {
         <span className="font-sans font-medium">{name}</span>
       </div>
       {input !== undefined && (
-        <pre className="text-[11px] leading-relaxed overflow-x-auto whitespace-pre-wrap wrap-break-word text-foreground">
+        <pre className="text-xs leading-relaxed overflow-x-auto whitespace-pre-wrap wrap-break-word text-foreground">
           {typeof input === 'object' && input !== null && 'sql' in input
             ? String((input as { sql: unknown }).sql)
             : JSON.stringify(input, null, 2)}
@@ -281,7 +281,7 @@ function SessionList({ sessions, activeId, onSelect, onNew }: {
               <MessageSquare className="h-3 w-3 shrink-0 text-muted-foreground" />
               <p className="text-xs font-medium truncate">{s.title}</p>
             </div>
-            <p className="text-[11px] text-muted-foreground truncate pl-5">{s.preview}</p>
+            <p className="text-xs text-muted-foreground truncate pl-5">{s.preview}</p>
           </button>
         ))}
       </div>
@@ -335,7 +335,7 @@ export function AgentChatDemo({ theme }: { theme?: React.CSSProperties }) {
           variant="default"
           left={
             <div className="flex items-center gap-2">
-              <Badge variant="secondary" className="text-[10px] px-1.5 py-0 gap-1">
+              <Badge variant="secondary" className="text-xs px-1.5 py-0 gap-1">
                 <span className="h-1.5 w-1.5 rounded-full bg-success inline-block" />
                 Data Agent
               </Badge>

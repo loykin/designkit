@@ -71,7 +71,7 @@ export function FormStackedBodyTemplateDemo({ theme, topBarShow, topBarVariant, 
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium">Compact mode</p>
-                <p className="text-xs text-muted-foreground">Reduce spacing across the interface.</p>
+                <p className="text-sm text-muted-foreground">Reduce spacing across the interface.</p>
               </div>
               <Switch />
             </div>
@@ -96,7 +96,7 @@ export function FormStackedBodyTemplateDemo({ theme, topBarShow, topBarVariant, 
             <div key={item.label} className="flex items-center justify-between">
               <div>
                 <p className="text-sm font-medium">{item.label}</p>
-                <p className="text-xs text-muted-foreground">{item.desc}</p>
+                <p className="text-sm text-muted-foreground">{item.desc}</p>
               </div>
               <Switch defaultChecked={item.on} />
             </div>
@@ -114,7 +114,7 @@ export function FormStackedBodyTemplateDemo({ theme, topBarShow, topBarVariant, 
           <div className="flex items-center justify-between rounded-[var(--radius)] border border-destructive/40 bg-destructive/5 px-4 py-3">
             <div>
               <p className="text-sm font-medium">Delete Account</p>
-              <p className="text-xs text-muted-foreground">Permanently remove all your data.</p>
+              <p className="text-sm text-muted-foreground">Permanently remove all your data.</p>
             </div>
             <Button type="button" variant="destructive" className="ml-4 shrink-0">
               Delete

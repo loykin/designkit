@@ -39,7 +39,7 @@ export function LoginBodyTemplateDemo({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="password">Password</Label>
-              <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
+              <a href="#" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 Forgot password?
               </a>
             </div>
@@ -47,7 +47,7 @@ export function LoginBodyTemplateDemo({
           </div>
           <div className="flex items-center gap-2">
             <Checkbox id="remember" />
-            <Label htmlFor="remember" className="text-xs font-normal text-muted-foreground cursor-pointer">
+            <Label htmlFor="remember" className="text-sm font-normal text-muted-foreground cursor-pointer">
               Remember me for 30 days
             </Label>
           </div>
@@ -55,7 +55,7 @@ export function LoginBodyTemplateDemo({
 
         <Button type="submit" className="w-full h-9">Sign in</Button>
 
-        <p className="text-center text-xs text-muted-foreground">
+        <p className="text-center text-sm text-muted-foreground">
           Don't have an account?{' '}
           <a href="#" className="text-foreground hover:underline">
             Sign up

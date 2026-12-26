@@ -39,11 +39,11 @@ function PanelTemplateSection({
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             {title && (
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {title}
               </p>
             )}
-            {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+            {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
           </div>
           {actions && <div className="shrink-0">{actions}</div>}
         </div>
@@ -56,8 +56,8 @@ function PanelTemplateSection({
 function PanelTemplateRow({ label, children, className }: PanelTemplateRowProps) {
   return (
     <div className={cn('grid grid-cols-[6rem_minmax(0,1fr)] gap-3', className)}>
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="min-w-0 break-words font-mono text-xs">{children}</dd>
+      <dt className="text-sm text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 break-words font-mono text-sm">{children}</dd>
     </div>
   )
 }
@@ -77,7 +77,7 @@ function PanelTemplateRoot({
       {(title || eyebrow || actions) && (
         <div className="shrink-0 px-4 py-3">
           {eyebrow && (
-            <p className="mb-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+            <p className="mb-0.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">
               {eyebrow}
             </p>
           )}

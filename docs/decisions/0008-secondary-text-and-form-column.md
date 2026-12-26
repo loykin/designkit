@@ -1,6 +1,6 @@
 # 0008. Dimmer secondary text, and one width and spacing for form fields
 
-- Status: Accepted
+- Status: Accepted; text colours replaced by [0009](0009-text-contrast-follows-size-and-role.md)
 - Date: 2026-12-26
 - Corrects the reasoning in [0007](0007-dense-screen-text-and-tables.md); its values stay.
 

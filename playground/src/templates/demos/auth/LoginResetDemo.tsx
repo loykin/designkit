@@ -44,7 +44,7 @@ export function LoginResetDemo({
           </FormField>
           <div className="space-y-1.5 pt-1">
             {['At least 8 characters', 'One uppercase letter', 'One number'].map((rule) => (
-              <div key={rule} className="flex items-center gap-2 text-xs text-muted-foreground">
+              <div key={rule} className="flex items-center gap-2 text-sm text-muted-foreground">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
                 {rule}
               </div>

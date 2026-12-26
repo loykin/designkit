@@ -6,7 +6,7 @@
 
 ## Dark colours come from two scales
 
-`src/lib/darkTheme.ts` holds a neutral scale (Radix `slateDark`, with darker text steps 11 and 12) and an accent scale built from the
+`src/lib/darkTheme.ts` holds a neutral scale (Radix `slateDark`, with a darker step 12) and an accent scale built from the
 configured primary hue. Each has 12 steps, and each step has one use.
 
 | Step | Use | Neutral tokens | Accent tokens |
@@ -37,8 +37,10 @@ To colour something new in dark mode:
   see on dark surfaces.
 - **Do** put tables on `card`. GridKit defaults to `background`; the override is in
   [consumer-guide.md](../consumer-guide.md) "Shared Token Contract".
-- **Don't** brighten step 12 to make text stand out; use size or weight. **Because** near-white text
-  was reported as glaring, and Lc 78 on `card` is already above the APCA minimum for body text.
+- **Do** keep step 12 between Lc 80 and Lc 90 on steps 1 to 4. **Because** 14px text needs about 80, and
+  dark mode should not go above 90. Make text stand out with size or weight, not brightness.
+- **Do** keep step 11 at Lc 60 or more on steps 1 and 2. If the two text steps look too alike, move step
+  12, not step 11. **Because** step 11 is also used for small text, which needs more contrast.
 - **Do** use step 11 for text that supports other text and step 12 for text people came to read.
   **Because** the gap between them carries the hierarchy.
 - **Do** keep the `.dark` blocks of `src/styles/index.css` and `playground/src/index.css` as copies of
@@ -51,7 +53,7 @@ To colour something new in dark mode:
 The playground's Colors page shows both scales, the tokens on each step and the status meanings below. Light values are unchanged. Why:
 [decisions/0006](../decisions/0006-dark-colour-scales.md),
 [0007](../decisions/0007-dense-screen-text-and-tables.md) and
-[0008](../decisions/0008-secondary-text-and-form-column.md).
+[0009](../decisions/0009-text-contrast-follows-size-and-role.md).
 
 Check: `src/lib/darkTheme.test.ts` asserts the step order, one hue family, text contrast on steps 1–4,
 the gap between steps 11 and 12, accent contrast across hues, and the CSS copies.
