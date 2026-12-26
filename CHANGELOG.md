@@ -22,8 +22,8 @@ All notable changes to `@loykin/designkit` are documented here.
   owned the scroll and still does. Embedded GridKit views grow to their
   content; see `docs/guides/commerce-workflow.md`.
 - Raised the minimum versions of runtime dependencies to the current releases
-  within their existing major: `@base-ui/react` ^1.9.0, `lucide-react`
-  ^1.91.0, `tailwind-merge` ^3.7.3, `zustand` ^5.1.0. Peer dependency ranges
+  within their existing major: `@base-ui/react` ^1.10.0, `lucide-react`
+  ^1.96.0, `tailwind-merge` ^3.7.3, `zustand` ^5.1.1. Peer dependency ranges
   (`react` ^19, `react-dom` ^19, `tailwindcss` ^4) are unchanged.
 - Changed the dark theme defaults. Dark text now targets APCA contrast with
   WCAG 2 as a floor (body about Lc 90, `--muted-foreground` at least Lc 60 and
