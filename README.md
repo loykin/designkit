@@ -258,7 +258,7 @@ Dashboard page shell. Provides the chrome — top bar, variable bar, panel grid 
 Requires [`@loykin/dashboardkit`](https://github.com/loykin/dashboardkit) 0.0.6 or newer for the grid and variable system:
 
 ```bash
-npm install @loykin/dashboardkit@^0.0.6 react-grid-layout
+npm install @loykin/dashboardkit@^0.0.6 react-grid-layout@^2.4.0
 ```
 
 Also import DashboardKit's grid CSS in your app:
