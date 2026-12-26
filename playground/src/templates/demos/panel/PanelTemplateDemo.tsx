@@ -6,6 +6,8 @@ import {
   Badge,
   Button,
   cn,
+  StatusBadge,
+  type StatusTone,
 } from '@loykin/designkit'
 import { SidePanelProvider, useSidePanel } from '@loykin/side-panel'
 import {
@@ -138,17 +140,17 @@ const RUNS: PipelineRun[] = [
 // ─── Status helpers ───────────────────────────────────────────────────────────
 
 const STATUS_ICON: Record<RunStatus, React.ReactNode> = {
-  success: <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />,
-  running: <Clock        className="h-3.5 w-3.5 text-blue-500 animate-pulse" />,
+  success: <CheckCircle2 className="h-3.5 w-3.5 text-success" />,
+  running: <Clock        className="h-3.5 w-3.5 text-info animate-pulse" />,
   failed:  <XCircle     className="h-3.5 w-3.5 text-destructive" />,
   queued:  <Circle      className="h-3.5 w-3.5 text-muted-foreground" />,
 }
 
-const STATUS_BADGE_VARIANT: Record<RunStatus, 'default' | 'secondary' | 'destructive' | 'outline'> = {
-  success: 'default',
-  running: 'secondary',
-  failed:  'destructive',
-  queued:  'outline',
+const statusTone: Record<RunStatus, StatusTone> = {
+  success: 'success',
+  running: 'info',
+  failed:  'danger',
+  queued:  'neutral',
 }
 
 const STATUS_LABEL: Record<RunStatus, string> = {
@@ -166,7 +168,7 @@ function RunPanel({ run }: { run: PipelineRun }) {
     <PanelTemplate
       eyebrow={run.id}
       title={run.pipeline}
-      status={<Badge variant={STATUS_BADGE_VARIANT[run.status]}>{STATUS_LABEL[run.status]}</Badge>}
+      status={<StatusBadge tone={statusTone[run.status]}>{STATUS_LABEL[run.status]}</StatusBadge>}
       actions={
         <>
           <Button variant="ghost" size="icon-sm" title="Re-run">
@@ -242,9 +244,9 @@ function RunRow({ run, onOpen }: { run: PipelineRun; onOpen: (run: PipelineRun) 
         </p>
       </div>
       <div className="hidden shrink-0 items-center gap-2 sm:flex">
-        <Badge variant={STATUS_BADGE_VARIANT[run.status]} className="text-[10px] px-1.5 py-0">
+        <StatusBadge tone={statusTone[run.status]} className="text-[10px] px-1.5 py-0">
           {STATUS_LABEL[run.status]}
-        </Badge>
+        </StatusBadge>
       </div>
       <div className="shrink-0 text-right">
         <p className="font-mono text-xs text-muted-foreground">{run.duration}</p>
@@ -285,7 +287,7 @@ function PanelTemplateDemoInner({ theme }: { theme?: React.CSSProperties }) {
               1 failed
             </Badge>
             <Badge variant="secondary" className="gap-1">
-              <Clock className="h-3 w-3 text-blue-500" />
+              <Clock className="h-3 w-3 text-info" />
               1 running
             </Badge>
           </div>

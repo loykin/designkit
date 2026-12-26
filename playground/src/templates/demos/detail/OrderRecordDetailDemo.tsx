@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react'
 import {
-  Badge,
   Button,
   DetailBodyTemplate,
   PageTopBar,
+  StatusBadge,
 } from '@loykin/designkit'
 import {
   RecordAsideSlot,
@@ -22,7 +22,7 @@ export function OrderRecordDetailDemo({ theme }: { theme?: CSSProperties }) {
           eyebrow="Order · Operations"
           title="ORD-2026-0527-1842"
           description="Single order record with payment, fulfillment, activity, and operational controls."
-          status={<Badge>Needs review</Badge>}
+          status={<StatusBadge tone="warning">Needs review</StatusBadge>}
           actions={
             <div className="flex gap-2">
               <Button variant="outline" size="sm">Add note</Button>

@@ -16,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
   Separator,
+  StatusBadge,
 } from '@loykin/designkit'
 import { ArrowLeft, Star } from 'lucide-react'
 
@@ -263,7 +264,7 @@ function ProductPage({
           eyebrow={`${product.brand} · ${product.category}`}
           title={product.name}
           description="The detail route owns purchase decisions and product-specific state."
-          status={<Badge>In stock</Badge>}
+          status={<StatusBadge tone="success">In stock</StatusBadge>}
           actions={<Button size="sm">Add to cart</Button>}
         />
       }

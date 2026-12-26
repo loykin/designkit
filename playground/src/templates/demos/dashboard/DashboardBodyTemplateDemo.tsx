@@ -85,7 +85,7 @@ const DASHBOARD_CONFIG: DashboardConfig = {
       dataRequests: [], isRow: false, collapsed: false, repeatDirection: 'h', links: [], transparent: false, permissions: [],
       options: {
         unit: '%',
-        threshold: { value: 1, color: 'oklch(0.577 0.245 27)' },
+        threshold: { value: 1, color: 'destructive' },
         dataByEnv: {
           production:  { value: 0.38, change: -0.05, changeLabel: 'vs yesterday' },
           staging:     { value: 1.12, change: 0.3,   changeLabel: 'vs yesterday' },
@@ -99,7 +99,7 @@ const DASHBOARD_CONFIG: DashboardConfig = {
       dataRequests: [], isRow: false, collapsed: false, repeatDirection: 'h', links: [], transparent: false, permissions: [],
       options: {
         unit: 'ms',
-        threshold: { value: 200, color: 'oklch(0.65 0.2 50)' },
+        threshold: { value: 200, color: 'warning' },
         dataByEnv: {
           production:  { value: 142, change: -8,  changeLabel: 'vs yesterday' },
           staging:     { value: 218, change: 12,  changeLabel: 'vs yesterday' },
@@ -125,9 +125,9 @@ const DASHBOARD_CONFIG: DashboardConfig = {
       options: {
         unit: 'ms',
         series: [
-          { key: 'p50', label: 'P50', color: 'oklch(0.6 0.15 220)' },
-          { key: 'p95', label: 'P95', color: 'oklch(0.65 0.2 50)' },
-          { key: 'p99', label: 'P99', color: 'oklch(0.55 0.25 27)' },
+          { key: 'p50', label: 'P50', color: 'chart-1' },
+          { key: 'p95', label: 'P95', color: 'chart-2' },
+          { key: 'p99', label: 'P99', color: 'chart-3' },
         ],
       },
     },

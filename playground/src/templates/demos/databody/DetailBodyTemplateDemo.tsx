@@ -1,4 +1,4 @@
-import { DataBodyTemplate, buildTopBar } from '@loykin/designkit'
+import { DataBodyTemplate, buildTopBar, StatusBadge } from '@loykin/designkit'
 import { Badge, Button } from '@loykin/designkit'
 import type { TemplateCodeContext } from '../../code'
 
@@ -29,7 +29,7 @@ export function DetailBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBa
           </Badge>
         </DataBodyTemplate.Field>
         <DataBodyTemplate.Field label="Status">
-          <Badge className="text-xs capitalize">Active</Badge>
+          <StatusBadge tone="success" className="text-xs capitalize">Active</StatusBadge>
         </DataBodyTemplate.Field>
         <DataBodyTemplate.Field label="Joined">Jan 12, 2024</DataBodyTemplate.Field>
       </DataBodyTemplate.Group>

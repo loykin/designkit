@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react'
 import {
-  Badge,
   Button,
   DetailBodyTemplate,
   PageTopBar,
+  StatusBadge,
 } from '@loykin/designkit'
 import {
   ProductAsideSlot,
@@ -22,7 +22,7 @@ export function ProductFullDetailDemo({ theme }: { theme?: CSSProperties }) {
           eyebrow="Nike · Lifestyle"
           title="Air Max 270"
           description="Everyday sneaker with visible Air cushioning and a breathable mesh upper."
-          status={<Badge>In stock</Badge>}
+          status={<StatusBadge tone="success">In stock</StatusBadge>}
           actions={
             <div className="flex gap-2">
               <Button variant="outline" size="sm">Share</Button>

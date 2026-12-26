@@ -28,6 +28,18 @@
     --destructive-foreground,
     var(--designkit-primary-foreground)
   );
+  --color-success: var(--success, var(--designkit-success));
+  --color-success-muted: var(--success-muted, var(--designkit-success-muted));
+  --color-warning: var(--warning, var(--designkit-warning));
+  --color-warning-muted: var(--warning-muted, var(--designkit-warning-muted));
+  --color-info: var(--info, var(--designkit-info));
+  --color-info-muted: var(--info-muted, var(--designkit-info-muted));
+  --color-destructive-muted: var(--destructive-muted, var(--designkit-destructive-muted));
+  --color-chart-1: var(--chart-1, var(--designkit-chart-1));
+  --color-chart-2: var(--chart-2, var(--designkit-chart-2));
+  --color-chart-3: var(--chart-3, var(--designkit-chart-3));
+  --color-chart-4: var(--chart-4, var(--designkit-chart-4));
+  --color-chart-5: var(--chart-5, var(--designkit-chart-5));
   --color-border: var(--border, var(--designkit-border));
   --color-input: var(--input, var(--designkit-input));
   --color-ring: var(--ring, var(--designkit-ring));
@@ -72,6 +84,19 @@
   --designkit-input: oklch(0.922 0 0);
   --designkit-ring: oklch(0.708 0 0);
   --designkit-destructive: oklch(0.577 0.245 27.325);
+  /* Status (text step 11, fill step 3) and chart series (step 9 or 10) of Radix Colors scales. */
+  --designkit-success: oklch(0.543 0.1116 159);
+  --designkit-success-muted: oklch(0.958 0.0223 156);
+  --designkit-warning: oklch(0.571 0.1291 64);
+  --designkit-warning-muted: oklch(0.970 0.0684 100);
+  --designkit-info: oklch(0.556 0.1622 252);
+  --designkit-info-muted: oklch(0.960 0.0201 239);
+  --designkit-destructive-muted: oklch(0.955 0.0207 14);
+  --designkit-chart-1: oklch(0.649 0.1930 252);
+  --designkit-chart-2: oklch(0.691 0.1909 45);
+  --designkit-chart-3: oklch(0.649 0.1136 182);
+  --designkit-chart-4: oklch(0.542 0.1790 288);
+  --designkit-chart-5: oklch(0.617 0.2076 346);
 
   --radius: var(--designkit-radius);
   --background: var(--designkit-background);
@@ -89,6 +114,18 @@
   --accent: var(--designkit-accent);
   --accent-foreground: var(--designkit-accent-foreground);
   --destructive: var(--designkit-destructive);
+  --success: var(--designkit-success);
+  --success-muted: var(--designkit-success-muted);
+  --warning: var(--designkit-warning);
+  --warning-muted: var(--designkit-warning-muted);
+  --info: var(--designkit-info);
+  --info-muted: var(--designkit-info-muted);
+  --destructive-muted: var(--designkit-destructive-muted);
+  --chart-1: var(--designkit-chart-1);
+  --chart-2: var(--designkit-chart-2);
+  --chart-3: var(--designkit-chart-3);
+  --chart-4: var(--designkit-chart-4);
+  --chart-5: var(--designkit-chart-5);
   --border: var(--designkit-border);
   --input: var(--designkit-input);
   --ring: var(--designkit-ring);
@@ -116,25 +153,41 @@
 }
 
 .dark {
-  /* Copy of buildDarkPalette(0, 0) in src/lib/darkTheme.ts; darkTheme.test.ts keeps them equal. */
-  --designkit-background: oklch(0.200 0 0);
-  --designkit-foreground: oklch(0.924 0 0);
-  --designkit-card: oklch(0.225 0 0);
-  --designkit-card-foreground: oklch(0.927 0 0);
-  --designkit-secondary: oklch(0.270 0 0);
-  --designkit-secondary-foreground: oklch(0.935 0 0);
-  --designkit-muted: oklch(0.270 0 0);
-  --designkit-muted-foreground: oklch(0.808 0 0);
-  --designkit-accent: oklch(0.270 0 0);
-  --designkit-accent-foreground: oklch(0.935 0 0);
-  --designkit-border: oklch(0.340 0 0);
-  --designkit-input: oklch(0.340 0 0);
+  /* Copy of buildDarkPalette() in src/lib/darkTheme.ts; darkTheme.test.ts keeps them equal. */
+  --designkit-background: oklch(0.179 0.0041 286);
+  --designkit-foreground: oklch(0.949 0.0029 265);
+  --designkit-card: oklch(0.213 0.0042 264);
+  --designkit-card-foreground: oklch(0.949 0.0029 265);
+  --designkit-popover: oklch(0.252 0.0058 271);
+  --designkit-popover-foreground: oklch(0.949 0.0029 265);
+  --designkit-secondary: oklch(0.252 0.0058 271);
+  --designkit-secondary-foreground: oklch(0.949 0.0029 265);
+  --designkit-muted: oklch(0.252 0.0058 271);
+  --designkit-muted-foreground: oklch(0.769 0.0096 258);
+  --designkit-accent: oklch(0.283 0.0070 248);
+  --designkit-accent-foreground: oklch(0.949 0.0029 265);
+  --designkit-border: oklch(0.347 0.0103 254);
+  --designkit-input: oklch(0.399 0.0121 253);
+  --designkit-primary: oklch(0.922 0 0);
+  --designkit-primary-foreground: oklch(0.205 0 0);
+  --designkit-ring: oklch(0.556 0 0);
+  --designkit-destructive: oklch(0.780 0.1281 22);
+  --designkit-success: oklch(0.779 0.1655 157);
+  --designkit-success-muted: oklch(0.272 0.0396 162);
+  --designkit-warning: oklch(0.862 0.1730 89);
+  --designkit-warning-muted: oklch(0.258 0.0442 74);
+  --designkit-info: oklch(0.764 0.1257 249);
+  --designkit-info-muted: oklch(0.274 0.0663 254);
+  --designkit-destructive-muted: oklch(0.251 0.0649 13);
+  --designkit-chart-4: oklch(0.589 0.1692 289);
   --background: var(--designkit-background);
   --foreground: var(--designkit-foreground);
   --card: var(--designkit-card);
   --card-foreground: var(--designkit-card-foreground);
-  --popover: var(--designkit-card);
-  --popover-foreground: var(--designkit-card-foreground);
+  --popover: var(--designkit-popover);
+  --popover-foreground: var(--designkit-popover-foreground);
+  --primary: var(--designkit-primary);
+  --primary-foreground: var(--designkit-primary-foreground);
   --secondary: var(--designkit-secondary);
   --secondary-foreground: var(--designkit-secondary-foreground);
   --muted: var(--designkit-muted);
@@ -143,8 +196,22 @@
   --accent-foreground: var(--designkit-accent-foreground);
   --border: var(--designkit-border);
   --input: var(--designkit-input);
-  /* dark mode: slightly lighter than background, semi-transparent */
-  --designkit-header: oklch(0.22 0 0 / 0.88);
+  --ring: var(--designkit-ring);
+  --destructive: var(--designkit-destructive);
+  --success: var(--designkit-success);
+  --success-muted: var(--designkit-success-muted);
+  --warning: var(--designkit-warning);
+  --warning-muted: var(--designkit-warning-muted);
+  --info: var(--designkit-info);
+  --info-muted: var(--designkit-info-muted);
+  --destructive-muted: var(--designkit-destructive-muted);
+  --chart-1: var(--designkit-chart-1);
+  --chart-2: var(--designkit-chart-2);
+  --chart-3: var(--designkit-chart-3);
+  --chart-4: var(--designkit-chart-4);
+  --chart-5: var(--designkit-chart-5);
+  /* dark mode: same surface as background, semi-transparent */
+  --designkit-header: oklch(0.179 0.0041 286 / 0.88);
 }
 
 [data-designkit-density='compact'] {

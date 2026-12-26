@@ -4,6 +4,18 @@ All notable changes to `@loykin/designkit` are documented here.
 
 ## Unreleased
 
+- Added status tokens (`--success`, `--warning`, `--info`, each with a `-muted`
+  fill, and `--destructive-muted`), chart tokens (`--chart-1` to `--chart-5`),
+  and `StatusBadge` for states. Chart colours are ordered to stay distinct for
+  colour-blind readers. See `docs/playbooks/theming.md`.
+- Rebuilt the dark theme on 12-step colour scales with one use per step: Radix
+  `slateDark` for surfaces, borders and text, and an accent scale generated from
+  the primary hue. Secondary text is now clearly dimmer than body text, surfaces
+  and text share one hue family, and dark mode has its own lifted `--primary`,
+  `--ring` and `--primary-foreground`. Solid primary fills carry dark text in
+  dark mode. The primary hue no longer tints dark surfaces. The Colors page shows
+  both scales. See `docs/decisions/0006-dark-colour-scales.md`; upgrade notes in
+  `docs/migration/dark-palette.md`.
 - `BrowseBodyTemplate` no longer styles `@loykin/gridkit` internal class
   names (`.gridkit-shell`, `.gridkit-table-stack`, `.gridkit-frame`) in its
   results pane. Those rules did not size the grid; the results pane already

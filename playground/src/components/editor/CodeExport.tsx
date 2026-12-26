@@ -13,7 +13,7 @@ import {
 } from '@loykin/designkit'
 import { TEMPLATES, getTemplateDefinition } from '~/templates'
 import { Code2 } from 'lucide-react'
-import type { DensityId, TemplateOverride } from '@loykin/designkit'
+import { buildTemplateTheme, type DensityId, type TemplateOverride } from '@loykin/designkit'
 import type { PlaygroundTemplateId } from '~/templates'
 import { CodeBlock } from './CodeBlock'
 import { useMemo } from 'react'
@@ -38,6 +38,17 @@ function colorVarLines(chroma: number, hue: number): string[] {
     `  --primary-foreground:  oklch(0.985 0 0);`,
     `  --ring:                oklch(0.5 ${chroma} ${hue});`,
   ]
+}
+
+function darkColorVarLines(chroma: number, hue: number): string[] {
+  const theme = buildTemplateTheme(
+    { radius: 0, primaryHue: hue, primaryChroma: chroma, darkMode: true },
+    {},
+  ) as Record<string, string>
+  const names = ['primary', 'primary-foreground', 'ring']
+  return ['--designkit-', '--'].flatMap((prefix) =>
+    names.map((name) => `  ${prefix}${name}: ${theme[`${prefix}${name}`]};`),
+  )
 }
 
 function typographyVarLines(fontScale: number, lineHeight: number): string[] {
@@ -108,6 +119,10 @@ function buildCSSCode(
     ...typographyVarLines(fontScale, lineHeight),
     ...densityVarLines(density),
     '}',
+    '',
+    '.dark {',
+    ...darkColorVarLines(globalChroma, globalHue),
+    '}',
   ].join('\n')
 
   const overrideLines: string[] = []
@@ -127,7 +142,17 @@ function buildCSSCode(
     ? ['\n' + `.${layoutClassName} {`, ...overrideLines, '}'].join('\n')
     : ''
 
-  return global + override
+  const darkOverride =
+    ov.primaryChroma !== undefined
+      ? [
+          '\n',
+          `.dark .${layoutClassName} {`,
+          ...darkColorVarLines(ov.primaryChroma, globalHue),
+          '}',
+        ].join('\n')
+      : ''
+
+  return global + override + darkOverride
 }
 
 function buildThemeProp(ov: TemplateOverride, globalHue: number): string {

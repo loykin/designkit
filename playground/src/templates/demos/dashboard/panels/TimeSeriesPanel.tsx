@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { TimeSeriesChart } from '@loykin/chartkit'
 import type { AlignedData, SeriesConfig } from '@loykin/chartkit'
 import type { PanelViewerProps, PanelPluginDef } from '@loykin/dashboardkit'
+import { useColorToken } from '~/hooks/useColorToken'
 import { AutoHeight } from './AutoHeight'
 
 function makeAlignedData(keys: string[], count: number): AlignedData {
@@ -17,14 +18,15 @@ function makeAlignedData(keys: string[], count: number): AlignedData {
 
 export interface TimeSeriesOptions extends Record<string, unknown> {
   unit?: string
-  series: { key: string; label: string; color: string }[]
+  series: { key: string; label: string; /** Theme token name, e.g. `chart-1`. */ color: string }[]
 }
 
 function TimeSeriesViewer({ options }: PanelViewerProps<TimeSeriesOptions, unknown>) {
+  const colorToken = useColorToken()
   const [data] = useState(() => makeAlignedData(options.series.map((s) => s.key), 24))
   const series: SeriesConfig[] = options.series.map((s) => ({
     label: s.label,
-    color: s.color,
+    color: colorToken(s.color),
   }))
   return (
     <AutoHeight>

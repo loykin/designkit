@@ -1,5 +1,5 @@
-import { DataBodyTemplate, buildTopBar } from '@loykin/designkit'
-import { Badge, Button, Card, CardContent, Input } from '@loykin/designkit'
+import { DataBodyTemplate, buildTopBar, StatusBadge, type StatusTone } from '@loykin/designkit'
+import { Button, Card, CardContent, Input } from '@loykin/designkit'
 import {
   Table,
   TableBody,
@@ -84,16 +84,16 @@ const issues: Issue[] = [
 
 const statusIcon: Record<Status, React.ReactNode> = {
   open: <AlertCircle className="h-3.5 w-3.5 text-destructive" />,
-  'in-progress': <Clock className="h-3.5 w-3.5 text-yellow-500" />,
-  resolved: <CheckCircle2 className="h-3.5 w-3.5 text-primary" />,
+  'in-progress': <Clock className="h-3.5 w-3.5 text-info" />,
+  resolved: <CheckCircle2 className="h-3.5 w-3.5 text-success" />,
   closed: <XCircle className="h-3.5 w-3.5 text-muted-foreground" />,
 }
 
-const priorityVariant: Record<Priority, 'destructive' | 'default' | 'secondary' | 'outline'> = {
-  critical: 'destructive',
-  high: 'default',
-  medium: 'secondary',
-  low: 'outline',
+const priorityTone: Record<Priority, StatusTone> = {
+  critical: 'danger',
+  high: 'warning',
+  medium: 'neutral',
+  low: 'neutral',
 }
 
 function IssueTable({ rows }: { rows: Issue[] }) {
@@ -120,9 +120,9 @@ function IssueTable({ rows }: { rows: Issue[] }) {
               </div>
             </TableCell>
             <TableCell>
-              <Badge variant={priorityVariant[issue.priority]} className="text-xs capitalize">
+              <StatusBadge tone={priorityTone[issue.priority]} className="text-xs capitalize">
                 {issue.priority}
-              </Badge>
+              </StatusBadge>
             </TableCell>
             <TableCell className="text-xs text-muted-foreground">{issue.assignee}</TableCell>
             <TableCell className="text-xs text-muted-foreground">{issue.created}</TableCell>
@@ -174,13 +174,13 @@ export function TabbedBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBa
                 label: 'In Progress',
                 count: counts['in-progress'],
                 Icon: Clock,
-                cls: 'text-yellow-500',
+                cls: 'text-info',
               },
               {
                 label: 'Resolved',
                 count: counts.resolved,
                 Icon: CheckCircle2,
-                cls: 'text-primary',
+                cls: 'text-success',
               },
               {
                 label: 'Closed',

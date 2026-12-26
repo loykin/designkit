@@ -1,26 +1,29 @@
 import { StatChart } from '@loykin/chartkit'
 import type { Threshold } from '@loykin/chartkit'
 import type { PanelViewerProps, PanelPluginDef } from '@loykin/dashboardkit'
+import { useColorToken } from '~/hooks/useColorToken'
 import { AutoHeight } from './AutoHeight'
 
 export interface StatPanelOptions extends Record<string, unknown> {
   unit?: string
+  /** `color` is a theme token name, e.g. `warning`. */
   threshold?: { value: number; color: string }
   dataByEnv: Record<string, { value: number; change?: number; changeLabel?: string }>
 }
 
 function StatViewer({ options, variables }: PanelViewerProps<StatPanelOptions, unknown>) {
+  const colorToken = useColorToken()
   const env = (variables.env as string) ?? 'production'
   const d = options.dataByEnv?.[env] ?? options.dataByEnv?.['production'] ?? { value: 0 }
 
-  // Base threshold at 0 sets the "normal" color; the named threshold adds a warning zone.
+  // A normal value is plain text; only a value past its threshold takes a status color.
   // Without a base threshold, resolveThresholdColor would show the warning color even below threshold.
-  const thresholds: Threshold[] = options.threshold
-    ? [
-        { value: 0, color: '#3b82f6' },
-        { value: options.threshold.value, color: options.threshold.color },
-      ]
-    : []
+  const thresholds: Threshold[] = [
+    { value: 0, color: colorToken('foreground') },
+    ...(options.threshold
+      ? [{ value: options.threshold.value, color: colorToken(options.threshold.color) }]
+      : []),
+  ]
 
   // Compute previous value from percentage change so StatChart can show the trend arrow
   const previousValue =

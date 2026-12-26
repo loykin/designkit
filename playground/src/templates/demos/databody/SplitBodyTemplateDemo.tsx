@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { DataBodyTemplate, buildTopBar } from '@loykin/designkit'
-import { Badge, Button } from '@loykin/designkit'
+import { DataBodyTemplate, buildTopBar, StatusBadge } from '@loykin/designkit'
+import { Button } from '@loykin/designkit'
 import type { TemplateCodeContext } from '../../code'
 
 type User = {
@@ -18,7 +18,7 @@ const users: User[] = [
   { id: '4', name: 'Alex Chen', email: 'alex@acme.com', role: 'Editor', status: 'pending' },
 ]
 
-const statusVariant = { active: 'default', pending: 'secondary', inactive: 'outline' } as const
+const statusTone = { active: 'success', pending: 'warning', inactive: 'neutral' } as const
 
 export function SplitBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBarBg }: { theme?: React.CSSProperties; topBarShow?: string; topBarVariant?: string; topBarBg?: string }) {
   const [active, setActive] = useState(users[0])
@@ -57,9 +57,9 @@ export function SplitBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBar
               <h2 className="text-base font-semibold">{active.name}</h2>
               <p className="text-sm text-muted-foreground">{active.email}</p>
             </div>
-            <Badge variant={statusVariant[active.status]} className="text-xs capitalize">
+            <StatusBadge tone={statusTone[active.status]} className="text-xs capitalize">
               {active.status}
-            </Badge>
+            </StatusBadge>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="rounded-lg border p-3">

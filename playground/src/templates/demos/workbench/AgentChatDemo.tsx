@@ -6,6 +6,7 @@ import type { AgentChatEvent } from '@loykin/gridkit'
 import { ChartRenderer } from '@loykin/chartkit'
 import type { ChartSpec } from '@loykin/chartkit'
 import { Send, Database, MessageSquare, Plus, BarChart2 } from 'lucide-react'
+import { useColorToken } from '~/hooks/useColorToken'
 import type { TemplateCodeContext } from '../../code'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -59,7 +60,7 @@ const SEED_EVENTS: AgentChatEvent[] = [
     data: {
       type: 'bar',
       categories: ['Free', 'Pro', 'Enterprise'],
-      series: [{ label: 'Users', color: 'oklch(0.6 0.15 220)', values: [2840, 1102, 276] }],
+      series: [{ label: 'Users', color: 'chart-1', values: [2840, 1102, 276] }],
       yUnit: 'users',
       orientation: 'vertical',
       height: 200,
@@ -96,7 +97,7 @@ const RESPONSES = [
       data: {
         type: 'timeseries',
         data: [DAY_TS, DAY_TS.map(() => Math.round(800 + Math.random() * 3400))],
-        series: [{ label: 'req/s', color: 'oklch(0.6 0.15 220)', type: 'area', fillOpacity: 0.15 }],
+        series: [{ label: 'req/s', color: 'chart-1', type: 'area', fillOpacity: 0.15 }],
         yUnit: 'req/s',
         height: 180,
       } satisfies ChartSpec,
@@ -118,9 +119,9 @@ const RESPONSES = [
           DAY_TS.map(() => Math.round(260 + Math.random() * 100)),
         ],
         series: [
-          { label: 'P50', color: 'oklch(0.6 0.15 220)', unit: 'ms' },
-          { label: 'P95', color: 'oklch(0.65 0.18 50)', unit: 'ms' },
-          { label: 'P99', color: 'oklch(0.55 0.22 27)', unit: 'ms' },
+          { label: 'P50', color: 'chart-1', unit: 'ms' },
+          { label: 'P95', color: 'chart-2', unit: 'ms' },
+          { label: 'P99', color: 'chart-3', unit: 'ms' },
         ],
         yUnit: 'ms',
         height: 180,
@@ -188,6 +189,13 @@ function TableArtifact({ data, title }: { data: Record<string, unknown>[]; title
 }
 
 function ChartArtifact({ spec, title }: { spec: ChartSpec; title?: React.ReactNode }) {
+  const colorToken = useColorToken()
+  // Specs name a theme token (`chart-1`); the canvas needs its value.
+  const themedSpec = (
+    'series' in spec
+      ? { ...spec, series: spec.series.map((s) => ({ ...s, color: s.color && colorToken(s.color) })) }
+      : spec
+  ) as ChartSpec
   return (
     <div className="rounded border border-border overflow-hidden">
       {title && (
@@ -197,7 +205,7 @@ function ChartArtifact({ spec, title }: { spec: ChartSpec; title?: React.ReactNo
         </div>
       )}
       <div className="p-2">
-        <ChartRenderer spec={spec} />
+        <ChartRenderer spec={themedSpec} />
       </div>
     </div>
   )
@@ -321,7 +329,7 @@ export function AgentChatDemo({ theme }: { theme?: React.CSSProperties }) {
           left={
             <div className="flex items-center gap-2">
               <Badge variant="secondary" className="text-[10px] px-1.5 py-0 gap-1">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 inline-block" />
+                <span className="h-1.5 w-1.5 rounded-full bg-success inline-block" />
                 Data Agent
               </Badge>
             </div>

@@ -3,11 +3,13 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { apcaContrast, srgbToOklch, wcagContrast, type OklchColor } from './contrast'
 import {
+  buildDarkAccentScale,
   buildDarkPalette,
-  DARK_TEXT_CONTRAST,
+  buildDarkPrimary,
+  DARK_NEUTRAL_SCALE,
   formatOklch,
   PUBLISHED_DARK_TOKENS,
-  type DarkPalette,
+  SCALE_STEP_USES,
   type DarkTokenName,
 } from './darkTheme'
 
@@ -36,8 +38,8 @@ describe('apcaContrast', () => {
   })
 })
 
-describe('CSS copies of the neutral dark palette', () => {
-  const neutral = buildDarkPalette(0, 0)
+describe('CSS copies of the dark palette', () => {
+  const neutral = buildDarkPalette()
 
   it('src/styles/index.css .dark equals the generator', () => {
     const block = darkBlock('../styles/index.css')
@@ -57,61 +59,57 @@ describe('CSS copies of the neutral dark palette', () => {
   })
 })
 
-describe('buildDarkPalette', () => {
-  const hues = [0, 120, 220, 280, 359.9]
-  const chromas = [0, 0.01, 0.15, 0.3]
+describe('neutral scale contract', () => {
+  const at = (position: number) => DARK_NEUTRAL_SCALE[position - 1]
+  const lc = (text: number, bg: number) => Math.abs(apcaContrast(at(text), at(bg)))
+
+  it('has one use per step and gets lighter with every step', () => {
+    expect(DARK_NEUTRAL_SCALE).toHaveLength(SCALE_STEP_USES.length)
+    for (let i = 1; i < DARK_NEUTRAL_SCALE.length; i += 1) {
+      expect(DARK_NEUTRAL_SCALE[i].l).toBeGreaterThan(DARK_NEUTRAL_SCALE[i - 1].l)
+    }
+  })
+
+  it('stays one hue family', () => {
+    for (const { h } of DARK_NEUTRAL_SCALE) {
+      expect(h).toBeGreaterThanOrEqual(245)
+      expect(h).toBeLessThanOrEqual(290)
+    }
+  })
+
+  it('keeps body and secondary text readable and clearly apart on surfaces', () => {
+    for (const surface of [1, 2]) {
+      expect(lc(12, surface)).toBeGreaterThanOrEqual(90)
+      expect(lc(11, surface)).toBeGreaterThanOrEqual(59.5)
+      expect(lc(12, surface) - lc(11, surface)).toBeGreaterThanOrEqual(25)
+    }
+  })
+
+  it.each([3, 4])('keeps text readable on fill step %s', (fill) => {
+    expect(wcagContrast(at(12), at(fill))).toBeGreaterThanOrEqual(7)
+    expect(wcagContrast(at(11), at(fill))).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+describe('dark token roles', () => {
+  it('raises each layer above the one it sits on', () => {
+    const p = buildDarkPalette()
+    const order: DarkTokenName[] = ['background', 'card', 'popover', 'accent', 'border', 'input']
+    for (let i = 1; i < order.length; i += 1) {
+      expect(p[order[i]].l).toBeGreaterThan(p[order[i - 1]].l)
+    }
+  })
+
+  const hues = Array.from({ length: 24 }, (_, i) => i * 15)
+  const chromas = [0, 0.05, 0.15, 0.3]
   const cases = hues.flatMap((h) => chromas.map((c) => [h, c] as const))
 
-  const lc = (p: DarkPalette, text: DarkTokenName, bg: DarkTokenName) =>
-    Math.abs(apcaContrast(p[text], p[bg]))
-  const ratio = (p: DarkPalette, a: DarkTokenName, b: DarkTokenName) => wcagContrast(p[a], p[b])
-
-  it.each(cases)('body text reads at |Lc| 85–95 and WCAG ≥ 7 (hue %s, chroma %s)', (h, c) => {
-    const p = buildDarkPalette(h, c)
-    const pairs: [DarkTokenName, DarkTokenName][] = [
-      ['foreground', 'background'],
-      ['foreground', 'card'],
-      ['foreground', 'muted'],
-      ['card-foreground', 'card'],
-      ['popover-foreground', 'popover'],
-      ['secondary-foreground', 'secondary'],
-      ['accent-foreground', 'accent'],
-      ['sidebar-accent-foreground', 'sidebar-accent'],
-    ]
-    for (const [text, bg] of pairs) {
-      const value = lc(p, text, bg)
-      expect({ text, bg, ok: value >= 85 && value <= 95 && ratio(p, text, bg) >= 7 }).toEqual({
-        text,
-        bg,
-        ok: true,
-      })
-    }
-  })
-
-  it.each(cases)('muted and sidebar text meet their targets (hue %s, chroma %s)', (h, c) => {
-    const p = buildDarkPalette(h, c)
-    for (const bg of ['background', 'card', 'muted'] as const) {
-      const ok =
-        lc(p, 'muted-foreground', bg) >= 60 &&
-        ratio(p, 'muted-foreground', bg) >= DARK_TEXT_CONTRAST.muted.wcag
-      expect({ bg, ok }).toEqual({ bg, ok: true })
-    }
-    expect(lc(p, 'sidebar-foreground', 'sidebar')).toBeGreaterThanOrEqual(
-      DARK_TEXT_CONTRAST.sidebar.lc,
-    )
-  })
-
-  it.each(cases)('surfaces stay layered and borders stay visible (hue %s, chroma %s)', (h, c) => {
-    const p = buildDarkPalette(h, c)
-    const order: DarkTokenName[] = ['sidebar', 'background', 'card', 'muted']
-    for (let i = 1; i < order.length; i += 1) {
-      const step = p[order[i]].l - p[order[i - 1]].l
-      expect({ pair: `${order[i - 1]}→${order[i]}`, ok: step >= 0.0149 }).toEqual({
-        pair: `${order[i - 1]}→${order[i]}`,
-        ok: true,
-      })
-    }
-    expect(p.card.l - p.sidebar.l).toBeGreaterThanOrEqual(0.04)
-    expect(ratio(p, 'border', 'card')).toBeGreaterThanOrEqual(1.4)
+  it.each(cases)('keeps the accent readable (hue %s, chroma %s)', (h, c) => {
+    const p = buildDarkPalette()
+    const primary = buildDarkPrimary(h, c)
+    expect(wcagContrast(primary['primary-foreground'], primary.primary)).toBeGreaterThanOrEqual(4.5)
+    expect(wcagContrast(primary.primary, p.card)).toBeGreaterThanOrEqual(4.5)
+    expect(wcagContrast(primary.ring, p.card)).toBeGreaterThanOrEqual(3)
+    expect(buildDarkAccentScale(h, c)).toHaveLength(SCALE_STEP_USES.length)
   })
 })

@@ -6,13 +6,13 @@ import {
 } from '@loykin/gridkit'
 import type { Row, Table as TanStackTable } from '@loykin/gridkit'
 import {
-  Badge,
   Button,
   Card,
   CardContent,
   DataBodyTemplate,
   PageTopBar,
   buildTopBar,
+  StatusBadge,
 } from '@loykin/designkit'
 import { Download, Plus } from 'lucide-react'
 
@@ -34,7 +34,7 @@ const users: User[] = [
   { id: '6', name: 'Leo Torres', email: 'leo@acme.com', role: 'Admin', status: 'inactive', joined: 'May 1, 2024' },
 ]
 
-const statusVariant = { active: 'default', pending: 'secondary', inactive: 'outline' } as const
+const statusTone = { active: 'success', pending: 'warning', inactive: 'neutral' } as const
 
 const columns: DataGridColumnDef<User>[] = [
   { id: 'name', accessorKey: 'name', header: 'Name' },
@@ -66,9 +66,9 @@ function renderUserRow(row: Row<User>) {
         </div>
         <div className="flex shrink-0 items-center gap-4 text-xs">
           <span className="text-muted-foreground">{user.role}</span>
-          <Badge variant={statusVariant[user.status]} className="capitalize">
+          <StatusBadge tone={statusTone[user.status]} className="capitalize">
             {user.status}
-          </Badge>
+          </StatusBadge>
           <span className="w-20 text-right text-muted-foreground">{user.joined}</span>
         </div>
       </CardContent>

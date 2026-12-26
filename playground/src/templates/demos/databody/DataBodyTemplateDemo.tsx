@@ -6,7 +6,7 @@ import {
   type DataGridColumnDef,
 } from '@loykin/gridkit'
 import type { Table as TanStackTable } from '@loykin/gridkit'
-import { DataBodyTemplate, buildTopBar } from '@loykin/designkit'
+import { DataBodyTemplate, buildTopBar, StatusBadge } from '@loykin/designkit'
 import { Badge, Button, Card, CardContent, Switch, EmptyState } from '@loykin/designkit'
 import { Plus, Users, Search, RefreshCw } from 'lucide-react'
 import type { TemplateCodeContext } from '../../code'
@@ -63,7 +63,7 @@ const users: User[] = [
   },
 ]
 
-const statusVariant = { active: 'default', pending: 'secondary', inactive: 'outline' } as const
+const statusTone = { active: 'success', pending: 'warning', inactive: 'neutral' } as const
 
 const userColumns: DataGridColumnDef<User>[] = [
   {
@@ -97,9 +97,9 @@ const userColumns: DataGridColumnDef<User>[] = [
     size: 100,
     meta: { cellOverflow: 'visible' },
     cell: ({ row }) => (
-      <Badge variant={statusVariant[row.original.status]} className="text-xs capitalize">
+      <StatusBadge tone={statusTone[row.original.status]} className="text-xs capitalize">
         {row.original.status}
-      </Badge>
+      </StatusBadge>
     ),
   },
   {
@@ -167,9 +167,9 @@ function UserCards() {
                 <p className="truncate text-sm font-medium">{row.original.name}</p>
                 <p className="truncate text-xs text-muted-foreground">{row.original.email}</p>
               </div>
-              <Badge variant={statusVariant[row.original.status]} className="text-xs capitalize">
+              <StatusBadge tone={statusTone[row.original.status]} className="text-xs capitalize">
                 {row.original.status}
-              </Badge>
+              </StatusBadge>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <div>
@@ -215,9 +215,9 @@ const recentColumns: DataGridColumnDef<User>[] = [
     size: 100,
     meta: { cellOverflow: 'visible' },
     cell: ({ row }) => (
-      <Badge variant={statusVariant[row.original.status]} className="text-xs capitalize">
+      <StatusBadge tone={statusTone[row.original.status]} className="text-xs capitalize">
         {row.original.status}
-      </Badge>
+      </StatusBadge>
     ),
   },
   {

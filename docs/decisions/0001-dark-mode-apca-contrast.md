@@ -1,6 +1,6 @@
 # 0001. Dark mode uses APCA targets with a WCAG 2 floor, fixed surface lightness and a generated palette
 
-- Status: Accepted
+- Status: Superseded by [0006](0006-dark-colour-scales.md)
 - Date: 2026-12-13
 
 ## Context

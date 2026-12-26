@@ -136,13 +136,32 @@ Dark mode is class-based across kits. Use `.dark`, matching Tailwind's
 `@custom-variant dark (&:is(.dark *))`; do not mix in `prefers-color-scheme`
 for package defaults unless the consuming app explicitly owns that behavior.
 
-DesignKit's dark defaults target APCA contrast with WCAG 2 as a floor: body
-text about Lc 90 (at least 7:1), `--muted-foreground` at least Lc 60 (at least
-4.8:1), and opaque borders at least 1.4:1 on `--card`. An app that sets its own
-dark `--foreground`, `--muted-foreground` or `--border` should meet the same
-targets, or secondary text and panel edges fade on darker monitors. The values
-come from one generator, which `useStyleInjector` and `buildTemplateTheme`
-apply to the configured primary hue.
+DesignKit's dark defaults come from a 12-step neutral scale (Radix `slateDark`)
+and an accent scale built from the configured primary hue. Body text reads at
+about APCA Lc 95 on `--card` and `--muted-foreground` at about Lc 60. An app that
+sets its own dark tokens should keep surfaces, borders and text in one hue
+family, keep a gap of at least Lc 25 between body and secondary text, and lift
+`--primary` for dark surfaces.
+
+Status and chart tokens have light and dark defaults and do not follow the primary
+hue: `--success`, `--warning`, `--info` and `--destructive`, each with a
+`-muted` fill, and `--chart-1` to `--chart-5`. Show a state with
+`<StatusBadge tone="success">Active</StatusBadge>` (`success`, `warning`,
+`danger`, `info`, `neutral`), and keep `Badge` for labels that are not states.
+Canvas charts need the resolved value of a token, not `var(--chart-1)`.
+
+GridKit draws tables on `--background` by default. To put them on the card
+surface, as DesignKit's playground does, add this after the GridKit import:
+
+```css
+:root,
+.dark,
+.designkit-theme {
+  --gridkit-background: var(--card);
+  --gridkit-control-background: var(--card);
+  --gridkit-footer-background: transparent;
+}
+```
 
 Runtime tokens from `useStyleInjector` are emitted inside `@layer designkit`.
 Unlayered app CSS has higher cascade priority, so an app-level `:root`

@@ -1,5 +1,11 @@
 import { useState } from 'react'
-import { ListDetailBodyTemplate, PageTopBar, Badge, Button } from '@loykin/designkit'
+import {
+  ListDetailBodyTemplate,
+  PageTopBar,
+  Button,
+  StatusBadge,
+  type StatusTone,
+} from '@loykin/designkit'
 import { ChevronLeft, Circle, AlertCircle, CheckCircle2, Clock } from 'lucide-react'
 import { cn } from '@loykin/designkit'
 import type { TemplateCodeContext } from '../../code'
@@ -30,20 +36,20 @@ const ISSUES: Issue[] = [
 
 const statusIcon: Record<Status, React.ReactNode> = {
   'open':        <Circle className="h-3.5 w-3.5 text-muted-foreground" />,
-  'in-progress': <Clock className="h-3.5 w-3.5 text-blue-500" />,
-  'resolved':    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />,
+  'in-progress': <Clock className="h-3.5 w-3.5 text-info" />,
+  'resolved':    <CheckCircle2 className="h-3.5 w-3.5 text-success" />,
 }
 
 const priorityIcon: Record<Priority, React.ReactNode> = {
   high:   <AlertCircle className="h-3 w-3 text-destructive" />,
-  medium: <AlertCircle className="h-3 w-3 text-amber-500" />,
+  medium: <AlertCircle className="h-3 w-3 text-warning" />,
   low:    <AlertCircle className="h-3 w-3 text-muted-foreground" />,
 }
 
-const statusVariant: Record<Status, 'default' | 'secondary' | 'outline'> = {
-  'open':        'outline',
-  'in-progress': 'secondary',
-  'resolved':    'default',
+const statusTone: Record<Status, StatusTone> = {
+  'open':        'neutral',
+  'in-progress': 'info',
+  'resolved':    'success',
 }
 
 // ─── List pane ────────────────────────────────────────────────────────────────
@@ -88,9 +94,9 @@ function IssueDetail({ issue, onBack }: { issue: Issue; onBack: () => void }) {
           <ChevronLeft className="h-4 w-4" /> Back
         </Button>
         <span className="text-xs text-muted-foreground font-mono">{issue.id}</span>
-        <Badge variant={statusVariant[issue.status]} className="capitalize text-[10px] px-1.5 py-0">
+        <StatusBadge tone={statusTone[issue.status]} className="capitalize text-[10px] px-1.5 py-0">
           {issue.status.replace('-', ' ')}
-        </Badge>
+        </StatusBadge>
       </div>
       <div className="flex-1 overflow-auto px-6 py-5 space-y-5">
         <h2 className="text-base font-semibold leading-snug">{issue.title}</h2>

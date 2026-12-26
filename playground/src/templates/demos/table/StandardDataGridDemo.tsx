@@ -12,6 +12,7 @@ import {
   DataBodyTemplate,
   PageTopBar,
   buildTopBar,
+  StatusBadge,
 } from '@loykin/designkit'
 import { Download, Plus } from 'lucide-react'
 
@@ -37,7 +38,7 @@ const users: User[] = [
   { id: '10', name: 'Tom Fischer', email: 'tom@acme.com', role: 'Viewer', status: 'active', joined: 'Jun 20, 2024' },
 ]
 
-const statusVariant = { active: 'default', pending: 'secondary', inactive: 'outline' } as const
+const statusTone = { active: 'success', pending: 'warning', inactive: 'neutral' } as const
 
 const columns: DataGridColumnDef<User>[] = [
   {
@@ -63,9 +64,9 @@ const columns: DataGridColumnDef<User>[] = [
     accessorKey: 'status',
     header: 'Status',
     cell: ({ row }) => (
-      <Badge variant={statusVariant[row.original.status]} className="capitalize">
+      <StatusBadge tone={statusTone[row.original.status]} className="capitalize">
         {row.original.status}
-      </Badge>
+      </StatusBadge>
     ),
   },
   { id: 'joined', accessorKey: 'joined', header: 'Joined' },

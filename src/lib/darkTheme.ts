@@ -1,123 +1,124 @@
-import { apcaContrast, wcagContrast, type OklchColor } from './contrast'
+import type { OklchColor } from './contrast'
 
-/**
- * Dark surface lightness, shared by every hue. Matches the Pharos dark table so
- * DesignKit defaults and Pharos render the same layers.
- */
-export const DARK_SURFACE_LIGHTNESS = {
-  sidebar: 0.165,
-  background: 0.2,
-  card: 0.225,
-  muted: 0.27,
-  border: 0.34,
-} as const
+/** A 12-step colour scale; index 0 is step 1. */
+export type ColorScale = readonly OklchColor[]
 
-/** Target |Lc| per text role; WCAG 2 ratios stay as a floor. */
-export const DARK_TEXT_CONTRAST = {
-  body: { lc: 90, wcag: 7 },
-  sidebar: { lc: 85, wcag: 7 },
-  muted: { lc: 65, wcag: 4.8 },
-} as const
+/** What each step is for. A token takes its colour from the step with its use, never from a new value. */
+export const SCALE_STEP_USES = [
+  'App background',
+  'Card, table and sidebar surface',
+  'Popover, muted and secondary fill',
+  'Hover and selected fill',
+  'Pressed fill',
+  'Separator and card border',
+  'Input border',
+  'Strong border and focus ring',
+  'Solid fill',
+  'Solid fill, hover',
+  'Secondary text',
+  'Body text',
+] as const
 
-const SIDEBAR_ACCENT_STEP = 0.65
-/** Keeps the target after rounding the lightness to three decimals. */
-const ROUNDING_MARGIN = 0.5
+const step = (l: number, c: number, h: number): OklchColor => ({ l, c, h })
 
-export type DarkTokenName =
-  | 'background'
-  | 'foreground'
-  | 'card'
-  | 'card-foreground'
-  | 'popover'
-  | 'popover-foreground'
-  | 'secondary'
-  | 'secondary-foreground'
-  | 'muted'
-  | 'muted-foreground'
-  | 'accent'
-  | 'accent-foreground'
-  | 'border'
-  | 'input'
-  | 'sidebar'
-  | 'sidebar-foreground'
-  | 'sidebar-accent'
-  | 'sidebar-accent-foreground'
-  | 'sidebar-border'
+/** Radix Colors `slateDark` (MIT), converted to OKLCH. Used as published, not tuned. */
+export const DARK_NEUTRAL_SCALE: ColorScale = [
+  step(0.179, 0.0041, 286),
+  step(0.213, 0.0042, 264),
+  step(0.252, 0.0058, 271),
+  step(0.283, 0.007, 248),
+  step(0.312, 0.0083, 256),
+  step(0.347, 0.0103, 254),
+  step(0.399, 0.0121, 253),
+  step(0.489, 0.0155, 252),
+  step(0.537, 0.0153, 262),
+  step(0.583, 0.0145, 267),
+  step(0.769, 0.0096, 258),
+  step(0.949, 0.0029, 265),
+]
 
-export type DarkPalette = Record<DarkTokenName, OklchColor>
+/** Lightness, and chroma as a share of step 9, of Radix Colors `blueDark`. */
+const DARK_ACCENT_STEPS = [
+  [0.194, 0.13],
+  [0.213, 0.16],
+  [0.274, 0.34],
+  [0.32, 0.5],
+  [0.367, 0.55],
+  [0.416, 0.59],
+  [0.474, 0.63],
+  [0.541, 0.72],
+  [0.649, 1],
+  [0.688, 0.88],
+  [0.764, 0.65],
+  [0.907, 0.26],
+] as const
 
-/** Lowest lightness that reaches both the APCA target and the WCAG floor on `background`. */
-function darkTextColor(
-  hue: number,
-  chroma: number,
-  background: OklchColor,
-  role: keyof typeof DARK_TEXT_CONTRAST,
-): OklchColor {
-  const { lc, wcag } = DARK_TEXT_CONTRAST[role]
-  const passes = (l: number) => {
-    const text = { l: round3(l), c: chroma, h: hue }
-    return (
-      Math.abs(apcaContrast(text, background)) >= lc + ROUNDING_MARGIN &&
-      wcagContrast(text, background) >= wcag
-    )
-  }
-  let low = background.l
-  let high = 1
-  for (let i = 0; i < 24; i += 1) {
-    const mid = (low + high) / 2
-    if (passes(mid)) high = mid
-    else low = mid
-  }
-  let l = round3(high)
-  while (!passes(l) && l < 1) l = round3(l + 0.001)
-  return { l, c: chroma, h: hue }
+/** Peak chroma of `blueDark`. Above it, red and violet hues drop below 4.5:1. */
+const MAX_ACCENT_CHROMA = 0.193
+
+/** The accent scale for the configured primary hue; `chroma` is the chroma of step 9. */
+export function buildDarkAccentScale(hue: number, chroma: number): ColorScale {
+  const peak = Math.min(chroma, MAX_ACCENT_CHROMA)
+  return DARK_ACCENT_STEPS.map(([l, share]) => step(l, peak * share, hue))
 }
 
-const round3 = (v: number) => Math.round(v * 1000) / 1000
+/** Step of the neutral scale behind each dark token. */
+export const DARK_NEUTRAL_ROLES = {
+  background: 1,
+  foreground: 12,
+  card: 2,
+  'card-foreground': 12,
+  popover: 3,
+  'popover-foreground': 12,
+  secondary: 3,
+  'secondary-foreground': 12,
+  muted: 3,
+  'muted-foreground': 11,
+  accent: 4,
+  'accent-foreground': 12,
+  border: 6,
+  input: 7,
+  sidebar: 2,
+  'sidebar-foreground': 11,
+  'sidebar-accent': 4,
+  'sidebar-accent-foreground': 12,
+  'sidebar-border': 6,
+} as const
 
-/**
- * Builds the dark palette from the primary hue. Surfaces take a fixed lightness
- * and a small share of the primary chroma; text is solved per surface.
- */
-export function buildDarkPalette(primaryHue: number, primaryChroma: number): DarkPalette {
-  const tint = (l: number, factor: number): OklchColor => ({
-    l,
-    c: Number((primaryChroma * factor).toFixed(4)),
-    h: primaryHue,
-  })
-  const text = (bg: OklchColor, role: keyof typeof DARK_TEXT_CONTRAST) =>
-    darkTextColor(primaryHue, Number((primaryChroma * 0.02).toFixed(4)), bg, role)
+/** Step of the accent scale behind each dark token. */
+export const DARK_ACCENT_ROLES = {
+  primary: 9,
+  ring: 8,
+  'sidebar-primary': 9,
+  'sidebar-ring': 8,
+} as const
 
-  const S = DARK_SURFACE_LIGHTNESS
-  const background = tint(S.background, 0.02)
-  const card = tint(S.card, 0.02)
-  const muted = tint(S.muted, 0.03)
-  const secondary = tint(S.muted, 0.02)
-  const accent = tint(S.muted, 0.04)
-  const sidebar = tint(S.sidebar, 0.02)
-  const sidebarAccent = tint(round3(S.sidebar + (S.muted - S.sidebar) * SIDEBAR_ACCENT_STEP), 0.04)
-  const border = tint(S.border, 0.06)
+export type DarkTokenName = keyof typeof DARK_NEUTRAL_ROLES
+export type DarkPalette = Record<DarkTokenName, OklchColor>
+export type DarkPrimaryTokenName =
+  keyof typeof DARK_ACCENT_ROLES | 'primary-foreground' | 'sidebar-primary-foreground'
 
+function pickSteps<Name extends string>(scale: ColorScale, roles: Record<Name, number>) {
+  return Object.fromEntries(
+    Object.entries<number>(roles).map(([name, position]) => [name, scale[position - 1]]),
+  ) as Record<Name, OklchColor>
+}
+
+/** Surfaces, borders and text. The same for every primary hue. */
+export function buildDarkPalette(): DarkPalette {
+  return pickSteps(DARK_NEUTRAL_SCALE, DARK_NEUTRAL_ROLES)
+}
+
+/** Accent tokens. Step 9 is too light for white text at AA, so solid fills carry neutral step 1. */
+export function buildDarkPrimary(
+  hue: number,
+  chroma: number,
+): Record<DarkPrimaryTokenName, OklchColor> {
+  const onSolid = DARK_NEUTRAL_SCALE[0]
   return {
-    background,
-    foreground: text(background, 'body'),
-    card,
-    'card-foreground': text(card, 'body'),
-    popover: card,
-    'popover-foreground': text(card, 'body'),
-    secondary,
-    'secondary-foreground': text(secondary, 'body'),
-    muted,
-    'muted-foreground': text(muted, 'muted'),
-    accent,
-    'accent-foreground': text(accent, 'body'),
-    border,
-    input: border,
-    sidebar,
-    'sidebar-foreground': text(sidebar, 'sidebar'),
-    'sidebar-accent': sidebarAccent,
-    'sidebar-accent-foreground': text(sidebarAccent, 'body'),
-    'sidebar-border': border,
+    ...pickSteps(buildDarkAccentScale(hue, chroma), DARK_ACCENT_ROLES),
+    'primary-foreground': onSolid,
+    'sidebar-primary-foreground': onSolid,
   }
 }
 
@@ -131,6 +132,8 @@ export const PUBLISHED_DARK_TOKENS = [
   'foreground',
   'card',
   'card-foreground',
+  'popover',
+  'popover-foreground',
   'secondary',
   'secondary-foreground',
   'muted',

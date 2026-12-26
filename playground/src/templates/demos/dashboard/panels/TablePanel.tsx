@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { DataGrid, type DataGridColumnDef } from '@loykin/gridkit'
-import { Badge } from '@loykin/designkit'
+import { StatusBadge, type StatusTone } from '@loykin/designkit'
 import type { PanelViewerProps, PanelPluginDef } from '@loykin/dashboardkit'
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
@@ -34,11 +34,11 @@ function makeServiceRows(env: string): ServiceRow[] {
 
 // ─── Columns ──────────────────────────────────────────────────────────────────
 
-const statusMap: Record<string, 'default' | 'secondary' | 'destructive' | 'outline'> = {
-  healthy: 'default', ok: 'default',
-  warning: 'secondary',
-  error: 'destructive', critical: 'destructive',
-  unknown: 'outline',
+const statusTone: Record<string, StatusTone> = {
+  healthy: 'success', ok: 'success',
+  warning: 'warning',
+  error: 'danger', critical: 'danger',
+  unknown: 'neutral',
 }
 
 const SERVICE_COLUMNS: DataGridColumnDef<ServiceRow>[] = [
@@ -51,9 +51,9 @@ const SERVICE_COLUMNS: DataGridColumnDef<ServiceRow>[] = [
     cell: ({ row }) => {
       const v = row.original.status
       return (
-        <Badge variant={statusMap[v.toLowerCase()] ?? 'outline'} className="text-[10px] px-1.5 py-0 capitalize">
+        <StatusBadge tone={statusTone[v.toLowerCase()] ?? 'neutral'} className="text-[10px] px-1.5 py-0 capitalize">
           {v}
-        </Badge>
+        </StatusBadge>
       )
     },
   },

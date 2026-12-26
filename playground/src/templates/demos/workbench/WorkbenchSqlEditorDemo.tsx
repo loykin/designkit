@@ -1,9 +1,9 @@
 import { useState, type CSSProperties } from 'react'
 import {
-  Badge,
   Button,
   PageTopBar,
   WorkbenchBodyTemplate,
+  StatusBadge,
 } from '@loykin/designkit'
 import { Database, Play, SlidersHorizontal } from 'lucide-react'
 import {
@@ -50,7 +50,7 @@ export function WorkbenchSqlEditorDemo({ theme }: { theme?: CSSProperties }) {
         </>
       }
       title="SQL editor"
-      status={<Badge variant="default">Connected</Badge>}
+      status={<StatusBadge tone="success">Connected</StatusBadge>}
       description="Warehouse analytics"
       leftPane={<SchemaBrowser />}
       mainPane={<SqlEditor />}

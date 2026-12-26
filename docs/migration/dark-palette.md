@@ -3,6 +3,37 @@
 > Read this when: upgrading to the release that changed DesignKit's dark defaults, and your app relies
 > on them or sets its own dark tokens.
 
+## Next release: scale-based palette
+
+The dark palette now comes from 12-step scales
+([decisions/0006](../decisions/0006-dark-colour-scales.md)). Values that change from 0.0.7:
+
+| Token (published default) | 0.0.7 | Next |
+|---|---|---|
+| `--designkit-background` | `oklch(0.200 0 0)` | `oklch(0.179 0.0041 286)` |
+| `--designkit-foreground` | `oklch(0.924 0 0)` | `oklch(0.949 0.0029 265)` |
+| `--designkit-card` | `oklch(0.225 0 0)` | `oklch(0.213 0.0042 264)` |
+| `--designkit-popover` (new) | card value | `oklch(0.252 0.0058 271)` |
+| `--designkit-muted`, `--designkit-secondary` | `oklch(0.270 0 0)` | `oklch(0.252 0.0058 271)` |
+| `--designkit-accent` | `oklch(0.270 0 0)` | `oklch(0.283 0.0070 248)` |
+| `--designkit-muted-foreground` | `oklch(0.808 0 0)` | `oklch(0.769 0.0096 258)` |
+| `--designkit-border` | `oklch(0.340 0 0)` | `oklch(0.347 0.0103 254)` |
+| `--designkit-input` | `oklch(0.340 0 0)` | `oklch(0.399 0.0121 253)` |
+
+- `useStyleInjector` and `buildTemplateTheme({ darkMode: true })` now also write a dark `--primary`
+  (lightness 0.649 instead of 0.52), `--ring` and a dark `--primary-foreground`. **Check solid primary
+  fills that hard-code white text.**
+- The primary hue no longer tints dark surfaces.
+- The published `.dark` block now sets `--primary`, `--primary-foreground`, `--ring` and
+  `--destructive`. Before, they kept their light values.
+
+- Dark `--destructive` is `oklch(0.780 0.1281 22)`.
+- The published stylesheet now defines `--success`, `--warning`, `--info` (each with `-muted`),
+  `--destructive-muted` and `--chart-1` to `--chart-5`. **If your app defines its own variables with
+  these names, import DesignKit's styles before them.**
+
+The rest of this page covers the change that shipped in 0.0.7.
+
 The rationale is in [decisions/0001](../decisions/0001-dark-mode-apca-contrast.md).
 
 ## What changed

@@ -5,7 +5,13 @@ import { DataGrid, GlobalSearch, type DataGridColumnDef } from '@loykin/gridkit'
 import { ControlBar, ControlBarProvider, registerTabType, useControlBar } from '@loykin/control-bar'
 import { SidePanelProvider, useSidePanel } from '@loykin/side-panel'
 import { FilterInput, type FilterInputConfig } from '@loykin/filter-input'
-import { Badge, Button, DataBodyTemplate, PageTopBar, PanelTemplate } from '@loykin/designkit'
+import {
+  Button,
+  DataBodyTemplate,
+  PageTopBar,
+  PanelTemplate,
+  StatusBadge,
+} from '@loykin/designkit'
 import { Clock3, RefreshCw, ScrollText, SquareTerminal, X } from 'lucide-react'
 
 type PodStatus = 'Running' | 'Succeeded' | 'Failed' | 'Pending'
@@ -176,11 +182,11 @@ const namespaceFilterConfig: FilterInputConfig = {
   behavior: { clearable: true },
 }
 
-const statusVariant = {
-  Running: 'default',
-  Succeeded: 'secondary',
-  Failed: 'destructive',
-  Pending: 'outline',
+const statusTone = {
+  Running: 'success',
+  Succeeded: 'neutral',
+  Failed: 'danger',
+  Pending: 'warning',
 } as const
 
 function LogPanel({ pod, namespace, container }: PodPanelData) {
@@ -237,7 +243,7 @@ function PodDetailPanel({ pod, onOpenLogs, onOpenShell }: PodDetailPanelProps) {
     <PanelTemplate
       eyebrow={`Pod · ${pod.namespace}`}
       title={pod.name}
-      status={<Badge variant={statusVariant[pod.status]}>{pod.status}</Badge>}
+      status={<StatusBadge tone={statusTone[pod.status]}>{pod.status}</StatusBadge>}
       actions={
         <>
           <Button
@@ -397,9 +403,9 @@ function PodsResource({ pods }: PodsResourceProps) {
         header: 'Status',
         size: 110,
         cell: ({ row }) => (
-          <Badge variant={statusVariant[row.original.status]} className="font-normal">
+          <StatusBadge tone={statusTone[row.original.status]} className="font-normal">
             {row.original.status}
-          </Badge>
+          </StatusBadge>
         ),
       },
       {

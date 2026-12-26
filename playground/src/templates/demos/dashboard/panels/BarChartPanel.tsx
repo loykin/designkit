@@ -1,6 +1,7 @@
 import { BarChart } from '@loykin/chartkit'
 import type { BarSeriesConfig } from '@loykin/chartkit'
 import type { PanelViewerProps, PanelPluginDef } from '@loykin/dashboardkit'
+import { useColorToken } from '~/hooks/useColorToken'
 import { AutoHeight } from './AutoHeight'
 
 export interface BarChartOptions extends Record<string, unknown> {
@@ -10,10 +11,11 @@ export interface BarChartOptions extends Record<string, unknown> {
 }
 
 function BarChartViewer({ options }: PanelViewerProps<BarChartOptions, unknown>) {
+  const colorToken = useColorToken()
   const categories = options.data.map((d) => d.label)
   const series: BarSeriesConfig[] = [{
     label: 'Value',
-    color: 'oklch(0.6 0.15 220)',
+    color: colorToken('chart-1'),
     values: options.data.map((d) => d.value),
   }]
   return (

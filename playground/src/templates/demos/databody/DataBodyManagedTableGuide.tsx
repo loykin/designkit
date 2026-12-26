@@ -10,6 +10,7 @@ import {
 import { DataGrid, DataGridPaginationBar, type DataGridColumnDef } from '@loykin/gridkit'
 import {
   Badge,
+  StatusBadge,
   Button,
   DataBodyTemplate,
   FormActions,
@@ -236,6 +237,8 @@ async function listHistory(search: string, action: string, page: number, sorting
   )
 }
 
+const userStatusTone = { active: 'success', invited: 'info', suspended: 'warning' } as const
+
 const userColumns: DataGridColumnDef<User>[] = [
   {
     id: 'name',
@@ -259,9 +262,7 @@ const userColumns: DataGridColumnDef<User>[] = [
     accessorKey: 'status',
     header: 'Status',
     cell: ({ row }) => (
-      <Badge variant={row.original.status === 'active' ? 'default' : 'secondary'}>
-        {row.original.status}
-      </Badge>
+      <StatusBadge tone={userStatusTone[row.original.status]}>{row.original.status}</StatusBadge>
     ),
   },
   { id: 'lastSeen', accessorKey: 'lastSeen', header: 'Last seen', enableSorting: false },
@@ -275,7 +276,11 @@ const sessionColumns: DataGridColumnDef<Session>[] = [
     id: 'status',
     accessorKey: 'status',
     header: 'Status',
-    cell: ({ row }) => <Badge variant="outline">{row.original.status}</Badge>,
+    cell: ({ row }) => (
+      <StatusBadge tone={row.original.status === 'active' ? 'success' : 'neutral'}>
+        {row.original.status}
+      </StatusBadge>
+    ),
   },
   { id: 'lastActive', accessorKey: 'lastActive', header: 'Last active', enableSorting: false },
 ]

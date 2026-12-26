@@ -3,6 +3,7 @@ import {
   Button,
   DetailBodyTemplate,
   Separator,
+  StatusBadge,
 } from '@loykin/designkit'
 import {
   Clock3,
@@ -99,9 +100,9 @@ export function ProductAsideSlot() {
             <div key={location} className="flex items-center justify-between gap-3">
               <span className="text-muted-foreground">{location}</span>
               <span>{count}</span>
-              <Badge variant={status === 'Low' ? 'destructive' : 'outline'} className="h-5 text-[10px]">
+              <StatusBadge tone={status === 'Low' ? 'warning' : 'neutral'} className="h-5 text-[10px]">
                 {status}
-              </Badge>
+              </StatusBadge>
             </div>
           ))}
         </div>
@@ -411,7 +412,7 @@ export function buildDetailTemplateCode({ definition, themeProp }: TemplateCodeC
       `        eyebrow="Order · Operations"`,
       `        title="ORD-2026-0527-1842"`,
       `        description="Single record with activity, metadata, and operational controls."`,
-      `        status={<Badge>Needs review</Badge>}`,
+      `        status={<StatusBadge tone="warning">Needs review</StatusBadge>}`,
       `        actions={<Button>Resolve</Button>}`,
       `      />}`,
       `      lead={<RecordLeadSlot />}`,
@@ -445,7 +446,7 @@ export function buildDetailTemplateCode({ definition, themeProp }: TemplateCodeC
       `        eyebrow="Nike · Lifestyle"`,
       `        title="Air Max 270"`,
       `        description="Detail page with lead and actions grouped above the content."`,
-      `        status={<Badge>In stock</Badge>}`,
+      `        status={<StatusBadge tone="success">In stock</StatusBadge>}`,
       `        actions={<Button>Publish</Button>}`,
       `      />}`,
       `      lead={<ProductLeadSlot />}`,
@@ -475,7 +476,7 @@ export function buildDetailTemplateCode({ definition, themeProp }: TemplateCodeC
     `        eyebrow="Nike · Lifestyle"`,
     `        title="Air Max 270"`,
     `        description="Everyday sneaker with visible Air cushioning."`,
-    `        status={<Badge>In stock</Badge>}`,
+    `        status={<StatusBadge tone="success">In stock</StatusBadge>}`,
     `        actions={<Button>Publish</Button>}`,
     `      />}`,
     `      lead={<ProductLeadSlot />}`,

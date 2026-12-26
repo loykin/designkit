@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useThemeStore } from '@/store/themeStore'
 import type { DensityId } from '@/store/types'
-import { buildDarkPalette, formatOklch, PUBLISHED_DARK_TOKENS } from './darkTheme'
+import { buildDarkPalette, buildDarkPrimary, formatOklch, PUBLISHED_DARK_TOKENS } from './darkTheme'
 
 const STYLE_ID = 'designkit-vars'
 
@@ -128,15 +128,19 @@ function buildTokenMap({
 }
 
 function buildDarkTokens(primaryHue: number, primaryChroma: number): TokenMap {
-  const palette = buildDarkPalette(primaryHue, primaryChroma)
+  const palette = buildDarkPalette()
+  const primary = buildDarkPrimary(primaryHue, primaryChroma)
   const tokens: TokenMap = {}
-  for (const [name, color] of Object.entries(palette)) {
+  for (const [name, color] of Object.entries({ ...palette, ...primary })) {
     const value = formatOklch(color)
     tokens[`--${name}`] = value
     tokens[`--color-${name}`] = value
   }
   for (const name of PUBLISHED_DARK_TOKENS) {
     tokens[`--designkit-${name}`] = formatOklch(palette[name])
+  }
+  for (const name of ['primary', 'primary-foreground', 'ring'] as const) {
+    tokens[`--designkit-${name}`] = formatOklch(primary[name])
   }
   return tokens
 }

@@ -32,3 +32,5 @@ export type {
 } from './article/ArticleContent'
 export { FormField, FormActions } from './form/FormPatterns'
 export type { FormFieldProps, FormActionsProps } from './form/FormPatterns'
+export { StatusBadge } from './status/StatusBadge'
+export type { StatusBadgeProps, StatusTone } from './status/StatusBadge'

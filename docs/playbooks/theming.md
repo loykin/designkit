@@ -4,44 +4,84 @@
 > `src/lib/darkTheme.ts`, `src/lib/styleInjector.ts`, or any colour class in `src/`.
 > Parent: [styling.md](styling.md)
 
-## The dark palette has one source
+## Dark colours come from two scales
 
-- **Do** change dark surfaces, text and borders in `buildDarkPalette()` (`src/lib/darkTheme.ts`).
-  `useStyleInjector` and `buildTemplateTheme` emit its output for the current primary hue.
+`src/lib/darkTheme.ts` holds a neutral scale (Radix `slateDark`) and an accent scale built from the
+configured primary hue. Each has 12 steps, and each step has one use.
+
+| Step | Use | Neutral tokens | Accent tokens |
+|---|---|---|---|
+| 1 | App background | `background` | text on solid fills uses neutral 1 |
+| 2 | Card, table and sidebar surface | `card`, `sidebar` | |
+| 3 | Popover, muted and secondary fill | `popover`, `muted`, `secondary` | |
+| 4 | Hover and selected fill | `accent`, `sidebar-accent` | |
+| 5 | Pressed fill | | |
+| 6 | Separator and card border | `border`, `sidebar-border` | |
+| 7 | Input border | `input` | |
+| 8 | Strong border and focus ring | | `ring`, `sidebar-ring` |
+| 9 | Solid fill | | `primary`, `sidebar-primary` |
+| 10 | Solid fill, hover | | |
+| 11 | Secondary text | `muted-foreground`, `sidebar-foreground` | |
+| 12 | Body text | `foreground` and every other `*-foreground` | |
+
+To colour something new in dark mode:
+
+1. Find its use in the table and take that step.
+2. If a token already has that step, use the token. Otherwise add a token to `DARK_NEUTRAL_ROLES` or
+   `DARK_ACCENT_ROLES`.
+3. If no step fits, stop and write a decision. **Don't** add a colour outside the scales.
+
+- **Don't** change one step to fix one screen. **Because** every token on that step moves, and the
+  steps are only validated as a set.
+- **Do** raise a layer by moving up a step: page 1, card 2, popover 3. **Because** shadows are hard to
+  see on dark surfaces.
+- **Do** put tables on `card`. GridKit defaults to `background`; the override is in
+  [consumer-guide.md](../consumer-guide.md) "Shared Token Contract".
+- **Do** use step 11 for text that supports other text and step 12 for text people came to read.
+  **Because** the gap between them carries the hierarchy.
 - **Do** keep the `.dark` blocks of `src/styles/index.css` and `playground/src/index.css` as copies of
-  `buildDarkPalette(0, 0)`. **Because** they paint before the injector runs and serve consumers that
-  never call it; hand-edited values drift from the generator.
-- **Don't** add a dark text token the generator does not solve. **Because** a surface change silently
-  breaks the contrast of any token outside the generator.
+  `buildDarkPalette()`. **Because** they paint before the injector runs and serve consumers that never
+  call it.
 - **Do** emit dark tokens next to every light token block, including per-template `.layout-<id>`
   overrides. **Because** a light-only block declared after the `.dark` block wins and paints light
   surfaces in dark mode.
 
-Check: `src/lib/darkTheme.test.ts` compares both CSS copies with the generator.
+The playground's Colors page shows both scales, the tokens on each step and the status meanings below. Light values are unchanged. Why:
+[decisions/0006](../decisions/0006-dark-colour-scales.md).
 
-## Dark contrast targets
+Check: `src/lib/darkTheme.test.ts` asserts the step order, one hue family, text contrast on steps 1–4,
+the gap between steps 11 and 12, accent contrast across hues, and the CSS copies.
 
-Light and dark share token names and layer order; their lightness tables and contrast rules differ
-([decisions/0001](../decisions/0001-dark-mode-apca-contrast.md)). Light values are unchanged.
+## Status and chart colours
 
-| Role | Tokens | APCA \|Lc\| | WCAG 2 floor |
+Defined once in `src/styles/index.css` for light and dark, from Radix Colors scales. They do not follow
+the primary hue. The playground does not redefine them.
+
+| Meaning | Text and icon (step 11) | Fill (step 3) | `StatusBadge` tone |
 |---|---|---|---|
-| Body | `foreground` and every `*-foreground` on `card`, `popover`, `secondary`, `accent`, `sidebar-accent` | 90 (85–95 on every surface it is used on) | 7:1 |
-| Navigation | `sidebar-foreground` | 85 | 7:1 |
-| Secondary | `muted-foreground` | 65, solved on `muted` (≥ 60 on `background`, `card`, `muted`) | 4.8:1 |
+| Healthy, active, done | `success` | `success-muted` | `success` |
+| Needs attention, pending | `warning` | `warning-muted` | `warning` |
+| Failed, critical | `destructive` | `destructive-muted` | `danger` |
+| In progress, invited | `info` | `info-muted` | `info` |
+| Inactive, closed, unknown | `secondary-foreground` | `secondary` | `neutral` |
 
-- **Do** solve text as the lowest lightness that meets both the APCA target and the WCAG floor.
-  **Because** a near-white body text reads harsher than the secondary text beside it.
-- **Do** keep surfaces at the fixed lightness of `DARK_SURFACE_LIGHTNESS`; the primary hue only tints
-  them. Order: `sidebar` < `background` < `card` < `muted`, adjacent steps ≥ 0.015, `sidebar`→`card`
-  ≥ 0.04. **Because** smaller steps disappear under screen glare on some monitors.
-- **Do** keep borders opaque, ≥ 1.4:1 on `card`. **Because** a translucent border's contrast changes
-  with the surface under it and cannot be checked.
-- Borders on `muted` reach about 1.28:1. Check table headers and other borders drawn on `muted` on
-  screen.
+- **Do** show a state with `StatusBadge` and pick the tone by meaning. **Don't** use `Badge`'s
+  `default` variant for a state. **Because** it is the primary colour, which marks actions and links.
+- **Do** keep a text label next to a status colour. **Because** colour alone does not reach
+  colour-blind readers.
+- **Do** change `statusMeanings` in `ColorsBodyTemplate.tsx` together with this table.
+- **Do** use `chart-1` to `chart-5` in that order (blue, orange, teal, violet, pink) and keep a series
+  on its colour when others are filtered out. **Because** the order is what separates neighbours for
+  colour-blind readers; teal next to pink fails.
+- **Don't** use a status colour for a series, or add a sixth colour. Group the rest as "Other" or
+  split the chart.
+- **Do** give a multi-series chart a legend. Orange is 2.97:1 on white.
+- **Do** draw a normal metric value in `foreground`, and use a status colour only past a threshold.
+- Canvas cannot read `var(--chart-1)`. Resolve the token first, as
+  `playground/src/hooks/useColorToken.ts` does.
 
-Check: `src/lib/darkTheme.test.ts` asserts every pair above across hue 0–359.9 and chroma 0–0.3, and
-the APCA reference values from apca-w3.
+Check: `src/styles/statusColors.test.ts`. After changing a chart colour or the order, recheck
+neighbouring pairs for colour blindness.
 
 ## Colour classes in `src/`
 
@@ -49,11 +89,12 @@ the APCA reference values from apca-w3.
   `bg-card`.
 - **Don't** use neutral palette classes (`text-gray-500`, `bg-white`, `dark:text-slate-300`) or
   opacity on a text token (`text-muted-foreground/60`). **Because** they bypass the contrast the
-  generator guarantees.
+  scales guarantee.
 - `bg-black/N` scrims are allowed. A colour that is fixed in both modes on purpose gets a comment with
   the reason and `// eslint-disable-next-line no-restricted-syntax`.
 - `src/components/ui/**` is excluded: the shadcn primitives are not edited to satisfy a call site or a
   rule ([composition.md](composition.md)).
-- Chromatic status and chart colours (`green-500`) are out of scope for this rule.
+- **Do** use the status tokens instead of `text-emerald-500` and similar. The lint rule does not catch
+  chromatic classes; decorative gradients and product colour swatches may keep them.
 
 Check: `no-restricted-syntax` in `eslint.config.js` (`pnpm lint`).
