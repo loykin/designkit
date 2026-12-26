@@ -100,14 +100,14 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       '@loykin/chartkit':
-        specifier: ^0.0.2
-        version: 0.0.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(uplot@1.6.32)
+        specifier: ^0.0.3
+        version: 0.0.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(uplot@1.6.32)
       '@loykin/control-bar':
         specifier: ^0.0.3
         version: 0.0.3(@types/react@19.3.4)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       '@loykin/dashboardkit':
-        specifier: ^0.0.6
-        version: 0.0.6(@types/react@19.3.4)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react-grid-layout@3.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+        specifier: ^0.0.7
+        version: 0.0.7(@types/react@19.3.4)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react-grid-layout@3.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       '@loykin/datetime-range':
         specifier: ^0.0.3
         version: 0.0.3(@date-fns/tz@1.5.0)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -742,8 +742,8 @@ packages:
   '@lezer/lr@1.4.13':
     resolution: {integrity: sha512-Ez6qF9rXdnR/7hTcA6kHq1uTcPV+17hyUFjiHBVYNi0a81TgbkC0SwiNvxcuUMkvX7phuhTHo+QAXh9L2kjGdg==}
 
-  '@loykin/chartkit@0.0.2':
-    resolution: {integrity: sha512-3Ys7BLjKdIqKpg4pl8qV0XXtToAlEGqLLbb6IMl3r22jnAe8ghghoaw0YjSDUSJr+8L80zyhgMKrTsyum28i3Q==}
+  '@loykin/chartkit@0.0.3':
+    resolution: {integrity: sha512-UidYv4jepAalcMgltY4YoFK6dZya5g1Mq98CKDU0K5B0VwHRWWWAjvecH+28FE4wVcZTjU3hVfBYYlQ6fKjbTQ==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -755,12 +755,12 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@loykin/dashboardkit@0.0.6':
-    resolution: {integrity: sha512-NMoRZVXEC/s7qFOihOEUybtQz3o1BA8X09TJaxaVVL/ymz1rgQ7BhZteicgkE+f8b8aySbQfxYBr81Rh9umXFA==}
+  '@loykin/dashboardkit@0.0.7':
+    resolution: {integrity: sha512-ozE10wKF4G0p+Mnd7LeBDKyiaLWpkZFPNCDwPgJUQaSCF+HSEo4YsEJanAsBel14iJF7YwZ2HFClcwRsZh/MsQ==}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
-      react-grid-layout: ^2.2.3
+      react-grid-layout: ^2.2.3 || ^3.0.0
     peerDependenciesMeta:
       react:
         optional: true
@@ -3352,9 +3352,6 @@ packages:
     peerDependencies:
       zod: ^3.25.0 || ^4.0.0
 
-  zod@3.25.76:
-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
-
   zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
@@ -3967,7 +3964,7 @@ snapshots:
     dependencies:
       '@lezer/common': 1.5.7
 
-  '@loykin/chartkit@0.0.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(uplot@1.6.32)':
+  '@loykin/chartkit@0.0.3(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(uplot@1.6.32)':
     dependencies:
       lucide-react: 1.96.0(@types/react@19.3.4)(react@19.3.1)
       react: 19.3.1
@@ -3988,9 +3985,9 @@ snapshots:
       - immer
       - use-sync-external-store
 
-  '@loykin/dashboardkit@0.0.6(@types/react@19.3.4)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react-grid-layout@3.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
+  '@loykin/dashboardkit@0.0.7(@types/react@19.3.4)(immer@11.2.14)(react-dom@19.3.1(react@19.3.1))(react-grid-layout@3.1.0(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))':
     dependencies:
-      zod: 3.25.76
+      zod: 4.6.7
       zustand: 5.1.1(@types/react@19.3.4)(immer@11.2.14)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
     optionalDependencies:
       react: 19.3.1
@@ -6360,8 +6357,6 @@ snapshots:
   zod-validation-error@4.0.2(zod@4.6.7):
     dependencies:
       zod: 4.6.7
-
-  zod@3.25.76: {}
 
   zod@4.6.7: {}
 

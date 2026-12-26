@@ -3,13 +3,17 @@ import { WorkbenchBodyTemplate, PageTopBar, Button, Badge } from '@loykin/design
 import { cn } from '@loykin/designkit'
 import { DataGridAgentChat } from '@loykin/gridkit'
 import type { AgentChatEvent } from '@loykin/gridkit'
-import { ChartRenderer } from '@loykin/chartkit'
-import type { ChartSpec } from '@loykin/chartkit'
+import { BarChart, TimeSeriesChart } from '@loykin/chartkit'
+import type { BarChartProps, TimeSeriesChartProps } from '@loykin/chartkit'
 import { Send, Database, MessageSquare, Plus, BarChart2 } from 'lucide-react'
 import { useColorToken } from '~/hooks/useColorToken'
 import type { TemplateCodeContext } from '../../code'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
+
+type ChartSpec =
+  | ({ type: 'bar' } & BarChartProps)
+  | ({ type: 'timeseries' } & TimeSeriesChartProps)
 
 interface Session {
   id: string
@@ -191,11 +195,10 @@ function TableArtifact({ data, title }: { data: Record<string, unknown>[]; title
 function ChartArtifact({ spec, title }: { spec: ChartSpec; title?: React.ReactNode }) {
   const colorToken = useColorToken()
   // Specs name a theme token (`chart-1`); the canvas needs its value.
-  const themedSpec = (
-    'series' in spec
-      ? { ...spec, series: spec.series.map((s) => ({ ...s, color: s.color && colorToken(s.color) })) }
-      : spec
-  ) as ChartSpec
+  const withColor = <T extends { color?: string }>(series: T): T => ({
+    ...series,
+    color: series.color && colorToken(series.color),
+  })
   return (
     <div className="rounded border border-border overflow-hidden">
       {title && (
@@ -205,7 +208,11 @@ function ChartArtifact({ spec, title }: { spec: ChartSpec; title?: React.ReactNo
         </div>
       )}
       <div className="p-2">
-        <ChartRenderer spec={themedSpec} />
+        {spec.type === 'bar' ? (
+          <BarChart {...spec} series={spec.series.map(withColor)} />
+        ) : (
+          <TimeSeriesChart {...spec} series={spec.series.map(withColor)} />
+        )}
       </div>
     </div>
   )
