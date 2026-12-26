@@ -6,7 +6,6 @@ import {
 } from '@loykin/gridkit'
 import type { Table as TanStackTable } from '@loykin/gridkit'
 import {
-  Badge,
   Button,
   DataBodyTemplate,
   PageTopBar,
@@ -40,18 +39,19 @@ const users = Array.from({ length: 120 }, (_, index) => {
 const statusTone = { active: 'success', pending: 'warning', inactive: 'neutral' } as const
 
 const columns: DataGridColumnDef<User>[] = [
-  { id: 'name', accessorKey: 'name', header: 'Name' },
-  { id: 'email', accessorKey: 'email', header: 'Email' },
+  { id: 'name', accessorKey: 'name', header: 'Name', meta: { flex: 1, minWidth: 140 } },
+  { id: 'email', accessorKey: 'email', header: 'Email', meta: { flex: 2, minWidth: 200 } },
   {
     id: 'role',
     accessorKey: 'role',
     header: 'Role',
-    cell: ({ row }) => <Badge variant="outline">{row.original.role}</Badge>,
+    meta: { flex: 1, minWidth: 100 },
   },
   {
     id: 'status',
     accessorKey: 'status',
     header: 'Status',
+    meta: { flex: 1, minWidth: 110 },
     cell: ({ row }) => (
       <StatusBadge tone={statusTone[row.original.status]} className="capitalize">
         {row.original.status}

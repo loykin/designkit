@@ -83,13 +83,13 @@
   --designkit-border: oklch(0.922 0 0);
   --designkit-input: oklch(0.922 0 0);
   --designkit-ring: oklch(0.708 0 0);
-  --designkit-destructive: oklch(0.577 0.245 27.325);
+  --designkit-destructive: oklch(0.541 0.245 27.325);
   /* Status (text step 11, fill step 3) and chart series (step 9 or 10) of Radix Colors scales. */
-  --designkit-success: oklch(0.543 0.1116 159);
+  --designkit-success: oklch(0.522 0.1116 159);
   --designkit-success-muted: oklch(0.958 0.0223 156);
-  --designkit-warning: oklch(0.571 0.1291 64);
+  --designkit-warning: oklch(0.551 0.1291 64);
   --designkit-warning-muted: oklch(0.970 0.0684 100);
-  --designkit-info: oklch(0.556 0.1622 252);
+  --designkit-info: oklch(0.537 0.1622 252);
   --designkit-info-muted: oklch(0.960 0.0201 239);
   --designkit-destructive-muted: oklch(0.955 0.0207 14);
   --designkit-chart-1: oklch(0.649 0.1930 252);
@@ -155,17 +155,17 @@
 .dark {
   /* Copy of buildDarkPalette() in src/lib/darkTheme.ts; darkTheme.test.ts keeps them equal. */
   --designkit-background: oklch(0.179 0.0041 286);
-  --designkit-foreground: oklch(0.949 0.0029 265);
+  --designkit-foreground: oklch(0.862 0.0029 265);
   --designkit-card: oklch(0.213 0.0042 264);
-  --designkit-card-foreground: oklch(0.949 0.0029 265);
+  --designkit-card-foreground: oklch(0.862 0.0029 265);
   --designkit-popover: oklch(0.252 0.0058 271);
-  --designkit-popover-foreground: oklch(0.949 0.0029 265);
+  --designkit-popover-foreground: oklch(0.862 0.0029 265);
   --designkit-secondary: oklch(0.252 0.0058 271);
-  --designkit-secondary-foreground: oklch(0.949 0.0029 265);
+  --designkit-secondary-foreground: oklch(0.862 0.0029 265);
   --designkit-muted: oklch(0.252 0.0058 271);
   --designkit-muted-foreground: oklch(0.769 0.0096 258);
   --designkit-accent: oklch(0.283 0.0070 248);
-  --designkit-accent-foreground: oklch(0.949 0.0029 265);
+  --designkit-accent-foreground: oklch(0.862 0.0029 265);
   --designkit-border: oklch(0.347 0.0103 254);
   --designkit-input: oklch(0.399 0.0121 253);
   --designkit-primary: oklch(0.922 0 0);

@@ -313,7 +313,7 @@ export function ColorsBodyTemplate({ theme, breadcrumb }: ColorsBodyTemplateProp
                 fg="text-destructive-foreground"
                 name="destructive"
                 variable="--destructive"
-                formula="light oklch(0.577 0.245 27.3) · dark oklch(0.780 0.1281 22)"
+                formula="light oklch(0.541 0.245 27.3) · dark oklch(0.780 0.1281 22)"
               />
             </div>
             <p className="mt-3 text-xs text-muted-foreground">

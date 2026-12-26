@@ -6,7 +6,7 @@
 
 ## Dark colours come from two scales
 
-`src/lib/darkTheme.ts` holds a neutral scale (Radix `slateDark`) and an accent scale built from the
+`src/lib/darkTheme.ts` holds a neutral scale (Radix `slateDark`, with a darker step 12) and an accent scale built from the
 configured primary hue. Each has 12 steps, and each step has one use.
 
 | Step | Use | Neutral tokens | Accent tokens |
@@ -37,6 +37,8 @@ To colour something new in dark mode:
   see on dark surfaces.
 - **Do** put tables on `card`. GridKit defaults to `background`; the override is in
   [consumer-guide.md](../consumer-guide.md) "Shared Token Contract".
+- **Don't** brighten step 12 to make text stand out; use size or weight. **Because** near-white text
+  glares on dark surfaces, and Lc 78 on `card` is already above what Grafana, Atlassian and AWS use.
 - **Do** use step 11 for text that supports other text and step 12 for text people came to read.
   **Because** the gap between them carries the hierarchy.
 - **Do** keep the `.dark` blocks of `src/styles/index.css` and `playground/src/index.css` as copies of
@@ -47,7 +49,8 @@ To colour something new in dark mode:
   surfaces in dark mode.
 
 The playground's Colors page shows both scales, the tokens on each step and the status meanings below. Light values are unchanged. Why:
-[decisions/0006](../decisions/0006-dark-colour-scales.md).
+[decisions/0006](../decisions/0006-dark-colour-scales.md) and
+[0007](../decisions/0007-dense-screen-text-and-tables.md).
 
 Check: `src/lib/darkTheme.test.ts` asserts the step order, one hue family, text contrast on steps 1–4,
 the gap between steps 11 and 12, accent contrast across hues, and the CSS copies.
@@ -65,6 +68,8 @@ the primary hue. The playground does not redefine them.
 | In progress, invited | `info` | `info-muted` | `info` |
 | Inactive, closed, unknown | `secondary-foreground` | `secondary` | `neutral` |
 
+- **Do** keep status text at 4.5:1 or more on its own fill. In light mode that is slightly darker than
+  Radix step 11, which reaches about 4.2:1.
 - **Do** show a state with `StatusBadge` and pick the tone by meaning. **Don't** use `Badge`'s
   `default` variant for a state. **Because** it is the primary colour, which marks actions and links.
 - **Do** keep a text label next to a status colour. **Because** colour alone does not reach

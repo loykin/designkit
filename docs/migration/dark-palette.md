@@ -11,7 +11,7 @@ The dark palette now comes from 12-step scales
 | Token (published default) | 0.0.7 | Next |
 |---|---|---|
 | `--designkit-background` | `oklch(0.200 0 0)` | `oklch(0.179 0.0041 286)` |
-| `--designkit-foreground` | `oklch(0.924 0 0)` | `oklch(0.949 0.0029 265)` |
+| `--designkit-foreground` | `oklch(0.924 0 0)` | `oklch(0.862 0.0029 265)` |
 | `--designkit-card` | `oklch(0.225 0 0)` | `oklch(0.213 0.0042 264)` |
 | `--designkit-popover` (new) | card value | `oklch(0.252 0.0058 271)` |
 | `--designkit-muted`, `--designkit-secondary` | `oklch(0.270 0 0)` | `oklch(0.252 0.0058 271)` |

@@ -277,8 +277,7 @@ const columns: DataGridColumnDef<BoardTopic>[] = [
     id: 'category',
     accessorKey: 'category',
     header: 'Category',
-    size: 110,
-    cell: ({ row }) => <Badge variant="outline">{row.original.category}</Badge>,
+    size: 130,
   },
   {
     id: 'topic',

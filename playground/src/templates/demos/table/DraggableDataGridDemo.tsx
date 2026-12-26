@@ -7,7 +7,6 @@ import {
 } from '@loykin/gridkit'
 import type { Table as TanStackTable } from '@loykin/gridkit'
 import {
-  Badge,
   Button,
   DataBodyTemplate,
   PageTopBar,
@@ -52,7 +51,6 @@ const columns: DataGridColumnDef<Service>[] = [
     id: 'tier',
     accessorKey: 'tier',
     header: 'Tier',
-    cell: ({ row }) => <Badge variant="outline">{row.original.tier}</Badge>,
   },
   {
     id: 'status',

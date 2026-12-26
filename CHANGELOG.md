@@ -8,6 +8,11 @@ All notable changes to `@loykin/designkit` are documented here.
   fill, and `--destructive-muted`), chart tokens (`--chart-1` to `--chart-5`),
   and `StatusBadge` for states. Chart colours are ordered to stay distinct for
   colour-blind readers. See `docs/playbooks/theming.md`.
+- Dimmed dark body text (`--foreground` and the other `*-foreground` tokens) to
+  `oklch(0.862 0.0029 265)`, about APCA Lc 78 on `--card`, in line with Grafana,
+  Atlassian and AWS. See `docs/decisions/0007-dense-screen-text-and-tables.md`.
+- Darkened light-mode `--destructive` to `oklch(0.541 0.245 27.325)`. Status text
+  now reaches 4.5:1 on its own fill in both modes.
 - Rebuilt the dark theme on 12-step colour scales with one use per step: Radix
   `slateDark` for surfaces, borders and text, and an accent scale generated from
   the primary hue. Secondary text is now clearly dimmer than body text, surfaces

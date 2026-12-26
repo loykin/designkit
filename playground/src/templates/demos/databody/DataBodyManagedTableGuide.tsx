@@ -9,7 +9,6 @@ import {
 } from '@tanstack/react-query'
 import { DataGrid, DataGridPaginationBar, type DataGridColumnDef } from '@loykin/gridkit'
 import {
-  Badge,
   StatusBadge,
   Button,
   DataBodyTemplate,
@@ -244,6 +243,7 @@ const userColumns: DataGridColumnDef<User>[] = [
     id: 'name',
     accessorKey: 'name',
     header: 'User',
+    meta: { flex: 2, minWidth: 200 },
     cell: ({ row }) => (
       <div>
         <p className="font-medium">{row.original.name}</p>
@@ -255,17 +255,18 @@ const userColumns: DataGridColumnDef<User>[] = [
     id: 'role',
     accessorKey: 'role',
     header: 'Role',
-    cell: ({ row }) => <Badge variant="outline">{row.original.role}</Badge>,
+    meta: { flex: 1, minWidth: 120 },
   },
   {
     id: 'status',
     accessorKey: 'status',
     header: 'Status',
+    meta: { flex: 1, minWidth: 120 },
     cell: ({ row }) => (
       <StatusBadge tone={userStatusTone[row.original.status]}>{row.original.status}</StatusBadge>
     ),
   },
-  { id: 'lastSeen', accessorKey: 'lastSeen', header: 'Last seen', enableSorting: false },
+  { id: 'lastSeen', accessorKey: 'lastSeen', header: 'Last seen', enableSorting: false, meta: { flex: 1, minWidth: 140 } },
 ]
 
 const sessionColumns: DataGridColumnDef<Session>[] = [

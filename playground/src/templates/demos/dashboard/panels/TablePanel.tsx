@@ -44,7 +44,6 @@ const statusTone: Record<string, StatusTone> = {
 const SERVICE_COLUMNS: DataGridColumnDef<ServiceRow>[] = [
   {
     id: 'service', accessorKey: 'service', header: 'Service',
-    cell: ({ row }) => <span className="font-medium">{row.original.service}</span>,
   },
   {
     id: 'status', accessorKey: 'status', header: 'Status',

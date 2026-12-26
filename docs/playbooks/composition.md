@@ -45,3 +45,24 @@ change the primitives ([theming.md](theming.md) "Colour classes in `src/`").
 
 Why: [decisions/0005](../decisions/0005-one-page-template-per-route.md). Check: `DataPage` logs a
 console error when it detects nesting (`src/components/templates/datapage/DataPage.tsx`).
+
+## Tables
+
+- **Do** connect GridKit through `createShadcnAdapter` once at the app root
+  (`playground/src/lib/gridkitAdapter.tsx`). **Because** it brings 14px text, 40px rows and DesignKit's
+  own controls; without it tables fall back to 13px text and 29px rows.
+- **Don't** change GridKit to get a DesignKit look. **Because** it is a library that other projects use.
+  Look for an adapter option, a `--gridkit-*` variable or a `classNames` slot first.
+- **Do** set `rowHeight` only to leave the 40px default: 36 in a dashboard panel or monitoring view, 44
+  or more when a cell has two lines.
+- **Do** keep cell text at weight 400, including the name column. A cell with two lines may use 500 for
+  the first. **Because** when half the row is bold, nothing stands out.
+- **Do** size columns for their longest value. When the columns are narrower than the page, give every
+  data column `meta.flex` with a `minWidth`, and the longest text column a larger share. **Because**
+  GridKit's 150px default clips emails and leaves the right side empty, and stretching one column
+  only moves that gap between two values people read together.
+- **Do** use `StatusBadge` for a state, and plain text for a category such as role, tier or region.
+  **Because** a second badge in the row competes with the state people scan for.
+
+Why: [decisions/0007](../decisions/0007-dense-screen-text-and-tables.md). No test enforces this; it is
+caught in review and in the visual tests ([verification.md](verification.md)).

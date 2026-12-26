@@ -20,8 +20,9 @@ const themes = { light, dark: { ...light, ...readBlock('.dark') } }
 
 describe.each(Object.entries(themes))('status and chart colours (%s)', (_theme, tokens) => {
   it.each(['success', 'warning', 'info', 'destructive'])('%s text is readable', (name) => {
-    // Radix step 11: at least 4.5:1 on a card. On its own step 3 fill, Lc 57 or more.
+    // Text uses the hue of Radix step 11, darkened in light mode to reach 4.5:1 on its own fill.
     expect(wcagContrast(tokens[name], tokens.card)).toBeGreaterThanOrEqual(4.5)
+    expect(wcagContrast(tokens[name], tokens[`${name}-muted`])).toBeGreaterThanOrEqual(4.5)
     expect(Math.abs(apcaContrast(tokens[name], tokens[`${name}-muted`]))).toBeGreaterThanOrEqual(55)
   })
 

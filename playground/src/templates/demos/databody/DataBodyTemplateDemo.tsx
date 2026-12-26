@@ -70,7 +70,6 @@ const userColumns: DataGridColumnDef<User>[] = [
     id: 'name',
     accessorKey: 'name',
     header: 'Name',
-    cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
   },
   {
     id: 'email',
@@ -84,11 +83,6 @@ const userColumns: DataGridColumnDef<User>[] = [
     header: 'Role',
     size: 100,
     meta: { cellOverflow: 'visible' },
-    cell: ({ row }) => (
-      <Badge variant="outline" className="text-xs font-normal">
-        {row.original.role}
-      </Badge>
-    ),
   },
   {
     id: 'status',
@@ -129,7 +123,6 @@ function UserTable() {
       columns={userColumns}
       getRowId={(row) => row.id}
       tableHeight={420}
-      rowHeight={36}
       enableSorting
       tableWidthMode="fill-last"
       headerLeft={headerLeft}
@@ -152,7 +145,6 @@ function UserCards() {
       columns={userColumns}
       getRowId={(row) => row.id}
       tableHeight={420}
-      rowHeight={36}
       enableSorting
       tableWidthMode="fill-last"
       headerLeft={headerLeft}
@@ -194,7 +186,6 @@ const recentColumns: DataGridColumnDef<User>[] = [
     id: 'name',
     accessorKey: 'name',
     header: 'Name',
-    cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
   },
   {
     id: 'role',
@@ -202,11 +193,6 @@ const recentColumns: DataGridColumnDef<User>[] = [
     header: 'Role',
     size: 100,
     meta: { cellOverflow: 'visible' },
-    cell: ({ row }) => (
-      <Badge variant="outline" className="text-xs font-normal">
-        {row.original.role}
-      </Badge>
-    ),
   },
   {
     id: 'status',
@@ -261,7 +247,6 @@ function OverviewContent() {
           columns={recentColumns}
           getRowId={(row) => row.id}
           tableHeight={220}
-          rowHeight={36}
           tableWidthMode="fill-last"
           headerRight={() => (
             <Button size="sm" className="h-8 gap-1.5 text-xs">

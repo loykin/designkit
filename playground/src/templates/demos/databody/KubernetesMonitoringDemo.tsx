@@ -377,11 +377,11 @@ function PodsResource({ pods }: PodsResourceProps) {
         accessorKey: 'name',
         header: 'Name',
         size: 270,
-        cell: ({ row }) => <span className="font-medium">{row.original.name}</span>,
       },
       {
         accessorKey: 'namespace',
         header: 'Namespace',
+        size: 130,
         cell: ({ row }) => <span className="text-primary">{row.original.namespace}</span>,
       },
       { accessorKey: 'ready', header: 'Ready', size: 88 },
@@ -389,11 +389,13 @@ function PodsResource({ pods }: PodsResourceProps) {
       {
         accessorKey: 'controlledBy',
         header: 'Controlled By',
+        size: 140,
         cell: ({ row }) => <span className="text-primary">{row.original.controlledBy}</span>,
       },
       {
         accessorKey: 'node',
         header: 'Node',
+        size: 180,
         cell: ({ row }) => <span className="text-primary">{row.original.node}</span>,
       },
       { accessorKey: 'qos', header: 'QoS', size: 100 },
@@ -451,6 +453,7 @@ function PodsResource({ pods }: PodsResourceProps) {
       onRowClick={openPodDetails}
       rowCursor
       tableWidthMode="fill-last"
+      rowHeight={36}
       fillParent
       headerLeft={(table) => (
         <>

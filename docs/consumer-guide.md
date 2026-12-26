@@ -52,6 +52,23 @@ Gridkit remains a sibling package. It consumes shared semantic variables such
 as `--primary`, `--border`, and `--radius`; DesignKit does not publish
 `--gridkit-*` adapter tokens.
 
+Connect GridKit's shadcn adapter once at the app root, so tables use DesignKit's
+components with 14px text and 40px rows instead of GridKit's plain defaults:
+
+```tsx
+import { GridKitProvider } from '@loykin/gridkit'
+import { createShadcnAdapter } from '@loykin/gridkit/adapters/shadcn'
+
+// Badge, Button, Input, Checkbox, Popover* and Select* come from '@loykin/designkit'
+// Wrap PopoverTrigger (asChild) and Checkbox (indeterminate): the adapter expects Radix, DesignKit is
+// Base UI. DesignKit's playground/src/lib/gridkitAdapter.tsx is a complete example.
+const gridkitAdapter = createShadcnAdapter(components, { metrics: { cellPaddingX: 12 } })
+
+<GridKitProvider adapter={gridkitAdapter}>
+  <App />
+</GridKitProvider>
+```
+
 DesignKit ships usable fallback values for the shared semantic variables. The
 application only needs to define the Tailwind/shadcn variables it wants to
 control, including variables such as:
@@ -136,11 +153,11 @@ Dark mode is class-based across kits. Use `.dark`, matching Tailwind's
 `@custom-variant dark (&:is(.dark *))`; do not mix in `prefers-color-scheme`
 for package defaults unless the consuming app explicitly owns that behavior.
 
-DesignKit's dark defaults come from a 12-step neutral scale (Radix `slateDark`)
+DesignKit's dark defaults come from a 12-step neutral scale (Radix `slateDark`, with a darker step for body text)
 and an accent scale built from the configured primary hue. Body text reads at
-about APCA Lc 95 on `--card` and `--muted-foreground` at about Lc 60. An app that
+about APCA Lc 78 on `--card` and `--muted-foreground` at about Lc 60. An app that
 sets its own dark tokens should keep surfaces, borders and text in one hue
-family, keep a gap of at least Lc 25 between body and secondary text, and lift
+family, keep a gap of at least Lc 15 between body and secondary text, and lift
 `--primary` for dark surfaces.
 
 Status and chart tokens have light and dark defaults and do not follow the primary
