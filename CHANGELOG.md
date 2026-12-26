@@ -21,6 +21,10 @@ All notable changes to `@loykin/designkit` are documented here.
   now reaches 4.5:1 on its own fill in both modes, including `Badge` and `Button`.
 - Darkened light-mode `--muted-foreground` to `oklch(0.530 0 0)`, which reaches 4.5:1
   on grey surfaces as well as on white.
+- Default tokens moved into `@layer base`, so `useStyleInjector` colours now apply to
+  the whole page, including side panels. Unlayered app CSS still wins.
+- Text is antialiased on macOS (`-webkit-font-smoothing`), so light text on dark no
+  longer looks thick and blurred.
 - Added `--link` (`text-link`) for accent-coloured text. In dark mode it is lighter
   than `--primary`; without a value it equals `--primary`.
 - Sidebar group labels are brighter in dark mode.

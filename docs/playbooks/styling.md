@@ -46,6 +46,9 @@ Check: `pnpm test:consumer` verifies Tailwind source discovery and responsive ut
 - `useStyleInjector` (`src/lib/styleInjector.ts`) writes `:root` by default, or the configured
   `scope`, plus dark tonal and per-template `.layout-<id>` overrides inside `@layer designkit`.
   **Because** of that layer, unlayered app CSS wins over injected runtime tokens by design.
+- **Do** keep default `:root` and `.dark` tokens in `@layer base`, in the package and the playground.
+  **Because** unlayered defaults beat the injector, and anything outside a template's `theme`, such as
+  a side panel, falls back to the neutral primary.
 - **Do** style state with `data-*` attributes. **Don't** rely on generated class ordering.
 
 Check: `src/lib/styleInjector.test.ts` (`pnpm test`).

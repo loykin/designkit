@@ -41,6 +41,9 @@ To colour something new in dark mode:
   dark mode should not go above 90. Make text stand out with size or weight, not brightness.
 - **Do** keep step 11 at Lc 60 or more on steps 1 and 2. If the two text steps look too alike, move step
   12, not step 11. **Because** step 11 is also used for small text, which needs more contrast.
+- **Do** keep `-webkit-font-smoothing: antialiased` in `src/styles/index.css`. **Because** without it macOS
+  thickens the strokes, and the same dark-mode colours give off about 20% more light and look blurred.
+  Check it before changing a text colour that "glows".
 - **Do** use `text-link` for accent-coloured text on a surface. **Don't** use `text-primary`: it is the
   fill of a button, and reads at about Lc 45 on a dark card.
 - **Do** use step 11 for text that supports other text and step 12 for text people came to read.

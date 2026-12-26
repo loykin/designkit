@@ -20,7 +20,7 @@ const hex = (value: string): OklchColor => {
 
 function darkBlock(path: string) {
   const css = readFileSync(resolve(__dirname, path), 'utf8')
-  const block = css.match(/\n\.dark \{([^}]*)\}/)?.[1]
+  const block = css.match(/\n\s*\.dark \{([^}]*)\}/)?.[1]
   if (!block) throw new Error(`no .dark block in ${path}`)
   return Object.fromEntries(
     [...block.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),

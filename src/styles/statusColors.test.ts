@@ -6,8 +6,8 @@ import { apcaContrast, wcagContrast, type OklchColor } from '@/lib/contrast'
 const css = readFileSync(resolve(__dirname, 'index.css'), 'utf8')
 
 function readBlock(selector: string) {
-  const start = css.indexOf(`\n${selector} {`)
-  const block = css.slice(start, css.indexOf('\n}', start))
+  const start = css.indexOf(`\n  ${selector} {\n    --designkit`)
+  const block = css.slice(start, css.indexOf('\n  }', start))
   return Object.fromEntries(
     [...block.matchAll(/--designkit-([\w-]+):\s*oklch\(([\d.]+) ([\d.]+) ([\d.]+)\);/g)].map(
       ([, name, l, c, h]): [string, OklchColor] => [name, { l: +l, c: +c, h: +h }],
@@ -36,4 +36,14 @@ describe.each(Object.entries(themes))('status and chart colours (%s)', (_theme, 
     // Orange is 2.97:1 on white; charts pair it with a legend.
     expect(wcagContrast(tokens[`chart-${slot}`], tokens.card)).toBeGreaterThanOrEqual(2.9)
   })
+})
+
+it('keeps macOS from thickening text', () => {
+  expect(css).toContain('-webkit-font-smoothing: antialiased')
+})
+
+it('keeps default tokens in the base layer so useStyleInjector can override them', () => {
+  const defaults = css.slice(css.indexOf('/* Defaults.'))
+  expect(defaults).toMatch(/^\/\*[^]*?\*\/\n@layer base \{\n {2}:root \{\n {4}--designkit-radius/)
+  expect(css).not.toMatch(/\n(:root|\.dark) \{\n {2}--(designkit-|primary)/)
 })

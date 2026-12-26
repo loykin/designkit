@@ -154,6 +154,9 @@ Dark mode is class-based across kits. Use `.dark`, matching Tailwind's
 `@custom-variant dark (&:is(.dark *))`; do not mix in `prefers-color-scheme`
 for package defaults unless the consuming app explicitly owns that behavior.
 
+The stylesheet sets `-webkit-font-smoothing: antialiased` on `:root`, in the `base` layer, so text on
+macOS is not drawn with thickened strokes. Override it on `body` to opt out.
+
 DesignKit's dark defaults come from a 12-step neutral scale (Radix `slateDark`, with a darker step 12)
 and an accent scale built from the configured primary hue. Body text reads at
 about APCA Lc 85 on `--card` and `--muted-foreground` at about Lc 60. An app that
@@ -185,7 +188,10 @@ Runtime tokens from `useStyleInjector` are emitted inside `@layer designkit`.
 Unlayered app CSS has higher cascade priority, so an app-level `:root`
 definition of `--primary`, `--border`, `--radius`, or `--designkit-*` wins over
 the runtime theme injector. This is intentional: the app's global CSS is the
-final authority. Use `useStyleInjector({ scope })` when the runtime theme
+final authority. DesignKit's own defaults are in `@layer base`, so the injector
+wins over them. If your app pastes shadcn's unlayered `:root` and `.dark`
+colours, move them into `@layer base` too, or the injector's colours apply only
+inside templates that receive `theme`. Use `useStyleInjector({ scope })` when the runtime theme
 should apply only inside a container.
 
 When a single gridkit instance needs a different value, override the
