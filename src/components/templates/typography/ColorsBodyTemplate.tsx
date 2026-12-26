@@ -107,7 +107,8 @@ function ColorSwatch({
   formula,
 }: {
   bg: string
-  fg: string
+  /** Leave out for a colour that never sits behind text. */
+  fg?: string
   name: string
   variable: string
   formula?: string
@@ -115,7 +116,7 @@ function ColorSwatch({
   return (
     <div className="overflow-hidden rounded-[var(--radius)] border border-border">
       <div className={`${bg} flex h-14 items-center justify-center`}>
-        <span className={`${fg} text-sm font-semibold`}>Aa</span>
+        {fg && <span className={`${fg} text-sm font-semibold`}>Aa</span>}
       </div>
       <div className="bg-card px-3 py-2 space-y-0.5">
         <p className="text-xs font-medium">{name}</p>
@@ -158,9 +159,15 @@ export function ColorsBodyTemplate({ theme, breadcrumb }: ColorsBodyTemplateProp
       formula: `light oklch(0.52 ${primaryChroma.toFixed(3)} ${primaryHue}) · dark ${formatOklch(darkPrimary.primary)}`,
     },
     {
+      name: 'link',
+      bg: 'bg-card',
+      fg: 'text-link',
+      variable: '--link',
+      formula: `light oklch(0.52 ${primaryChroma.toFixed(3)} ${primaryHue}) · dark ${formatOklch(darkPrimary.link)}`,
+    },
+    {
       name: 'ring',
       bg: 'bg-ring',
-      fg: 'text-background',
       variable: '--ring',
       formula: `light oklch(0.50 ${primaryChroma.toFixed(3)} ${primaryHue}) · dark ${formatOklch(darkPrimary.ring)}`,
     },
@@ -248,7 +255,7 @@ export function ColorsBodyTemplate({ theme, breadcrumb }: ColorsBodyTemplateProp
               ))}
             </div>
             <p className="text-xs text-muted-foreground">
-              Light changes lightness only. Dark takes steps 8 and 9 of the accent scale.
+              Light changes lightness only. Dark takes steps 8, 9 and 11 of the accent scale.
             </p>
           </CardContent>
         </Card>
@@ -313,7 +320,7 @@ export function ColorsBodyTemplate({ theme, breadcrumb }: ColorsBodyTemplateProp
                 fg="text-destructive-foreground"
                 name="destructive"
                 variable="--destructive"
-                formula="light oklch(0.541 0.245 27.3) · dark oklch(0.780 0.1281 22)"
+                formula="light oklch(0.515 0.245 27.3) · dark oklch(0.780 0.1281 22)"
               />
             </div>
             <p className="mt-3 text-xs text-muted-foreground">

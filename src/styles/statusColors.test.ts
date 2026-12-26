@@ -26,6 +26,12 @@ describe.each(Object.entries(themes))('status and chart colours (%s)', (_theme, 
     expect(Math.abs(apcaContrast(tokens[name], tokens[`${name}-muted`]))).toBeGreaterThanOrEqual(55)
   })
 
+  it('keeps secondary text readable on every grey surface', () => {
+    for (const surface of ['background', 'card', 'secondary', 'muted', 'accent']) {
+      expect(wcagContrast(tokens['muted-foreground'], tokens[surface])).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
   it.each([1, 2, 3, 4, 5])('chart-%s stands out from a card', (slot) => {
     // Orange is 2.97:1 on white; charts pair it with a legend.
     expect(wcagContrast(tokens[`chart-${slot}`], tokens.card)).toBeGreaterThanOrEqual(2.9)

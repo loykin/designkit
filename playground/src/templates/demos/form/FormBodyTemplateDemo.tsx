@@ -121,7 +121,7 @@ export function FormBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBarB
         description="Irreversible actions. Proceed with caution."
         danger
       >
-        <div className="flex items-center justify-between p-3 rounded-(--radius) border border-destructive/40 bg-destructive/5">
+        <div className="flex items-center justify-between p-3 rounded-(--radius) border border-destructive/40">
           <div>
             <p className="text-sm font-medium">Delete Account</p>
             <p className="text-sm text-muted-foreground">

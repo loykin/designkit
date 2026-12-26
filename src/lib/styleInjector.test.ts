@@ -51,6 +51,7 @@ describe('buildTemplateTheme', () => {
       '--radius': '0.75rem',
       '--designkit-primary': 'oklch(0.649 0.1000 260)',
       '--primary': 'oklch(0.649 0.1000 260)',
+      '--link': 'oklch(0.764 0.0650 260)',
       '--designkit-density': 0.85,
       '--designkit-page-padding-y': '0.5rem',
       '--designkit-panel-gap': '0.625rem',

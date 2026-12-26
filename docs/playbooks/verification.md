@@ -27,7 +27,8 @@
 ## Visual tests
 
 `pnpm test:visual` builds the playground and compares six pages, in light and dark, with the pictures
-in `playground/visual/baselines/`. It fails on a single changed pixel.
+in `playground/visual/baselines/`. It fails on a single changed pixel. It also measures the contrast of
+the text on 14 pages (`playground/visual/contrast.spec.ts`).
 
 - **Do** open the report (`pnpm exec playwright show-report`) when it fails, and decide whether each
   difference was intended.

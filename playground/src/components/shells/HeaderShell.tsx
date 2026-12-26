@@ -42,7 +42,7 @@ function HeaderActions() {
       </Button>
       <Separator orientation="vertical" className="h-5" />
       <Avatar className="h-7 w-7 cursor-pointer">
-        <AvatarFallback className="bg-primary/20 text-xs text-primary">JD</AvatarFallback>
+        <AvatarFallback className="bg-primary/20 text-xs text-link">JD</AvatarFallback>
       </Avatar>
     </div>
   )

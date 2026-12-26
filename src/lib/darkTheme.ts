@@ -92,6 +92,7 @@ export const DARK_NEUTRAL_ROLES = {
 /** Step of the accent scale behind each dark token. */
 export const DARK_ACCENT_ROLES = {
   primary: 9,
+  link: 11,
   ring: 8,
   'sidebar-primary': 9,
   'sidebar-ring': 8,

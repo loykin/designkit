@@ -86,6 +86,7 @@ const DASHBOARD_CONFIG: DashboardConfig = {
       options: {
         unit: '%',
         threshold: { value: 1, color: 'destructive' },
+        better: 'down',
         dataByEnv: {
           production:  { value: 0.38, change: -0.05, changeLabel: 'vs yesterday' },
           staging:     { value: 1.12, change: 0.3,   changeLabel: 'vs yesterday' },
@@ -100,6 +101,7 @@ const DASHBOARD_CONFIG: DashboardConfig = {
       options: {
         unit: 'ms',
         threshold: { value: 200, color: 'warning' },
+        better: 'down',
         dataByEnv: {
           production:  { value: 142, change: -8,  changeLabel: 'vs yesterday' },
           staging:     { value: 218, change: 12,  changeLabel: 'vs yesterday' },

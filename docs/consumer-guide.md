@@ -134,6 +134,7 @@ the source of truth.
 | `--card` / `--card-foreground`  | CSS color, preferably OKLCH   | Raised or framed surfaces                |
 | `--primary`                     | CSS color, preferably OKLCH   | Primary action/accent color              |
 | `--primary-foreground`          | CSS color, preferably OKLCH   | Text/icons on `--primary`                |
+| `--link`                        | CSS color, preferably OKLCH   | Accent text on a surface; defaults to `--primary` |
 | `--border` / `--input`          | CSS color, preferably OKLCH   | Subtle separators and form borders       |
 | `--ring`                        | CSS color, preferably OKLCH   | Focus ring color                         |
 | `--radius`                      | CSS length, for example `8px` | Base corner radius, not a numeric factor |

@@ -268,7 +268,7 @@ const columns: DataGridColumnDef<BoardTopic>[] = [
     header: 'No.',
     size: 72,
     cell: ({ row }) => (
-      <span className={row.original.pinned ? 'font-medium text-primary' : 'text-muted-foreground'}>
+      <span className={row.original.pinned ? 'font-medium text-link' : 'text-muted-foreground'}>
         {row.original.pinned ? 'Notice' : row.original.id.replace('BRD-', '')}
       </span>
     ),
@@ -289,10 +289,10 @@ const columns: DataGridColumnDef<BoardTopic>[] = [
       return (
         <div className="min-w-0 py-1">
           <div className="flex min-w-0 items-center gap-1.5">
-            {topic.pinned && <Pin className="size-3.5 shrink-0 text-primary" />}
+            {topic.pinned && <Pin className="size-3.5 shrink-0 text-link" />}
             <span className="min-w-0 flex-1 truncate font-medium">{topic.title}</span>
             {topic.replies > 0 && (
-              <span className="shrink-0 text-xs font-medium text-primary">[{topic.replies}]</span>
+              <span className="shrink-0 text-xs font-medium text-link">[{topic.replies}]</span>
             )}
             {topic.attachment === 'image' && (
               <ImageIcon className="size-3.5 shrink-0 text-muted-foreground" />

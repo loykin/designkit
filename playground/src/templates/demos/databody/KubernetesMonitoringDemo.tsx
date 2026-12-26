@@ -198,7 +198,7 @@ function LogPanel({ pod, namespace, container }: PodPanelData) {
       <div>2026-08-03T01:42:11.306Z INFO starting health probe server on :8081</div>
       <div>2026-08-03T01:42:11.448Z INFO connected to kubernetes API</div>
       <div>2026-08-03T01:42:12.021Z INFO cache synchronization completed</div>
-      <div className="text-primary">2026-08-03T01:42:16.912Z INFO ready to receive traffic</div>
+      <div className="text-link">2026-08-03T01:42:16.912Z INFO ready to receive traffic</div>
     </div>
   )
 }
@@ -212,7 +212,7 @@ function ShellPanel({ pod, namespace, container }: PodPanelData) {
       <div>
         $ kubectl exec -it {pod} -n {namespace} -- /bin/sh
       </div>
-      <div className="text-primary">/{' #'} _</div>
+      <div className="text-link">/{' #'} _</div>
     </div>
   )
 }
@@ -382,7 +382,7 @@ function PodsResource({ pods }: PodsResourceProps) {
         accessorKey: 'namespace',
         header: 'Namespace',
         size: 130,
-        cell: ({ row }) => <span className="text-primary">{row.original.namespace}</span>,
+        cell: ({ row }) => <span className="text-link">{row.original.namespace}</span>,
       },
       { accessorKey: 'ready', header: 'Ready', size: 88 },
       { accessorKey: 'restarts', header: 'Restarts', size: 112 },
@@ -390,13 +390,13 @@ function PodsResource({ pods }: PodsResourceProps) {
         accessorKey: 'controlledBy',
         header: 'Controlled By',
         size: 140,
-        cell: ({ row }) => <span className="text-primary">{row.original.controlledBy}</span>,
+        cell: ({ row }) => <span className="text-link">{row.original.controlledBy}</span>,
       },
       {
         accessorKey: 'node',
         header: 'Node',
         size: 180,
-        cell: ({ row }) => <span className="text-primary">{row.original.node}</span>,
+        cell: ({ row }) => <span className="text-link">{row.original.node}</span>,
       },
       { accessorKey: 'qos', header: 'QoS', size: 100 },
       { accessorKey: 'age', header: 'Age', size: 70 },

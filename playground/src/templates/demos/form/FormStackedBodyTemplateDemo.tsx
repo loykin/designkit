@@ -111,7 +111,7 @@ export function FormStackedBodyTemplateDemo({ theme, topBarShow, topBarVariant, 
         danger
       >
         <FormFields>
-          <div className="flex items-center justify-between rounded-[var(--radius)] border border-destructive/40 bg-destructive/5 px-4 py-3">
+          <div className="flex items-center justify-between rounded-[var(--radius)] border border-destructive/40 px-4 py-3">
             <div>
               <p className="text-sm font-medium">Delete Account</p>
               <p className="text-sm text-muted-foreground">Permanently remove all your data.</p>

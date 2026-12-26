@@ -116,6 +116,7 @@ describe('dark token roles', () => {
     expect(wcagContrast(primary['primary-foreground'], primary.primary)).toBeGreaterThanOrEqual(4.5)
     expect(wcagContrast(primary.primary, p.card)).toBeGreaterThanOrEqual(4.5)
     expect(wcagContrast(primary.ring, p.card)).toBeGreaterThanOrEqual(3)
+    expect(Math.abs(apcaContrast(primary.link, p.card))).toBeGreaterThanOrEqual(55)
     expect(buildDarkAccentScale(h, c)).toHaveLength(SCALE_STEP_USES.length)
   })
 })

@@ -73,7 +73,7 @@ function NavigationSidebarContent({
       <SidebarContent>
         {navigation.map((group) => (
           <SidebarGroup key={group.label}>
-            <SidebarGroupLabel>{group.label}</SidebarGroupLabel>
+            <SidebarGroupLabel className="dark:text-sidebar-foreground">{group.label}</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 {group.items.map((item) => {
@@ -132,7 +132,7 @@ function DemoSidebarContent() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Main</SidebarGroupLabel>
+          <SidebarGroupLabel className="dark:text-sidebar-foreground">Main</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {demoNav.map((item) => (
@@ -148,7 +148,7 @@ function DemoSidebarContent() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>System</SidebarGroupLabel>
+          <SidebarGroupLabel className="dark:text-sidebar-foreground">System</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {demoSystem.map((item) => (
@@ -167,7 +167,7 @@ function DemoSidebarContent() {
       <SidebarFooter>
         <div className="flex items-center gap-2 px-2 py-1">
           <Avatar className="h-7 w-7">
-            <AvatarFallback className="text-xs bg-primary/20 text-primary">JD</AvatarFallback>
+            <AvatarFallback className="text-xs bg-primary/20 text-link">JD</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium truncate">John Doe</p>

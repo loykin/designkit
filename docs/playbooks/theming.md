@@ -21,7 +21,7 @@ configured primary hue. Each has 12 steps, and each step has one use.
 | 8 | Strong border and focus ring | | `ring`, `sidebar-ring` |
 | 9 | Solid fill | | `primary`, `sidebar-primary` |
 | 10 | Solid fill, hover | | |
-| 11 | Secondary text | `muted-foreground`, `sidebar-foreground` | |
+| 11 | Secondary text, links | `muted-foreground`, `sidebar-foreground` | `link` |
 | 12 | Body text | `foreground` and every other `*-foreground` | |
 
 To colour something new in dark mode:
@@ -41,6 +41,8 @@ To colour something new in dark mode:
   dark mode should not go above 90. Make text stand out with size or weight, not brightness.
 - **Do** keep step 11 at Lc 60 or more on steps 1 and 2. If the two text steps look too alike, move step
   12, not step 11. **Because** step 11 is also used for small text, which needs more contrast.
+- **Do** use `text-link` for accent-coloured text on a surface. **Don't** use `text-primary`: it is the
+  fill of a button, and reads at about Lc 45 on a dark card.
 - **Do** use step 11 for text that supports other text and step 12 for text people came to read.
   **Because** the gap between them carries the hierarchy.
 - **Do** keep the `.dark` blocks of `src/styles/index.css` and `playground/src/index.css` as copies of
@@ -50,13 +52,23 @@ To colour something new in dark mode:
   overrides. **Because** a light-only block declared after the `.dark` block wins and paints light
   surfaces in dark mode.
 
-The playground's Colors page shows both scales, the tokens on each step and the status meanings below. Light values are unchanged. Why:
+The playground's Colors page shows both scales, the tokens on each step and the status meanings below. Why:
 [decisions/0006](../decisions/0006-dark-colour-scales.md),
 [0007](../decisions/0007-dense-screen-text-and-tables.md) and
 [0009](../decisions/0009-text-contrast-follows-size-and-role.md).
 
 Check: `src/lib/darkTheme.test.ts` asserts the step order, one hue family, text contrast on steps 1–4,
 the gap between steps 11 and 12, accent contrast across hues, and the CSS copies.
+
+## Light text
+
+- **Do** keep `--muted-foreground` at 4.5:1 or more on every grey surface, not only on white.
+- **Do** keep `--destructive` at 4.5:1 or more on a 10% tint of itself. **Because** `Badge` and `Button`
+  draw it that way. **Don't** put them on a second tint; mark a danger area with its border.
+- Body text has no upper limit in light mode. The Lc 90 limit is for light text on dark.
+
+Check: `src/styles/statusColors.test.ts` for the tokens, and `playground/visual/contrast.spec.ts` for the
+text on screen in both themes. The second one also catches opacity and a fill colour used as text.
 
 ## Status and chart colours
 
@@ -84,6 +96,9 @@ the primary hue. The playground does not redefine them.
 - **Don't** use a status colour for a series, or add a sixth colour. Group the rest as "Other" or
   split the chart.
 - **Do** give a multi-series chart a legend. Orange is 2.97:1 on white.
+- **Do** colour a change by whether it is good (`better: 'down'` for an error rate), and leave it neutral
+  when neither direction is. `StatChart`'s own trend always paints a fall red, so the playground draws it
+  in `StatPanel.tsx`.
 - **Do** draw a normal metric value in `foreground`, and use a status colour only past a threshold.
 - Canvas cannot read `var(--chart-1)`. Resolve the token first, as
   `playground/src/hooks/useColorToken.ts` does.

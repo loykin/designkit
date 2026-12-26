@@ -78,6 +78,8 @@ function buildTokenMap({
     '--primary-foreground': 'oklch(0.985 0 0)',
     '--color-primary': `oklch(0.52 ${primaryChroma} ${primaryHue})`,
     '--color-primary-foreground': 'oklch(0.985 0 0)',
+    '--link': `oklch(0.52 ${primaryChroma} ${primaryHue})`,
+    '--color-link': `oklch(0.52 ${primaryChroma} ${primaryHue})`,
     '--ring': `oklch(0.50 ${primaryChroma} ${primaryHue})`,
     '--color-ring': `oklch(0.50 ${primaryChroma} ${primaryHue})`,
     '--sidebar-primary': `oklch(0.488 ${primaryChroma} ${primaryHue})`,

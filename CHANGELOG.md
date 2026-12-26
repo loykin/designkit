@@ -17,8 +17,13 @@ All notable changes to `@loykin/designkit` are documented here.
   `docs/decisions/0009-text-contrast-follows-size-and-role.md`.
 - Descriptions, field messages, dashboard panel titles and `PanelTemplate.Row` are
   14px instead of 12px or less. No component text is below 12px.
-- Darkened light-mode `--destructive` to `oklch(0.541 0.245 27.325)`. Status text
-  now reaches 4.5:1 on its own fill in both modes.
+- Darkened light-mode `--destructive` to `oklch(0.515 0.245 27.325)`. Status text
+  now reaches 4.5:1 on its own fill in both modes, including `Badge` and `Button`.
+- Darkened light-mode `--muted-foreground` to `oklch(0.530 0 0)`, which reaches 4.5:1
+  on grey surfaces as well as on white.
+- Added `--link` (`text-link`) for accent-coloured text. In dark mode it is lighter
+  than `--primary`; without a value it equals `--primary`.
+- Sidebar group labels are brighter in dark mode.
 - Rebuilt the dark theme on 12-step colour scales with one use per step: Radix
   `slateDark` for surfaces, borders and text, and an accent scale generated from
   the primary hue. Secondary text is now clearly dimmer than body text, surfaces
