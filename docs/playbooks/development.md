@@ -13,6 +13,7 @@ pnpm dev            # watch mode + playground dev server
 pnpm type-check     # tsc --noEmit
 pnpm lint           # eslint
 pnpm test           # vitest run
+pnpm test:visual    # compare six playground pages with stored pictures (macOS)
 pnpm test:consumer  # pack + verify Tailwind discovery, installation, types, bundling, single React runtime
 ```
 

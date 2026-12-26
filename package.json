@@ -48,6 +48,8 @@
     "format:check": "prettier --check src/",
     "test": "vitest run",
     "test:consumer": "node scripts/verify-package-consumer.mjs",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "prepublishOnly": "pnpm build"
@@ -68,6 +70,7 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@loykin/gridkit": "^0.4.1",
+    "@playwright/test": "~1.65.2",
     "@tanstack/react-table": "^9.3.8",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",

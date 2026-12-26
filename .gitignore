@@ -7,8 +7,11 @@ dist/
 build/
 *.tsbuildinfo
 
-# test coverage
+# test output
 coverage/
+test-results/
+test-results-site/
+playwright-report/
 
 # env files
 .env
