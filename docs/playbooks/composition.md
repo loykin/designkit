@@ -66,3 +66,18 @@ console error when it detects nesting (`src/components/templates/datapage/DataPa
 
 Why: [decisions/0007](../decisions/0007-dense-screen-text-and-tables.md). No test enforces this; it is
 caught in review and in the visual tests ([verification.md](verification.md)).
+
+## Forms and detail screens
+
+- **Do** put the fields of a section in `FormFields`, and each field in `FormField`. **Because** they own
+  the label size, the 24px between fields and the 672px width; hand-written fields drifted apart.
+- **Do** pass `className="max-w-none"` to `FormFields` only inside a container that already limits the
+  width, such as a card column.
+- **Do** give a `SelectTrigger` inside `FormField` the class `w-full`. **Because** by default its width
+  follows the selected value, so it changes when the value does.
+- **Don't** shrink a `Label` or a form button with `text-xs`. Use the component's default size.
+- **Do** show values on a detail screen at weight 400 with the label in `text-muted-foreground`. Keep
+  500 and above for titles and the one figure the page is about.
+
+Why: [decisions/0008](../decisions/0008-secondary-text-and-form-column.md). No test enforces this; it is
+caught in review and in the visual tests.

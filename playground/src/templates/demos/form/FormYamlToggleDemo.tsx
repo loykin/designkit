@@ -3,8 +3,10 @@ import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-fo
 import {
   Button,
   DataBodyTemplate,
+  FormActions,
+  FormField,
+  FormFields,
   Input,
-  Label,
   PageTopBar,
   Select,
   SelectContent,
@@ -58,11 +60,8 @@ function IdentitySection() {
       title="Identity"
       description="Basic information used throughout the workspace."
     >
-      <div className="space-y-3">
-        <div className="space-y-1.5">
-          <Label htmlFor="yaml-member-name" className="text-xs">
-            Name
-          </Label>
+      <FormFields>
+        <FormField label="Name" htmlFor="yaml-member-name">
           <Input
             id="yaml-member-name"
             {...register('name', { required: 'Enter a member name.' })}
@@ -70,11 +69,8 @@ function IdentitySection() {
             aria-invalid={Boolean(errors.name)}
           />
           {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="yaml-member-email" className="text-xs">
-            Email
-          </Label>
+        </FormField>
+        <FormField label="Email" htmlFor="yaml-member-email">
           <Input
             id="yaml-member-email"
             type="email"
@@ -83,8 +79,8 @@ function IdentitySection() {
             aria-invalid={Boolean(errors.email)}
           />
           {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
-        </div>
-      </div>
+        </FormField>
+      </FormFields>
     </DataBodyTemplate.Group>
   )
 }
@@ -98,17 +94,14 @@ function AccessSection() {
       title="Role & access"
       description="Choose the member's default permissions."
     >
-      <div className="space-y-3">
-        <div className="space-y-1.5">
-          <Label htmlFor="yaml-member-role" className="text-xs">
-            Role
-          </Label>
+      <FormFields>
+        <FormField label="Role" htmlFor="yaml-member-role">
           <Controller
             control={control}
             name="role"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger id="yaml-member-role" className="h-8 text-sm">
+                <SelectTrigger id="yaml-member-role" className="h-8 w-full text-sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -119,7 +112,7 @@ function AccessSection() {
               </Select>
             )}
           />
-        </div>
+        </FormField>
         <div className="flex items-center justify-between gap-4 py-1">
           <div>
             <p className="text-sm font-medium">Active account</p>
@@ -135,7 +128,7 @@ function AccessSection() {
             )}
           />
         </div>
-      </div>
+      </FormFields>
     </DataBodyTemplate.Group>
   )
 }
@@ -220,19 +213,10 @@ function MemberForm() {
             <YamlSection onApplied={() => setView('form')} />
           </TabsContent>
         </Tabs>
-        <div className="flex items-center justify-between border-t border-border pt-(--designkit-panel-gap)">
-          <p className="text-xs text-muted-foreground" role="status">
-            {saved ? 'Example saved.' : 'Form and YAML edit the same record state.'}
-          </p>
-          <div className="flex items-center gap-2">
-            <Button type="button" variant="outline" size="sm" className="h-8 text-xs">
-              Cancel
-            </Button>
-            <Button type="submit" size="sm" className="h-8 text-xs">
-              Save
-            </Button>
-          </div>
-        </div>
+        <FormActions
+          status={saved ? 'Example saved.' : 'Form and YAML edit the same record state.'}
+          submitLabel="Save"
+        />
       </form>
     </FormProvider>
   )

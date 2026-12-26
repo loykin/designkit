@@ -1,4 +1,4 @@
-import { Button, Input, Label } from '@loykin/designkit'
+import { Button, FormField, FormFields, Input } from '@loykin/designkit'
 import { ArrowLeft } from 'lucide-react'
 import type { TemplateCodeContext } from '../../code'
 import { LoginBodyTemplate, type LoginLayout, type LoginSide, type LoginCard, type LoginBg, type LoginCardWidth } from '@loykin/designkit'
@@ -35,12 +35,11 @@ export function LoginForgotDemo({
           </p>
         </div>
 
-        <div className="space-y-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="email" className="text-xs">Email</Label>
+        <FormFields>
+          <FormField label="Email" htmlFor="email">
             <Input id="email" type="email" placeholder="you@example.com" className="h-9" />
-          </div>
-        </div>
+          </FormField>
+        </FormFields>
 
         <Button type="submit" className="w-full h-9">Send reset link</Button>
 

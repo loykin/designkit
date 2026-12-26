@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, Label } from '@loykin/designkit'
+import { Button, FormField, FormFields, Checkbox, Input, Label } from '@loykin/designkit'
 import type { TemplateCodeContext } from '../../code'
 import { LoginBodyTemplate, type LoginLayout, type LoginSide, type LoginCard, type LoginBg, type LoginCardWidth } from '@loykin/designkit'
 
@@ -32,14 +32,13 @@ export function LoginBodyTemplateDemo({
           <p className="text-sm text-muted-foreground">Enter your email and password to continue.</p>
         </div>
 
-        <div className="space-y-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="email" className="text-xs">Email</Label>
+        <FormFields>
+          <FormField label="Email" htmlFor="email">
             <Input id="email" type="email" placeholder="you@example.com" className="h-9" />
-          </div>
-          <div className="space-y-1.5">
+          </FormField>
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label htmlFor="password" className="text-xs">Password</Label>
+              <Label htmlFor="password">Password</Label>
               <a href="#" className="text-xs text-muted-foreground hover:text-foreground transition-colors">
                 Forgot password?
               </a>
@@ -52,7 +51,7 @@ export function LoginBodyTemplateDemo({
               Remember me for 30 days
             </Label>
           </div>
-        </div>
+        </FormFields>
 
         <Button type="submit" className="w-full h-9">Sign in</Button>
 

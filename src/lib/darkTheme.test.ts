@@ -79,9 +79,9 @@ describe('neutral scale contract', () => {
 
   it('keeps body and secondary text readable and clearly apart on surfaces', () => {
     for (const surface of [1, 2]) {
-      expect(lc(11, surface)).toBeGreaterThanOrEqual(59.5)
-      expect(lc(12, surface) - lc(11, surface)).toBeGreaterThanOrEqual(15)
+      expect(lc(12, surface) - lc(11, surface)).toBeGreaterThanOrEqual(24)
     }
+    for (const surface of [1, 2, 3, 4]) expect(lc(11, surface)).toBeGreaterThanOrEqual(50)
   })
 
   it('keeps body text at Lc 75 on every text surface, and not brighter than needed', () => {

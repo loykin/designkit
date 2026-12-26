@@ -1,5 +1,5 @@
 import { DataBodyTemplate, buildTopBar } from '@loykin/designkit'
-import { Button, Input, Label, Switch } from '@loykin/designkit'
+import { FormField, FormFields, Button, Input, Switch } from '@loykin/designkit'
 import type { TemplateCodeContext } from '../../code'
 
 export function SectionedBodyTemplateDemo({ theme, topBarShow, topBarVariant, topBarBg }: { theme?: React.CSSProperties; topBarShow?: string; topBarVariant?: string; topBarBg?: string }) {
@@ -16,23 +16,24 @@ export function SectionedBodyTemplateDemo({ theme, topBarShow, topBarVariant, to
           title="Profile"
           description="Public workspace details."
         >
-          <form onSubmit={(e) => e.preventDefault()} className="space-y-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="workspace-name" className="text-xs">Workspace Name</Label>
-              <Input id="workspace-name" defaultValue="Acme Corp" className="h-8 text-sm" />
-            </div>
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium">Public profile</p>
-                <p className="text-xs text-muted-foreground">
-                  Allow discovery in organization search.
-                </p>
+          <form onSubmit={(e) => e.preventDefault()}>
+            <FormFields>
+              <FormField label="Workspace Name" htmlFor="workspace-name">
+                <Input id="workspace-name" defaultValue="Acme Corp" className="h-8 text-sm" />
+              </FormField>
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium">Public profile</p>
+                  <p className="text-xs text-muted-foreground">
+                    Allow discovery in organization search.
+                  </p>
+                </div>
+                <Switch defaultChecked />
               </div>
-              <Switch defaultChecked />
-            </div>
-            <div className="flex justify-end">
-              <Button type="submit" size="sm" className="h-8 text-xs">Save</Button>
-            </div>
+              <div className="flex justify-end">
+                <Button type="submit">Save</Button>
+              </div>
+            </FormFields>
           </form>
         </DataBodyTemplate.Group>
       </DataBodyTemplate.Section>
@@ -43,10 +44,12 @@ export function SectionedBodyTemplateDemo({ theme, topBarShow, topBarVariant, to
           title="Security"
           description="Password and authentication."
         >
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium">Require two-factor authentication</p>
-            <Switch />
-          </div>
+          <FormFields>
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium">Require two-factor authentication</p>
+              <Switch />
+            </div>
+          </FormFields>
         </DataBodyTemplate.Group>
       </DataBodyTemplate.Section>
 
@@ -56,7 +59,7 @@ export function SectionedBodyTemplateDemo({ theme, topBarShow, topBarVariant, to
           title="Billing"
           description="Plan and invoice settings."
         >
-          <Button variant="outline" size="sm" className="h-8 text-xs">
+          <Button variant="outline">
             Manage Plan
           </Button>
         </DataBodyTemplate.Group>

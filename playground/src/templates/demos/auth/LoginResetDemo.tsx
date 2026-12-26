@@ -1,4 +1,4 @@
-import { Button, Input, Label } from '@loykin/designkit'
+import { Button, FormField, FormFields, Input } from '@loykin/designkit'
 import { CheckCircle2 } from 'lucide-react'
 import type { TemplateCodeContext } from '../../code'
 import { LoginBodyTemplate, type LoginLayout, type LoginSide, type LoginCard, type LoginBg, type LoginCardWidth } from '@loykin/designkit'
@@ -35,15 +35,13 @@ export function LoginResetDemo({
           </p>
         </div>
 
-        <div className="space-y-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="new-password" className="text-xs">New Password</Label>
+        <FormFields>
+          <FormField label="New Password" htmlFor="new-password">
             <Input id="new-password" type="password" placeholder="••••••••" className="h-9" />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="confirm-password" className="text-xs">Confirm Password</Label>
+          </FormField>
+          <FormField label="Confirm Password" htmlFor="confirm-password">
             <Input id="confirm-password" type="password" placeholder="••••••••" className="h-9" />
-          </div>
+          </FormField>
           <div className="space-y-1.5 pt-1">
             {['At least 8 characters', 'One uppercase letter', 'One number'].map((rule) => (
               <div key={rule} className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -52,7 +50,7 @@ export function LoginResetDemo({
               </div>
             ))}
           </div>
-        </div>
+        </FormFields>
 
         <Button type="submit" className="w-full h-9">Update password</Button>
       </form>

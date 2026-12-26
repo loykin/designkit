@@ -4,6 +4,7 @@ import {
   DataBodyTemplate,
   FormActions,
   FormField,
+  FormFields,
   Input,
   PageTopBar,
   Select,
@@ -33,7 +34,7 @@ const IdentitySection = memo(function IdentitySection() {
       title="Identity"
       description="Basic information used throughout the workspace."
     >
-      <div className="space-y-3">
+      <FormFields>
         <FormField label="Name" htmlFor="guide-member-name" error={errors.name?.message}>
           <Input
             id="guide-member-name"
@@ -59,7 +60,7 @@ const IdentitySection = memo(function IdentitySection() {
             aria-invalid={Boolean(errors.email)}
           />
         </FormField>
-      </div>
+      </FormFields>
     </DataBodyTemplate.Group>
   )
 })
@@ -73,14 +74,14 @@ const AccessSection = memo(function AccessSection() {
       title="Role & access"
       description="Choose the member's default permissions."
     >
-      <div className="space-y-3">
+      <FormFields>
         <FormField label="Role" htmlFor="guide-member-role">
           <Controller
             control={control}
             name="role"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger id="guide-member-role" className="h-8 text-sm">
+                <SelectTrigger id="guide-member-role" className="h-8 w-full text-sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -107,7 +108,7 @@ const AccessSection = memo(function AccessSection() {
             )}
           />
         </div>
-      </div>
+      </FormFields>
     </DataBodyTemplate.Group>
   )
 })

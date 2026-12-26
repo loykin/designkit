@@ -166,7 +166,7 @@ function Summary() {
             <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
           ))}
         </div>
-        <p className="mt-1 text-sm font-medium">4.8 from 128 reviews</p>
+        <p className="mt-1 text-sm">4.8 from 128 reviews</p>
       </div>
       <div className="rounded-(--radius) bg-muted/40 p-3">
         <p className="text-xs text-muted-foreground">Colorways</p>
@@ -181,7 +181,7 @@ function Summary() {
       </div>
       <div className="rounded-(--radius) bg-muted/40 p-3 sm:col-span-2 xl:col-span-1">
         <p className="text-xs text-muted-foreground">Fulfillment</p>
-        <div className="mt-2 flex items-center gap-2 text-sm font-medium">
+        <div className="mt-2 flex items-center gap-2 text-sm">
           <Truck className="h-4 w-4" />
           Ships in 2 business days
         </div>
@@ -217,25 +217,25 @@ export function RecordLeadSlot() {
           {orderFields.map(([label, value]) => (
             <div key={label} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-3 py-2">
               <span className="text-muted-foreground">{label}</span>
-              <span className="min-w-0 truncate font-medium">{value}</span>
+              <span className="min-w-0 truncate">{value}</span>
             </div>
           ))}
         </div>
       </DetailBodyTemplate.Section>
 
       <DetailBodyTemplate.Section title="Operational signals" surface="bordered">
-        <div className="grid gap-2 text-xs">
+        <div className="grid gap-2 text-sm">
           <div className="flex items-center justify-between rounded-(--radius) bg-muted/40 px-3 py-2">
             <span className="text-muted-foreground">SLA remaining</span>
-            <span className="font-medium">3h 12m</span>
+            <span>3h 12m</span>
           </div>
           <div className="flex items-center justify-between rounded-(--radius) bg-muted/40 px-3 py-2">
             <span className="text-muted-foreground">Fraud score</span>
-            <span className="font-medium">12 / 100</span>
+            <span>12 / 100</span>
           </div>
           <div className="flex items-center justify-between rounded-(--radius) bg-muted/40 px-3 py-2">
             <span className="text-muted-foreground">Open tasks</span>
-            <span className="font-medium">2</span>
+            <span>2</span>
           </div>
         </div>
       </DetailBodyTemplate.Section>
@@ -335,7 +335,7 @@ export function ProductContentTabs() {
             ['Returns', '30 days', 'Unworn items only'],
           ].map(([title, detail, caption]) => (
             <DetailBodyTemplate.Section key={title} title={title} surface="card">
-              <p className="text-sm font-medium">{detail}</p>
+              <p className="text-sm">{detail}</p>
               <p className="mt-1 text-xs text-muted-foreground">{caption}</p>
             </DetailBodyTemplate.Section>
           ))}
@@ -373,7 +373,7 @@ export function RecordContentTabs() {
               <div key={item} className="grid grid-cols-[minmax(0,1fr)_3rem_4rem] gap-3 py-2">
                 <span className="min-w-0 truncate">{item}</span>
                 <span className="text-muted-foreground">{qty}</span>
-                <span className="text-right font-medium">{total}</span>
+                <span className="text-right">{total}</span>
               </div>
             ))}
           </div>

@@ -14,6 +14,7 @@ import {
   DataBodyTemplate,
   FormActions,
   FormField,
+  FormFields,
   Input,
   PageBreadcrumb,
   PageTopBar,
@@ -666,48 +667,49 @@ function UserCreatePage({
         description="Identity and access settings for the new account."
       >
         <form
-          className="space-y-3"
           onSubmit={(event) => {
             event.preventDefault()
             create.mutate({ name, email, role })
           }}
         >
-          <FormField label="Name" htmlFor="new-user-name">
-            <Input
-              id="new-user-name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              className="h-8 text-sm"
-              required
+          <FormFields>
+            <FormField label="Name" htmlFor="new-user-name">
+              <Input
+                id="new-user-name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                className="h-8 text-sm"
+                required
+              />
+            </FormField>
+            <FormField label="Email" htmlFor="new-user-email">
+              <Input
+                id="new-user-email"
+                type="email"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                className="h-8 text-sm"
+                required
+              />
+            </FormField>
+            <FormField label="Role" htmlFor="new-user-role">
+              <Select value={role} onValueChange={(value) => value && setRole(value as UserRole)}>
+                <SelectTrigger id="new-user-role" className="h-8 w-full text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Admin">Admin</SelectItem>
+                  <SelectItem value="Editor">Editor</SelectItem>
+                  <SelectItem value="Viewer">Viewer</SelectItem>
+                </SelectContent>
+              </Select>
+            </FormField>
+            <FormActions
+              onCancel={onCancel}
+              submitLabel={create.isPending ? 'Creating…' : 'Create user'}
+              submitDisabled={create.isPending}
             />
-          </FormField>
-          <FormField label="Email" htmlFor="new-user-email">
-            <Input
-              id="new-user-email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="h-8 text-sm"
-              required
-            />
-          </FormField>
-          <FormField label="Role" htmlFor="new-user-role">
-            <Select value={role} onValueChange={(value) => value && setRole(value as UserRole)}>
-              <SelectTrigger id="new-user-role" className="h-8 text-sm">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="Admin">Admin</SelectItem>
-                <SelectItem value="Editor">Editor</SelectItem>
-                <SelectItem value="Viewer">Viewer</SelectItem>
-              </SelectContent>
-            </Select>
-          </FormField>
-          <FormActions
-            onCancel={onCancel}
-            submitLabel={create.isPending ? 'Creating…' : 'Create user'}
-            submitDisabled={create.isPending}
-          />
+          </FormFields>
         </form>
       </DataBodyTemplate.Group>
     </DataBodyTemplate>

@@ -333,22 +333,24 @@ function UserCreatePage() {
         title="User information"
         description="Identity and access settings for the new account."
       >
-        <form className="space-y-3" onSubmit={handleSubmit}>
-          <FormField label="Name" htmlFor="user-name">
-            <Input id="user-name" className="h-8 text-sm" required />
-          </FormField>
-          <FormField label="Email" htmlFor="user-email">
-            <Input id="user-email" type="email" className="h-8 text-sm" required />
-          </FormField>
-          <FormField label="Role" htmlFor="user-role">
-            <Select defaultValue="Viewer">
-              <SelectTrigger id="user-role" className="h-8 text-sm">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>{/* roles */}</SelectContent>
-            </Select>
-          </FormField>
-          <FormActions onCancel={() => navigate('/users')} submitLabel="Create user" />
+        <form onSubmit={handleSubmit}>
+          <FormFields>
+            <FormField label="Name" htmlFor="user-name">
+              <Input id="user-name" className="h-8 text-sm" required />
+            </FormField>
+            <FormField label="Email" htmlFor="user-email">
+              <Input id="user-email" type="email" className="h-8 text-sm" required />
+            </FormField>
+            <FormField label="Role" htmlFor="user-role">
+              <Select defaultValue="Viewer">
+                <SelectTrigger id="user-role" className="h-8 w-full text-sm">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>{/* roles */}</SelectContent>
+              </Select>
+            </FormField>
+            <FormActions onCancel={() => navigate('/users')} submitLabel="Create user" />
+          </FormFields>
         </form>
       </DataBodyTemplate.Group>
     </DataBodyTemplate>
@@ -359,9 +361,8 @@ function UserCreatePage() {
 Form rules:
 
 - Form controls and buttons are `32px` (`h-8`); this differs from the table toolbar's `28px` controls.
-- Wrap each field in `FormField`; use `space-y-3` between fields inside the form.
+- Wrap each field in `FormField` and all of them in `FormFields`, which owns their spacing and width.
 - End the form in `FormActions`; it already renders the divider and Cancel-before-submit order — do not add a second divider around it.
-- Use the full content width supplied by the stacked group.
 - Do not add `mx-auto`, an arbitrary `max-w-*`, extra horizontal padding, or a nested card.
 - The form page owns its mutation. After success, invalidate the narrowest affected queries and navigate to the list or created entity.
 

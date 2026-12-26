@@ -5,7 +5,7 @@ import {
   type FormWizardVariant,
   buildTopBar,
 } from '@loykin/designkit'
-import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Checkbox, Badge } from '@loykin/designkit'
+import { FormField, FormFields, Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Switch, Checkbox, Badge } from '@loykin/designkit'
 import type { TemplateCodeContext } from '../../code'
 
 const steps: FormWizardStep[] = [
@@ -14,31 +14,25 @@ const steps: FormWizardStep[] = [
     title: 'Your Details',
     description: 'Create your account credentials.',
     content: (
-      <div className="space-y-3">
+      <FormFields>
         <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="wiz-first-name" className="text-xs">First Name</Label>
+          <FormField label="First Name" htmlFor="wiz-first-name">
             <Input id="wiz-first-name" defaultValue="Sarah" className="h-8 text-sm" />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="wiz-last-name" className="text-xs">Last Name</Label>
+          </FormField>
+          <FormField label="Last Name" htmlFor="wiz-last-name">
             <Input id="wiz-last-name" defaultValue="Kim" className="h-8 text-sm" />
-          </div>
+          </FormField>
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="wiz-email" className="text-xs">Work Email</Label>
+        <FormField label="Work Email" htmlFor="wiz-email">
           <Input id="wiz-email" type="email" defaultValue="sarah@acme.com" className="h-8 text-sm" />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="wiz-password" className="text-xs">Password</Label>
+        </FormField>
+        <FormField label="Password" htmlFor="wiz-password" helperText="At least 8 characters.">
           <Input id="wiz-password" type="password" placeholder="••••••••" className="h-8 text-sm" />
-          <p className="text-xs text-muted-foreground">At least 8 characters.</p>
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="wiz-confirm-password" className="text-xs">Confirm Password</Label>
+        </FormField>
+        <FormField label="Confirm Password" htmlFor="wiz-confirm-password">
           <Input id="wiz-confirm-password" type="password" placeholder="••••••••" className="h-8 text-sm" />
-        </div>
-      </div>
+        </FormField>
+      </FormFields>
     ),
   },
   {
@@ -46,15 +40,13 @@ const steps: FormWizardStep[] = [
     title: 'Your Role',
     description: 'Tell us about yourself so we can tailor your experience.',
     content: (
-      <div className="space-y-3">
-        <div className="space-y-1.5">
-          <Label htmlFor="wiz-job-title" className="text-xs">Job Title</Label>
+      <FormFields>
+        <FormField label="Job Title" htmlFor="wiz-job-title">
           <Input id="wiz-job-title" defaultValue="Senior Frontend Engineer" className="h-8 text-sm" />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="wiz-department" className="text-xs">Department</Label>
+        </FormField>
+        <FormField label="Department" htmlFor="wiz-department">
           <Select defaultValue="engineering">
-            <SelectTrigger className="h-8 text-sm">
+            <SelectTrigger id="wiz-department" className="h-8 w-full text-sm">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -65,11 +57,10 @@ const steps: FormWizardStep[] = [
               <SelectItem value="ops">Operations</SelectItem>
             </SelectContent>
           </Select>
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="wiz-team-size" className="text-xs">Team Size</Label>
+        </FormField>
+        <FormField label="Team Size" htmlFor="wiz-team-size">
           <Select defaultValue="11-50">
-            <SelectTrigger id="wiz-team-size" className="h-8 text-sm">
+            <SelectTrigger id="wiz-team-size" className="h-8 w-full text-sm">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -79,8 +70,8 @@ const steps: FormWizardStep[] = [
               <SelectItem value="200+">200+</SelectItem>
             </SelectContent>
           </Select>
-        </div>
-      </div>
+        </FormField>
+      </FormFields>
     ),
   },
   {
@@ -88,12 +79,11 @@ const steps: FormWizardStep[] = [
     title: 'Preferences',
     description: 'Configure your defaults. You can change these anytime.',
     content: (
-      <div className="space-y-4">
+      <FormFields>
         <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5">
-            <Label className="text-xs">Timezone</Label>
+          <FormField label="Timezone" htmlFor="wiz-timezone">
             <Select defaultValue="asia-seoul">
-              <SelectTrigger className="h-8 text-sm">
+              <SelectTrigger id="wiz-timezone" className="h-8 w-full text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -103,11 +93,10 @@ const steps: FormWizardStep[] = [
                 <SelectItem value="europe-london">Europe / London</SelectItem>
               </SelectContent>
             </Select>
-          </div>
-          <div className="space-y-1.5">
-            <Label className="text-xs">Date Format</Label>
+          </FormField>
+          <FormField label="Date Format" htmlFor="wiz-date-format">
             <Select defaultValue="ymd">
-              <SelectTrigger className="h-8 text-sm">
+              <SelectTrigger id="wiz-date-format" className="h-8 w-full text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -116,7 +105,7 @@ const steps: FormWizardStep[] = [
                 <SelectItem value="dmy">DD/MM/YYYY</SelectItem>
               </SelectContent>
             </Select>
-          </div>
+          </FormField>
         </div>
         <div className="space-y-3 pt-1">
           {[
@@ -133,7 +122,7 @@ const steps: FormWizardStep[] = [
             </div>
           ))}
         </div>
-      </div>
+      </FormFields>
     ),
   },
   {
@@ -141,7 +130,7 @@ const steps: FormWizardStep[] = [
     title: 'Review & Confirm',
     description: 'Check your details before creating the account.',
     content: (
-      <div className="space-y-4">
+      <FormFields>
         <div className="rounded-lg border divide-y">
           {[
             { label: 'Name', value: 'Sarah Kim' },
@@ -170,7 +159,7 @@ const steps: FormWizardStep[] = [
             .
           </Label>
         </div>
-      </div>
+      </FormFields>
     ),
   },
 ]

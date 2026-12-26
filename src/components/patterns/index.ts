@@ -30,7 +30,7 @@ export type {
   ArticleBodySkeletonProps,
   ArticleCardPreviewProps,
 } from './article/ArticleContent'
-export { FormField, FormActions } from './form/FormPatterns'
-export type { FormFieldProps, FormActionsProps } from './form/FormPatterns'
+export { FormField, FormFields, FormActions } from './form/FormPatterns'
+export type { FormFieldProps, FormFieldsProps, FormActionsProps } from './form/FormPatterns'
 export { StatusBadge } from './status/StatusBadge'
 export type { StatusBadgeProps, StatusTone } from './status/StatusBadge'

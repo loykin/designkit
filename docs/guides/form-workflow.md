@@ -22,9 +22,9 @@ The executable Playground example uses React Hook Form to demonstrate shared sta
 3. Use one `DataBodyTemplate` page root.
 4. Use the stacked form shape for create, edit, and settings pages. Do not switch to `horizontal` or `inline` because the domain changed.
 5. Divide the form into one or more `DataBodyTemplate.Group layout="stacked"` sections according to meaning, not visual preference.
-6. Wrap each field in `FormField` (label, control, and `error`/`helperText`) instead of hand-rolling a `space-y-1.5` + `Label` block; keep the fields inside a group at `space-y-3`.
+6. Wrap each field in `FormField` (label, control, and `error`/`helperText`) instead of hand-rolling a `Label` block, and put the fields of a group in `FormFields`, which owns their spacing and width.
 7. Use DesignKit controls and the established compact control sizing: `h-8 text-sm` for inputs and selects.
-8. End the form in `FormActions` (`status`, `submitLabel`, `onCancel`) instead of hand-rolling the bottom action row — it already puts Cancel before the right-aligned primary submit action and renders the divider above it. Do not add a second divider around it.
+8. End the form in `FormActions` (`status`, `submitLabel`, `onCancel`) instead of hand-rolling the bottom action row. When one group holds the whole form, make it the last child of `FormFields` — it already puts Cancel before the right-aligned primary submit action and renders the divider above it. Do not add a second divider around it.
 9. Pass validation text to `FormField`'s `error` prop; pass form-level failure to `FormActions`' `status` prop, inside the same form boundary.
 10. A submitting, refreshing, or validation state must not replace or flash the page header or unrelated groups.
 
@@ -80,7 +80,7 @@ function IdentitySection() {
       title="Identity"
       description="Basic account information."
     >
-      <div className="space-y-3">
+      <FormFields>
         <FormField label="Name" htmlFor="member-name" error={errors.name?.message}>
           <Input
             id="member-name"
@@ -89,7 +89,7 @@ function IdentitySection() {
             className="h-8 text-sm"
           />
         </FormField>
-      </div>
+      </FormFields>
     </DataBodyTemplate.Group>
   )
 }
@@ -103,14 +103,14 @@ function AccessSection() {
       title="Role & access"
       description="Default workspace permissions."
     >
-      <div className="space-y-3">
+      <FormFields>
         <FormField label="Role" htmlFor="member-role">
           <Controller
             control={control}
             name="role"
             render={({ field }) => (
               <Select value={field.value} onValueChange={field.onChange}>
-                <SelectTrigger id="member-role" className="h-8 text-sm">
+                <SelectTrigger id="member-role" className="h-8 w-full text-sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>{/* roles */}</SelectContent>
@@ -123,7 +123,7 @@ function AccessSection() {
           name="active"
           render={({ field }) => <Switch checked={field.value} onCheckedChange={field.onChange} />}
         />
-      </div>
+      </FormFields>
     </DataBodyTemplate.Group>
   )
 }
@@ -176,13 +176,13 @@ When settings categories save independently, retain the same stacked appearance 
 function ProfileSettingsSection() {
   return (
     <DataBodyTemplate.Group layout="stacked" title="Profile">
-      <form className="space-y-3" onSubmit={saveProfile}>
-        {/* profile fields */}
-        <div className="flex justify-end">
-          <Button type="submit" size="sm" className="h-8 text-xs">
-            Save profile
-          </Button>
-        </div>
+      <form onSubmit={saveProfile}>
+        <FormFields>
+          {/* profile fields */}
+          <div className="flex justify-end">
+            <Button type="submit">Save profile</Button>
+          </div>
+        </FormFields>
       </form>
     </DataBodyTemplate.Group>
   )
@@ -198,5 +198,5 @@ function ProfileSettingsSection() {
 - Group count follows the information model; it does not select a different layout.
 - Form and validation libraries remain application choices.
 - Bottom actions belong to the form that they submit.
-- Fields use `FormField`, not a hand-rolled `space-y-1.5` + `Label` block.
+- Fields use `FormField` inside `FormFields`, not a hand-rolled `Label` block or spacing.
 - The bottom action row uses `FormActions`, not a hand-rolled Cancel/submit `div`.

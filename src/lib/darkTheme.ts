@@ -22,9 +22,10 @@ export const SCALE_STEP_USES = [
 const step = (l: number, c: number, h: number): OklchColor => ({ l, c, h })
 
 /**
- * Radix Colors `slateDark` (MIT), converted to OKLCH. Steps 1 to 11 are as published. Step 12 is
- * darker (0.949 in Radix): the lowest lightness that keeps APCA Lc 75 on every surface text sits on,
- * steps 1 to 4. See docs/decisions/0007.
+ * Radix Colors `slateDark` (MIT), converted to OKLCH. Steps 1 to 10 are as published. The text steps
+ * are darker: each is the lowest lightness that keeps its APCA level on every surface text sits on,
+ * steps 1 to 4. Step 11 keeps Lc 50 (0.769 in Radix), step 12 keeps Lc 75 (0.949 in Radix).
+ * See docs/decisions/0008.
  */
 export const DARK_NEUTRAL_SCALE: ColorScale = [
   step(0.179, 0.0041, 286),
@@ -37,7 +38,7 @@ export const DARK_NEUTRAL_SCALE: ColorScale = [
   step(0.489, 0.0155, 252),
   step(0.537, 0.0153, 262),
   step(0.583, 0.0145, 267),
-  step(0.769, 0.0096, 258),
+  step(0.724, 0.0096, 258),
   step(0.862, 0.0029, 265),
 ]
 

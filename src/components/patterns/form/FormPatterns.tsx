@@ -3,6 +3,20 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 
+/** Fields and actions share one width, so the submit button stays next to the fields it submits. */
+const FORM_WIDTH = 'max-w-2xl'
+
+export interface FormFieldsProps {
+  /** Pass `max-w-none` inside a container that already limits the width, such as a card column. */
+  className?: string
+  children: React.ReactNode
+}
+
+/** The column of fields inside a form section. Owns the spacing between fields and their width. */
+export function FormFields({ className, children }: FormFieldsProps) {
+  return <div className={cn(FORM_WIDTH, 'space-y-6', className)}>{children}</div>
+}
+
 export interface FormFieldProps {
   label: React.ReactNode
   htmlFor: string
@@ -21,10 +35,8 @@ export interface FormFieldProps {
  */
 export function FormField({ label, htmlFor, error, helperText, className, children }: FormFieldProps) {
   return (
-    <div className={cn('space-y-1.5', className)}>
-      <Label htmlFor={htmlFor} className="text-xs">
-        {label}
-      </Label>
+    <div className={cn('space-y-2', className)}>
+      <Label htmlFor={htmlFor}>{label}</Label>
       {children}
       {error ? (
         <p className="text-xs text-destructive">{error}</p>
@@ -64,6 +76,7 @@ export function FormActions({
   return (
     <div
       className={cn(
+        FORM_WIDTH,
         'flex items-center gap-2 border-t border-border pt-(--designkit-panel-gap)',
         status ? 'justify-between' : 'justify-end',
         className,
@@ -78,14 +91,12 @@ export function FormActions({
         <Button
           type="button"
           variant="outline"
-          size="sm"
-          className="h-8 text-xs"
           onClick={onCancel}
           disabled={cancelDisabled}
         >
           {cancelLabel}
         </Button>
-        <Button type="submit" size="sm" className="h-8 text-xs" disabled={submitDisabled}>
+        <Button type="submit" disabled={submitDisabled}>
           {submitLabel}
         </Button>
       </div>
